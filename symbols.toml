@@ -1,0 +1,8 @@
+# Crash Bash: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x8002E4BC
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"

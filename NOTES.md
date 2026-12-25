@@ -1,0 +1,76 @@
+# Crash Bash (Europe): notes
+
+Facts of the disc and of its code. Addresses are of the European program SCES_028.34; the USA disc (SCUS-94570) has others.
+"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+
+## Disc
+
+- One MODE2 data track, no CD audio: 221,868,864 bytes, 94,332 sectors. Volume SCES_02834, made on 2000-10-23.
+- MD5 ef75663472df99309eba029d0172610a, SHA-1 253c05e9e8dbe9251f31b3512fd251390483cb59, CRC-32 2fa7f930.
+- SYSTEM.CNF: BOOT = SCES_028.34, TCB 4, EVENT 16, STACK 801FFF00.
+- `CRASHBSH/CRASHBSH.DAT` (110,321,664 bytes, sector 239) holds the whole game. `BASHY` is 31,752,000 zero bytes. `SPYRO3/` is a demo of
+  Spyro 3 with its own program, started by the game: out of scope.
+- Five languages on the disc: English, French, German, Italian, Spanish.
+
+## Code
+
+- Program: 0x80010000 to 0x8007A800, entry 0x8002E4BC. It clears 0x800701D8 to 0x8007A498 at start.
+- File table at 0x8004EA64: 1,349 pairs {sector, size}; offset in CRASHBSH.DAT = sector x 2048. (USA: 992 pairs at 0x8004E110.)
+- Fifteen parts are code. The engine, part 1348, loads at 0x8007A498, inside the program's last page, hence `overlay_region_floor`. Its first
+  four words are the functions through which the program calls it. Its code ends at 0x80096B0C; its file goes on to 0x800D599C, over the slot.
+- The fourteen others share the slot at 0x800B29B8, one at a time. 0x8009DB24 points to the table entry of the one loaded; the word at
+  0x800B29B8 is its number. The engine's own table of them is at 0x8009D9C0.
+
+| Part | Number | Name | | Part | Number | Name |
+|---|---|---|---|---|---|---|
+| 1083 | 0x6C | titles: menus of all modes | | 1084 | 0x66 | race |
+| 1082 | scrambled | hub: warp rooms, credits | | 1085 | scrambled | arkenoid (Ballistix) |
+| 1089 | 0x60 | bash (Crate Crush) | | 1086 | scrambled | pogo |
+| 1088 | 0x61 | papu | | 1087 | scrambled | tank |
+| 1080 | 0x68 | dino | | 848 | scrambled | polar |
+| 1078 | 0x6A | n2o | | 1081 | 0x67 | spin |
+| 1077 | 0x6B | chase | | 1079 | 0x69 | bonk |
+
+The names are those of crash_bash_decomp. `titles` and `hub` were recognised by their text. The others follow from the order of the numbers
+(the USA ones plus three) and from sizes close to the USA ones: to be confirmed on the screen.
+
+`python3 tools/study/make_overlay_recipe.py` writes `aot/overlays.json` from the disc; `--check` compares.
+
+## Copy protection (LibCrypt)
+
+- 0x8002E578 to 0x8002E880 reads the position data (subchannel Q) of sixteen sectors, listed at 0x8002E5A8, and builds a 16-bit value in the
+  coprocessor register r3.
+- After loading 848, 1082, 1085, 1086 or 1087, the engine (0x80092494 to 0x80092514) restores their first 0x2000 bytes with that value.
+- A .cue/.bin image has no subchannel. psxrecomp reads one from an `.sbi` file with the name of the .cue, beside it. Without it the five
+  parts stay scrambled: by the code, Adventure mode (hub) and four mini-games of Battle mode cannot run. The title menus and the nine other
+  parts are not scrambled, so the menus and Crate Crush should run without that file. To be tested.
+- SCES-02834 is not in psxrecomp's list of protected discs, so the player gets no message about the missing file.
+- This port does not remove the protection and carries no value or file for it. The file has to come from the player's own disc.
+
+## Multitap: four players
+
+- PadInitMtap at 0x8002ED74, called from 0x80027CC8. The packet of port 1 is at 0x80065674, port 2 at 0x800656A8.
+- With a multitap in port 1 the reader (0x80027B40) takes its pads A to D as players 1 to 4, then port 2 as the next pad.
+- Pads: eight records of 0x58 bytes at 0x800527F0, buttons held at +0x40, pressed at +0x48. `pads_update` is 0x800137D0.
+- psxrecomp has a multitap, but compiles it only with MAX_PLAYERS 5 or more (`runtime/src/sio.c`) and says nothing below: hence 5 in
+  `CMakeLists.txt` with `players = 4` in `game.toml`. The debug server drives pads 1 to 5.
+
+## Commands
+
+Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4380. The disc is read from `ISO/`, which git ignores.
+
+```bash
+tools/heavy_lock.sh cb-gen tools/run/generate.sh
+tools/heavy_lock.sh cb-build tools/run/build.sh
+tools/heavy_lock.sh cb-title tools/run/run.sh build-release tools/run/route.py title
+tools/heavy_lock.sh cb-battle tools/run/run.sh build-release tools/run/route.py battle
+tools/heavy_lock.sh cb-build-measure tools/run/build.sh measure
+tools/heavy_lock.sh cb-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
+```
+
+## Other projects
+
+- [crash_bash_decomp](https://github.com/jake-r-r-w/crash_bash_decomp), MIT: decompilation of the USA disc. The names of the parts and the
+  meaning of several functions come from it.
+- [psx-crash-bash](https://github.com/SomeoneIsWorking/psx-crash-bash), GPL-3.0: facts only, no code taken.
+- [BashRecomp](https://github.com/NyperYuhgard/BashRecomp), no licence: no code taken.

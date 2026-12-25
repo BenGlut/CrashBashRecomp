@@ -1,0 +1,48 @@
+schema = 1
+id = "crash-bash"
+name = "Crash Bash Recompiled"
+original = "Crash Bash"
+year = 2000
+serial = "SCES-02834"
+region = "Europe (PAL)"
+languages = ["en", "fr", "de", "es", "it"]
+summary = "The party game for four players, from your own European disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 1
+chd = false
+note = ""
+
+[exe]
+macos = "Crash_Bash"
+windows = "Crash_Bash.exe"
+linux = "Crash_Bash"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "Title menus, mini-games, Adventure mode"
+state = "Not tested yet"
+
+[[status]]
+area = "Four players with a multitap"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

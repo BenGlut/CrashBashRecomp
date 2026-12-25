@@ -1,0 +1,31 @@
+{
+  "cue_path": "ISO/Crash Bash (Europe) (En,Fr,De,Es,It).cue",
+  "cue_name": "Crash Bash (Europe) (En,Fr,De,Es,It).cue",
+  "bin_name": "Crash Bash (Europe) (En,Fr,De,Es,It).bin",
+  "track_count": 1,
+  "data_track_size": 221868864,
+  "data_track_md5": "ef75663472df99309eba029d0172610a",
+  "data_track_sha1": "253c05e9e8dbe9251f31b3512fd251390483cb59",
+  "data_track_crc32": "2fa7f930",
+  "boot_exe": "SCES_028.34",
+  "serial": "SCES-02834",
+  "serial_exe": "SCES_028.34",
+  "volume_id": "SCES_02834",
+  "display_name": "Crash Bash",
+  "load_address": "0x80010000",
+  "entry_pc": "0x8002E4BC",
+  "text_size": "0x0006A800",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "0a65315f48a94c7c6464339ef2d714e3d0b37b00e8411a54b73b5134dcc37ed6",
+  "boot_exe_sha256": "a77e833a47208103955b5c0198214c3ebc9e737c53b0393eebc9ffe711af4f5a",
+  "seed_count": 630,
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SCES-02834",
+ "_comment": [
+  "Crash Bash PAL (SCES-02834). SCES_028.34 (0x80010000, 0x6A800 bytes) stays resident. The archive CRASHBSH/CRASHBSH.DAT",
+  "holds everything else; the EXE finds each part through 1,349 {sector, size} pairs at 0x8004EA64 (offset = sector x 2048).",
+  "Fifteen parts are code: the engine (1348), loaded once at 0x8007A498, and fourteen that share the slot at 0x800B29B8.",
+  "The engine is listed up to the end of its code: its file goes on over the slot. Listed, in the order of their number: 1077 chase, 1078 n2o, 1079 bonk, 1080 dino, 1081 spin, 1083 titles, 1084 race, 1088 papu, 1089 bash, 1348 engine.",
+  "Not listed: 848 polar, 1082 hub, 1085 arkenoid, 1086 pogo, 1087 tank. Their first 0x2000 bytes are scrambled on the disc and",
+  "the game restores them itself with a value read from the disc's subchannel, so the runtime overlay cache compiles them.",
+  "Written by tools/study/make_overlay_recipe.py."
+ ],
+ "disc_hashes": {
+  "sha256": "5b1bb0d1fb1342bdc89ae33d98e327b27bcc0c4834bb6ac8f3d4b1ff21dca1f1"
+ },
+ "checks": [
+  {
+   "method": "words",
+   "file": "SCES_028.34",
+   "file_offset": "0x800",
+   "base": "0x80010000",
+   "values": {
+    "0x80050C0C": "0x0000B36E",
+    "0x80050C10": "0x0000A274",
+    "0x80050C14": "0x0000B383",
+    "0x80050C18": "0x000137CC",
+    "0x80050C1C": "0x0000B3AA",
+    "0x80050C20": "0x00006D58",
+    "0x80050C24": "0x0000B3B8",
+    "0x80050C28": "0x00009860",
+    "0x80050C2C": "0x0000B3CC",
+    "0x80050C30": "0x00008A20",
+    "0x80050C3C": "0x0000B40C",
+    "0x80050C40": "0x0000B67C",
+    "0x80050C44": "0x0000B423",
+    "0x80050C48": "0x00015244",
+    "0x80050C64": "0x0000B4C0",
+    "0x80050C68": "0x0000ACA2",
+    "0x80050C6C": "0x0000B4D6",
+    "0x80050C70": "0x00010F59",
+    "0x80051484": "0x0000D1B5",
+    "0x80051488": "0x0005B504"
+   }
+  }
+ ],
+ "cross_image_call_roots": true,
+ "images": [
+  {
+   "method": "fixed_address_extents",
+   "allow_missing": true,
+   "extents": [
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x59B7000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0xA274",
+     "sha256": "d38291a709a7cb196eecbab3dd0a3980313f39686520d2152c70f81aaf2194b6",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x59C1800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x137CC",
+     "sha256": "ff99e87ff7f7118fb3a3cecb70575ec4cfe6190e7646d90e21d5f35157f18b10",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x59D5000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x6D58",
+     "sha256": "4be7319a1a371bdefbeaab9f58d164385f30bae624b6336976b2398f8d456456",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x59DC000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x9860",
+     "sha256": "7148d3a22f202781f9a532c6e9548cb9aaca2d6b3b775862dc7c11d20f6d4903",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x59E6000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x8A20",
+     "sha256": "52216491bd0afd982afc1d5756d29eb54c85b3b2f1935edae06e0b40f001bbbe",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x5A06000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0xB67C",
+     "sha256": "108fca4463693d546c8191592a7b138a89c31d14c49a20941a08d8729afa225d",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x5A11800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x15244",
+     "sha256": "327b7be2866b5079a78358c2d0827971669d2923c080d997fa248777089ede99",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x5A60000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0xACA0",
+     "sha256": "b24141a53ca9a508c341df94536bb1cd1adde3e4528c6e7859078e3f194bda2d",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x5A6B000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x10F58",
+     "sha256": "2908c764754e896f6ab6708c6dfac463631aa52214834dcf4bd42d1b0d5d64f8",
+     "load_addr": "0x800B29B8"
+    },
+    {
+     "file": "CRASHBSH/CRASHBSH.DAT",
+     "file_offset": "0x68DA800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x1C674",
+     "sha256": "5067ec892978b59e7207fdcd4a4a05add7b94ae76762f0ba2131366c8de536e9",
+     "load_addr": "0x8007A498",
+     "entry_pointer_offsets": [
+      "0x0",
+      "0x4",
+      "0x8",
+      "0xC"
+     ]
+    }
+   ]
+  }
+ ],
+ "generic_exclude_files": [
+  {
+   "files": [
+    "SPYRO3/SPYRO3.EXE"
+   ],
+   "reason": "a demo of another game, out of scope"
+  }
+ ],
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 10
+}

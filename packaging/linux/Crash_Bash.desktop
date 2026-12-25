@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Crash Bash
+Exec=Crash_Bash
+Icon=Crash_Bash
+Categories=Game;
+Terminal=false

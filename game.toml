@@ -1,0 +1,61 @@
+# Crash Bash (Europe), SCES-02834. Digests and header values come from tools/new_project_layout/probe_disc.py;
+# the overlay floor, the multitap and the player count were read in the game's code (NOTES.md).
+
+[game]
+name = "Crash Bash"
+id = "SCES-02834"
+players = 4
+exe = "disc/SCES_028.34"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x8002E4BC"
+text_size = "0x0006A800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01, the only track of this disc.
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Crash Bash (Europe) (En,Fr,De,Es,It).bin"
+cue_name = "Crash Bash (Europe) (En,Fr,De,Es,It).cue"
+boot_exe = "SCES_028.34"
+known_sizes = [221868864]
+known_md5 = [
+  "ef75663472df99309eba029d0172610a",
+]
+known_sha1 = [
+  "253c05e9e8dbe9251f31b3512fd251390483cb59",
+]
+known_crc32 = [
+  "2fa7f930",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Crash Bash Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+# The engine overlay loads at 0x8007A498, inside the last page of the boot EXE (its file ends at 0x8007A800, over
+# memory the game clears at start). Lower the overlay region so that the engine is overlay-cache and AOT eligible.
+overlay_region_floor = "0x7A498"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+# Four players sit on one multitap in port 1: the game reads its pads 1-A to 1-D there (0x80065674).
+# The runtime builds the multitap only with MAX_PLAYERS 5 or more: see CMakeLists.txt.
+[controller]
+default_mode = "digital"
+multitap = true
+multitap_port = 1
+multitap_analog = false
+
+# Online mount gate: digests + track count + TOC fingerprint (psxrecomp docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "0a65315f48a94c7c6464339ef2d714e3d0b37b00e8411a54b73b5134dcc37ed6"
