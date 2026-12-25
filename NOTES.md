@@ -5,7 +5,7 @@ Facts of the disc and of its code. Addresses are of the European program SCES_02
 
 ## Disc
 
-- One MODE2 data track, no CD audio: 221,868,864 bytes, 94,332 sectors. Volume SCES_02834, made on 2000-10-23.
+- One MODE2 data track, no CD audio: 221,868,864 bytes, 94,332 sectors. Volume SCES_02834.
 - MD5 ef75663472df99309eba029d0172610a, SHA-1 253c05e9e8dbe9251f31b3512fd251390483cb59, CRC-32 2fa7f930.
 - SYSTEM.CNF: BOOT = SCES_028.34, TCB 4, EVENT 16, STACK 801FFF00.
 - `CRASHBSH/CRASHBSH.DAT` (110,321,664 bytes, sector 239) holds the whole game. `BASHY` is 31,752,000 zero bytes. `SPYRO3/` is a demo of
@@ -57,15 +57,15 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 
 ## Commands
 
-Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4380. The disc is read from `ISO/`, which git ignores.
+Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4373. The disc is read from `ISO/`, which git ignores.
 
 ```bash
-tools/heavy_lock.sh cb-gen tools/run/generate.sh
-tools/heavy_lock.sh cb-build tools/run/build.sh
-tools/heavy_lock.sh cb-title tools/run/run.sh build-release tools/run/route.py title
-tools/heavy_lock.sh cb-battle tools/run/run.sh build-release tools/run/route.py battle
-tools/heavy_lock.sh cb-build-measure tools/run/build.sh measure
-tools/heavy_lock.sh cb-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
+tools/heavy_lock.sh crashbash-gen tools/run/generate.sh
+tools/heavy_lock.sh crashbash-build tools/run/build.sh
+tools/heavy_lock.sh crashbash-title tools/run/run.sh build-release tools/run/route.py title
+tools/heavy_lock.sh crashbash-battle tools/run/run.sh build-release tools/run/route.py battle
+tools/heavy_lock.sh crashbash-build-measure tools/run/build.sh measure
+tools/heavy_lock.sh crashbash-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
 ```
 
 ## Other projects

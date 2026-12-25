@@ -1,5 +1,5 @@
 #!/bin/bash
-# generate.sh: the game's C from the owner's disc (ISO/). Heavy: start it with tools/heavy_lock.sh cb-gen tools/run/generate.sh
+# generate.sh: the game's C from the owner's disc (ISO/). Heavy: start it with tools/heavy_lock.sh crashbash-gen tools/run/generate.sh
 set -eo pipefail
 cd "$(dirname "$0")/../.."; mkdir -p logs
 CUE="$(ls ISO/*.cue | head -1)"; export CMAKE_BUILD_PARALLEL_LEVEL=4

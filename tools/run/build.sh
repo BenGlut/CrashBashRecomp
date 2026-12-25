@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh [measure]: the program, in build-release/. Heavy: start it with tools/heavy_lock.sh cb-build tools/run/build.sh
+# build.sh [measure]: the program, in build-release/. Heavy: start it with tools/heavy_lock.sh crashbash-build tools/run/build.sh
 # measure: a second, slower program in build-measure/, whose debug server counts calls (tools/run/measure.py needs it).
 set -eo pipefail
 cd "$(dirname "$0")/../.."; mkdir -p logs

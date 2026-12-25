@@ -12,7 +12,7 @@ Crash Bash (Europe, SCES-02834) translated to native code with psxrecomp. [NOTES
 - **One branch, one layout**: `main` has the kit layout (`CMakeLists.txt`, `codegen_setup.c`), and kits are made from it.
 - `MAX_PLAYERS` stays at 5 or more: below, psxrecomp leaves the multitap out without a message.
 - Other projects: crash_bash_decomp is MIT, used with credit. psx-crash-bash (GPL-3.0) and BashRecomp (no licence): facts only, no code.
-- Heavy jobs (generate, build, any run of the game) go through `tools/heavy_lock.sh`, one at a time. Debug port 4380. Runs are silent.
+- Heavy jobs (generate, build, any run of the game) go through `tools/heavy_lock.sh`, one at a time. Debug port 4373. Runs are silent.
 - Commits by BenGlut with the GitHub noreply address, no co-author line. Before a commit is shared: `python3 tools/checks.py`, and
   `python3 tools/study/make_overlay_recipe.py --check` after a change of `aot/overlays.json`.
 - `tools/checks.py`, `tools/hooks/pre-push`, `.github/workflows/checks.yml` and `.github/ISSUE_TEMPLATE/` are copies from

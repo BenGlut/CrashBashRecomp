@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""route.py title|battle [seconds]: drive the running game (port 4380) by what its memory says. Exit 0 = the goal was seen in memory.
+"""route.py title|battle [seconds]: drive the running game (port 4373) by what its memory says. Exit 0 = the goal was seen in memory.
 
 title   the title menus are loaded and all four pads of the multitap reach the game, one after the other
 battle  the same, then Battle Mode, four players, Crate Crush
