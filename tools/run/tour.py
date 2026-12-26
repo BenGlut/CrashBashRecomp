@@ -36,7 +36,7 @@ step(300); stop('arenas')
 for _ in range(ARENA): tap('DOWN', after=40)
 for n in (200, 200, 900): tap('CROSS', after=n)
 stop('explained')
-for n in (60, 60, 60, 400): tap('CROSS', after=n)
+for n in (60,) * 7 + (400,): tap('CROSS', after=n)               # up to six pages of explanations; one press too many is a jump
 if u32(0x8009DB24) != 0x8004EA64 + 8 * 1089: stop('failed'); sys.exit('FAILED: this is not Crate Crush')
 stop('battle1')
 for k in range(2, 5):

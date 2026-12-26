@@ -3,7 +3,7 @@ id = "crash-bash.widescreen"
 version = "1.0.0"
 name = "Widescreen 16:9"
 author = "BenGlut"
-description = "Shows more of the levels on the sides of a 16:9 screen."
+description = "Shows more of the arenas on the sides of a 16:9 screen."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -13,7 +13,7 @@ game_id = "SCES-02834"
 [[feature]]
 id = "widescreen"
 name = "Widescreen 16:9"
-description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every level."
+description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. Faces, counters and texts are drawn a third wider. Looked at in the menus and in Crate Crush only."
 group = "Visual"
 default_enabled = false
 
