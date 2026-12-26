@@ -27,7 +27,7 @@ files = ["README.md"]
 
 [linux]
 desktop_file = "packaging/linux/Crash_Bash.desktop"
-icon = "psxrecomp/assets/psxrecomp.png"
+icon = "assets/psxrecomp.png"
 payload_dir = "Crash_Bash"
 env_prefix = "PSX_CRASH_BASH"
 

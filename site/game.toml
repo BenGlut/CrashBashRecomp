@@ -14,7 +14,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = ""
+note = "Also the .sbi file made from the same disc, beside the .cue and with the same name: without it only Crate Crush runs."
 
 [exe]
 macos = "Crash_Bash"
@@ -38,15 +38,19 @@ linux = "not tested"
 
 [[status]]
 area = "Title screen, language, main menu"
-state = "Reached by a script on a Mac mini M4; not played by a person yet"
+state = "Reached by a script on a Mac mini M4, in English and French"
 
 [[status]]
-area = "Mini-games, Adventure mode"
-state = "Not tested yet"
+area = "Crate Crush, four players on a multitap"
+state = "Played to the golden cup by a script on a Mac mini M4, 25 minutes at full speed; not played by a person yet"
 
 [[status]]
-area = "Four players with a multitap"
-state = "The four pads answer in the main menu (Mac mini M4); no mini-game played yet"
+area = "Adventure mode, Polar Push, Pogo Pandemonium, Ballistix"
+state = "Do not run without the disc's .sbi file; not tested with it"
+
+[[status]]
+area = "Saving and loading"
+state = "Not tested: only Adventure mode saves"
 
 [[known_issues]]
-text = "No mini-game has been played yet."
+text = "The disc is copy protected: without the .sbi file made from your own disc, only Crate Crush runs. The project does not provide this file."

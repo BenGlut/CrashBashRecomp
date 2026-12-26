@@ -42,9 +42,14 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
   coprocessor register r3.
 - After loading 848, 1082, 1085, 1086 or 1087, the engine (0x80092494 to 0x80092514) restores their first 0x2000 bytes with that value.
 - A .cue/.bin image has no subchannel. psxrecomp reads one from an `.sbi` file with the name of the .cue, beside it. Without it the five
-  parts stay scrambled: by the code, Adventure mode (hub) and four mini-games of Battle mode cannot run. The title menus and the nine other
-  parts are not scrambled, so the menus and Crate Crush should run without that file. To be tested.
-- SCES-02834 is not in psxrecomp's list of protected discs, so the player gets no message about the missing file.
+  parts stay scrambled; the title menus and the nine other
+  parts are not scrambled.
+- Measured without the file (Mac mini, 2026-12-26): the four levels of Crate Crush open. Adventure mode shows its first pictures, then "loading" for ever: the memory
+  no longer changes and the hub's first bytes are noise. Polar Push stands still in
+  the same way. Pogo Pandemonium and Ballistix stop the program (unknown dispatch at 0x800B2C38 and 0x800B2DD0). `tools/run/arenas.sh` shows it.
+- On a new memory card Battle mode opens Crate Crush, Polar Push, Pogo Pandemonium and Ballistix, four levels each. The others are locked until a
+  card with an Adventure save is read. The save screens are in the engine; the only way to them that was seen is Adventure mode.
+- psxrecomp warns about this disc when no file was loaded (our commit in `crash-bash-common`).
 - This port does not remove the protection and carries no value or file for it. The file has to come from the player's own disc.
 
 ## Multitap: four players
@@ -62,7 +67,8 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - OpenBIOS starts the game (entry at VBlank 121). Order: legal screen, Universal, Eurocom, title logo, language, main menu. With START and CROSS
   pressed all along the main menu comes about 2200 VBlanks after the start. While a logo loads, the game does not read its pads.
 - Menu shown: 0x8009D980 points to its record of 0x14 bytes in the titles part, and is 0 before the first menu: 0x800BBDB8 Select Game Type,
-  0x800BBDCC number of players, 0x800BBDE0 Adventure Mode. The line chosen in Select Game Type is at 0x800BC5C4. 0x8005ADC8 looks like a menu number and is not one.
+  0x800BBDCC number of players, 0x800BBDE0 Adventure Mode. Language: 0x8004EA28 (0 English, 1 French). While the language list shows,
+  0x8009FFD8 points to its second line (0x800B37D0). The line chosen in Select Game Type is at 0x800BC5C4. 0x8005ADC8 looks like a menu number and is not one.
 - Region: 0x8002D194 reads the letter at 0xBFC7FF52 of the BIOS ('E' Europe, 'A' America, else Japan). OpenBIOS holds 0 there, so the game takes
   the Japanese branch, runs at 60 Hz for a moment, then sets PAL 50 Hz by itself. What else depends on it was not looked for.
 
