@@ -46,6 +46,12 @@ overlay_region_floor = "0x7A498"
 renderer = "opengl"
 aspect_ratio = "4:3"
 
+# Used only when the 16:9 mod is on (mods/preloaded): the 3D coordinates are compressed before the game sees them, so what its own screen
+# tests throw away at 4:3 is drawn at the sides.
+[widescreen]
+gte_game_mode = true
+native_wide = false
+
 # Four players sit on one multitap in port 1: the game reads its pads 1-A to 1-D there (0x80065674).
 # The runtime builds the multitap only with MAX_PLAYERS 5 or more: see CMakeLists.txt.
 [controller]

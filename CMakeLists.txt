@@ -9,6 +9,10 @@ project(Crash_Bash LANGUAGES C CXX)
 
 set(PSX_SETUP_WIZARD ON CACHE BOOL
     "First-run setup wizard + Generate & rebuild in the launcher" FORCE)
+# Without this the launcher does not make the HD pack: the switch goes on and nothing happens. Our only preparer, crashbash_hd_textures.cpp,
+# uses no window, OpenGL or main-thread service.
+set(PSX_LAUNCHER_MOD_COMMIT_WORKER_SAFE ON CACHE BOOL
+    "Run mod preparation on the launcher's worker, with progress" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 psxrecomp_add_game_runtime(psx-runtime
@@ -32,6 +36,15 @@ psxrecomp_add_game_runtime(psx-runtime
 
 # The message when a part of the game needs the missing .sbi file (package mods/preloaded/packages/crash-bash.sbi-notice).
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_sbi_notice.c")
+
+# 16:9 (package mods/preloaded/packages/crash-bash.widescreen), off unless the player turns it on.
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_widescreen.c")
+
+# HD textures made from the player's disc (crash-bash.hd-textures): it runs tools/assets/bash_hdpack.py with the Python that builds the game.
+find_package(Python3 COMPONENTS Interpreter)
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_hd_textures.cpp")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_hd_textures.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "CB_PYTHON=\"${Python3_EXECUTABLE}\";CB_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD
