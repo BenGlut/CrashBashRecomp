@@ -13,7 +13,7 @@ The part after a texture set is the model that wears it. Its faces say which bor
           this palette"""
 import collections, os, re, struct, zlib
 PROGRAM, TABLE, PARTS = 'SCES_028.34', 0x8004EA64, 1349
-SCREENS, SCREEN = range(138, 143), (512, 240)      # the full-screen pictures of the start, and what the game sends of each
+SCREENS, SCREEN = (140, 141), (512, 256)      # the two full-screen pictures of the start (Universal, Sony) as the game sends them. Nothing in this version of the game names 138, 139 or 142
 
 class Disc:
     """a raw image (2352 bytes a sector) of one data track"""
