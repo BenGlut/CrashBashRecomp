@@ -14,6 +14,7 @@ State on 2026-12-26: version 0.1.0 is being prepared. Scripts played it; no pers
 | The three other levels of Crate Crush open with four players | Mac mini, program built from source |
 | Without an `.sbi`: Adventure mode, Polar Push, Pogo Pandemonium and Ballistix each say what is missing and the game closes; a message says it at each start too | Mac mini, program built from source |
 | 30 minutes of battles without a stop, 4 of them won: no half minute below 49.7 pictures a second, 0 sound gaps, 0 unknown code, 2828 instructions interpreted | kit, Mac mini |
+| Real sound device, the game's volume at zero: 0 gaps and 0 lost samples in 2 minutes of battle | MacBook, kit made there from the same code |
 | Level of the menu's music: within 0.1 dB of a second model of the sound chip that plays the same notes | Mac mini, program built from source |
 
 The Windows kit was unpacked and its program and tools started on a clean Windows, without a disc.
