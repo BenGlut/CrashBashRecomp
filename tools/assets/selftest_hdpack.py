@@ -49,15 +49,15 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         disc = os.path.join(t, 'disc.bin'); image(disc); arts, sheets = tool.collect(g.Disc(disc)); by = {a.px: a for a in arts}
         assert len(sheets) == 6 and len(arts) == 6, 'found %d pictures and %d drawings: 4 of the set and 2 frames' % (len(sheets), len(arts))
-        left, right = by[tuple(ramp[0])], by[tuple(ramp[1])]; W = 32 + 2 * tool.REACH
+        left, right = by[tuple(ramp[0])], by[tuple(ramp[1])]; W = 32 + 2 * d.REACH
         assert left.around[1] and right.around[0] and not left.around[0] and not left.around[2], 'the two halves of the slope are not neighbours, or have too many'
-        row = tool.wide(left)[(tool.REACH + 9) * W:(tool.REACH + 10) * W]; assert row[-tool.REACH:] == [grey[v] for v in ramp[1][9 * 32:9 * 32 + tool.REACH]], 'the picture does not go on in its neighbour'
+        row = d.wide(left)[(d.REACH + 9) * W:(d.REACH + 10) * W]; assert row[-d.REACH:] == [grey[v] for v in ramp[1][9 * 32:9 * 32 + d.REACH]], 'the picture does not go on in its neighbour'
         assert by[tuple(noise)].pal == tuple(grey), 'the last picture does not have the colours that the model says'
-        assert by[tuple(frames[1])].joints[1], 'a frame of a moving picture has lost its neighbours'
+        assert by[tuple(frames[1])].more[1], 'a frame of a moving picture has lost its neighbours'
         out = os.path.join(t, 'pack'); t0 = time.time(); p = launch(disc, out, *sys.argv[1:]); lines = p.stdout.read().splitlines(); assert p.wait(600) == 0 and lines[-1].startswith(b'@1.000 '), lines[-3:]
-        made = os.path.join(out, tool.IMAGES); names = sorted(os.listdir(made)); print('whole run: %d pictures, %.1f s, last %r' % (len(names), time.time() - t0, lines[-1]))
-        assert tool.info(out)[0] == tool.VERSION and tool.untouched(out) and os.path.isfile(os.path.join(out, 'status.txt'))
-        find = lambda px: d.read_png(os.path.join(made, next(n for n in names if n.startswith('%08x-' % zlib.crc32(nibbles(px)))))); both = tool.info(out)[1] == 2
+        made = os.path.join(out, tool.TOOL.images); names = sorted(os.listdir(made)); print('whole run: %d pictures, %.1f s, last %r' % (len(names), time.time() - t0, lines[-1]))
+        assert d.info(tool.TOOL, out)[0] == tool.VERSION and d.untouched(tool.TOOL, out) and os.path.isfile(os.path.join(out, 'status.txt'))
+        find = lambda px: d.read_png(os.path.join(made, next(n for n in names if n.startswith('%08x-' % zlib.crc32(nibbles(px)))))); both = d.info(tool.TOOL, out)[1] == 2
         for crc, s in sheets.items():
             w, h, c, b = d.read_png(os.path.join(made, next(n for n in names if n.startswith('%08x-' % crc)))); assert (w, h) == (s['w'] * 16, s['h'] * 4), 'the picture is not 4 times larger'
         w, h, c, b = find(ball); ink = lambda X, Y: b[(Y * w + X) * c + (3 if both else 0)] != 0
@@ -65,7 +65,7 @@ def main():
         a, b = find(ramp[0]), find(ramp[1]); jump = max(abs(a[3][(y * 128 + 127) * a[2]] - b[3][y * 128 * b[2]]) for y in range(128)); assert jump <= (16 if both else 1), 'a line between two neighbours: %d' % jump
         try_out = os.path.join(t, 'cancel'); p = launch(disc, try_out); p.stdout.readline(); t0 = time.time(); p.stdin.close(); p.stdout.read(); rc = p.wait(20); left = os.path.isdir(try_out) and os.listdir(try_out)
         assert rc != 0 and not left, 'cancel: rc %d, left behind %r' % (rc, left); print('cancel: rc %d after %.1f s, nothing left' % (rc, time.time() - t0))
-        theirs = os.path.join(t, 'theirs', tool.IMAGES); os.makedirs(theirs); open(os.path.join(theirs, 'mine.png'), 'w').close(); p = launch(disc, os.path.dirname(theirs)); p.stdout.read()
+        theirs = os.path.join(t, 'theirs', tool.TOOL.images); os.makedirs(theirs); open(os.path.join(theirs, 'mine.png'), 'w').close(); p = launch(disc, os.path.dirname(theirs)); p.stdout.read()
         assert p.wait(60) != 0 and os.listdir(theirs) == ['mine.png'], 'a pack that the tool did not make was touched'
         extra = os.path.join(made, '12345678-index.png'); open(extra, 'w').close(); os.utime(extra, (time.time() + 60,) * 2); p = launch(disc, out); p.stdout.read()
         assert p.wait(60) == 0 and any(f.startswith('your-pictures-') for f in os.listdir(out)), 'a picture that the player added was not kept aside'
