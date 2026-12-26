@@ -1,12 +1,16 @@
-Crash Bash Recompiled 0.2.0 (European disc, SCES-02834), now with **HD textures made on your computer from your own disc** and an **optional 16:9 picture**. Both are off
-until you turn them on in the launcher (MODS). Still early work: scripts played it, no person has yet.
+Crash Bash Recompiled 0.2.1 (European disc, SCES-02834): the 0.2.0 game on the newest framework of our other games. Nothing new to play. Still early work: scripts played
+it, no person has yet.
 
-**New in 0.2.0**
-- **HD Textures (from your disc)**: turn it on, the textures are made once, with a progress bar, then press PLAY. The first pass rounds the outlines; the second is an AI
-  (Real-ESRGAN, about 50 MB, downloaded once from its own page) that draws the textures of the menus, characters and arenas 4 times larger. About 2 minutes on an Apple M4, 4 on an M1, and 210 MB. Without a graphics card
+**New in 0.2.1**
+- Building the game: data that looks like code is no longer compiled, and a very large file of generated code is cut into several.
+- On Apple Silicon and other ARM computers, the check of the code that the game loads from the disc uses the processor's own instructions.
+- When the game meets code that was not translated, the crash report gives the real number. Before, it always said zero.
+
+**Since 0.2.0, off until you turn them on in the launcher (MODS)**
+- **HD Textures (from your disc)**: made once on your computer from your own disc, with a progress bar, then press PLAY. The first pass rounds the outlines; the second is an AI
+  (Real-ESRGAN, about 50 MB, downloaded once from its own page) that draws the textures 4 times larger. About 2 minutes on an Apple M4, 4 on an M1, and 210 MB. Without a graphics card
   for it, or with "Pass 2" unticked, the first pass alone is used. No texture of the game is in the kit.
 - **Widescreen 16:9**: more of the arena at both sides; faces, health bars, timer and texts keep their shape.
-- The launcher's mods can be changed without the `.sbi` file of the disc.
 
 **You need your own disc**, as a `.cue` file with its `.bin`. **No BIOS file is needed**: the free OpenBIOS is in the kit.
 

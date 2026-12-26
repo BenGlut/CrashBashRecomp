@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.1 - 2026-12-26
+
+Nothing new to play: the game code is the same, the framework under it is newer (`kit-common` 4136b79e, seven corrections made for the other games).
+
+- Building the game: data that looks like code is no longer compiled, and a very large file of generated code is cut into several.
+- On Apple Silicon and other ARM computers, the check of the code that the game loads from the disc uses the processor's own instructions.
+- When the game meets code that was not translated, the crash report gives the real number. Before, it always said zero.
+- HD textures: the golden cup was counted too, every texture of it is replaced.
+
 ## 0.2.0 - 2026-12-26
 
 Two options, both off until you turn them on in the launcher (Mods).
