@@ -120,14 +120,16 @@ Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4373. The 
 ```bash
 tools/heavy_lock.sh crashbash-gen tools/run/generate.sh
 tools/heavy_lock.sh crashbash-build tools/run/build.sh
+tools/heavy_lock.sh crashbash-build tools/run/build.sh dev                                           # in build-dev/, with the engine's histories: film.py, loudness.py
 tools/heavy_lock.sh crashbash-title tools/run/run.sh build-release tools/run/route.py title
 tools/heavy_lock.sh crashbash-walk tools/run/run.sh build-release tools/run/walk.py "2300 CROSS 700"
 tools/heavy_lock.sh crashbash-battle tools/run/run.sh build-release tools/run/route.py battle
 tools/heavy_lock.sh crashbash-soak tools/run/run.sh build-release tools/run/route.py soak 1800      # 30 minutes of battles
-tools/heavy_lock.sh crashbash-sound env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/loudness.py && tools/run/loudness_check.py logs/sound
+tools/heavy_lock.sh crashbash-levels env GAME_HD=work/hd/pass2 GAME_WIDE=1 IR=4x tools/run/run.sh build-release tools/run/levels.py 180 2    # memory, four levels
+tools/heavy_lock.sh crashbash-sound env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-dev tools/run/loudness.py && tools/run/loudness_check.py logs/sound
 tools/heavy_lock.sh crashbash-player tools/run/player.sh <kit.zip> <new folder> setup                # then battle, then soak
 tools/heavy_lock.sh crashbash-notice tools/run/sbi_notice.sh build-release box                       # the message about the missing .sbi
-tools/heavy_lock.sh crashbash-film env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.py logs/film 30
+tools/heavy_lock.sh crashbash-film env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-dev tools/run/film.py logs/film 30
 tools/heavy_lock.sh crashbash-hdpack python3 tools/assets/bash_hdpack.py ISO/*.cue --out work/hd/pass2 --ai                    # pass 1 only without --ai
 tools/heavy_lock.sh crashbash-tour env GAME_HD=work/hd/pass2 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0 dump
 python3 tools/run/hd_seen.py ISO/*.cue work/hd/pass2                                                 # what was drawn and is not in the pack

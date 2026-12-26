@@ -6,6 +6,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 Nothing new to play: the game code is the same, the framework under it is newer (`kit-common` 4136b79e, seven corrections made for the other games).
 
+- Memory: the program no longer carries the tables in which the engine keeps its last events for developers. They took up to 600 MB and filled little
+  by little, so the game grew while you played. Found on Gran Turismo 2 first.
 - Building the game: data that looks like code is no longer compiled, and a very large file of generated code is cut into several.
 - On Apple Silicon and other ARM computers, the check of the code that the game loads from the disc uses the processor's own instructions.
 - When the game meets code that was not translated, the crash report gives the real number. Before, it always said zero.
