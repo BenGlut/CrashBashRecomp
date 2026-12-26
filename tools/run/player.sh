@@ -10,7 +10,7 @@ export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
 port() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }
 game() { # <name> <route>...: PLAY in the window, the route, then stop the game
-  local n="$1"; shift; for _ in $(seq 120); do port || break; sleep 5; done; port && { echo "port 4373 is in use"; exit 1; }
+  local n="$1"; shift; for _ in $(seq 360); do port || break; sleep 5; done; port && { echo "port 4373 is in use"; exit 1; }
   ( cd "$B" && PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:60;shot:$L/$n.png;play" exec ./Crash_Bash --hidden-window --debug-port 4373 --disc "$CUE" ) > "$L/$n.log" 2>&1 & R=$!
   for _ in $(seq 120); do port && break; kill -0 $R 2>/dev/null || break; sleep 0.5; done
   uptime; "$PY" tools/run/route.py "$@"; local c=$?; uptime; kill $R 2>/dev/null; wait $R 2>/dev/null; R=""; echo "$n: exit $c"; [ $c = 0 ] || { grep -v 'overflow dropped' "$L/$n.log" | tail -5 | cut -c1-300; exit 1; }
