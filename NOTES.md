@@ -76,6 +76,28 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - Region: 0x8002D194 reads the letter at 0xBFC7FF52 of the BIOS ('E' Europe, 'A' America, else Japan). OpenBIOS holds 0 there, so the game takes
   the Japanese branch, runs at 60 Hz for a moment, then sets PAL 50 Hz by itself. What else depends on it was not looked for.
 
+## Textures (measured on the Mac mini, 2026-12-26)
+
+- Texture sets are the even parts 0 to 1346 that start with the word 8: 408 sets, 16,362 pictures, 3,496 different ones, all of 16 or 256 colours. The part
+  after a set is the model that wears it. The layout is in `tools/assets/bash_gfx.py`; it comes from the documents of crash_bash_decomp (MIT) and holds
+  for every set of the European disc.
+- 363 pictures, the last of their set, have no palette of their own: the model says which one. 86 sets hold moving textures: 1,129 frames, sent one after the
+  other to the same place, and 108 textures that scroll by copies inside video memory.
+- The game sends each picture as it is on the disc, so a pack finds it by its CRC-32. `tools/assets/bash_hdpack.py` makes the pack from the disc
+  (`dualpass.py` holds the two passes, shared with other games): 3,775 pictures for pass 1, 4,140 more for pass 2.
+- Joints: two faces of a model that share an edge say which borders lie side by side. 2,167 borders go on in their neighbour; both passes see 12 texels of it.
+  `tools/assets/joint_check.py` measures the step between two borders over 4,464 joints, 0 to 255, on average: disc 5.9 (usual neighbour) and 8.3 (another one),
+  pass 1 5.8 and 8.2, both passes 4.0 and 7.2.
+- The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4, four processes.
+- `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. Screens in 16 bit, if any, are not in the pack: none
+  was met.
+
+## 16:9 (looked at on the Mac mini, 2026-12-26)
+
+`mods/plugins/crashbash_widescreen.c` asks for 16:9, and `[widescreen] native_wide = false` in game.toml compresses the 3D before the game sees it. The arena goes on
+at both sides without a hole, in the menus and in Crate Crush. What is drawn flat (faces, timer, texts, frames) is a third wider. The game played the same way as in 4:3
+in the pictures compared. The other mini-games were not seen.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4373. The disc is read from `ISO/`, which git ignores.
@@ -91,6 +113,10 @@ tools/heavy_lock.sh crashbash-sound env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh bui
 tools/heavy_lock.sh crashbash-player tools/run/player.sh <kit.zip> <new folder> setup                # then battle, then soak
 tools/heavy_lock.sh crashbash-notice tools/run/sbi_notice.sh build-release box                       # the message about the missing .sbi
 tools/heavy_lock.sh crashbash-film env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.py logs/film 30
+tools/heavy_lock.sh crashbash-hdpack python3 tools/assets/bash_hdpack.py ISO/*.cue --out work/hd/pass2 --ai                    # pass 1 only without --ai
+tools/heavy_lock.sh crashbash-tour env GAME_HD=work/hd/pass2 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0 dump
+python3 tools/run/hd_seen.py ISO/*.cue work/hd/pass2                                                 # what was drawn and is not in the pack
+tools/heavy_lock.sh crashbash-launcher tools/run/launcher_hd.sh look                                 # then on, play, off: the launcher's switch
 alone.sh crashbash-sound tools/run/sound_job.sh build-release 120                                    # the real sound device, silent (alone.sh is shared)
 tools/heavy_lock.sh crashbash-build-measure tools/run/build.sh measure
 tools/heavy_lock.sh crashbash-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
