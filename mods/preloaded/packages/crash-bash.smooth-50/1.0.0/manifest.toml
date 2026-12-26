@@ -1,0 +1,23 @@
+format_version = 11
+id = "crash-bash.smooth-50"
+version = "1.0.0"
+name = "50 pictures a second (study)"
+author = "BenGlut"
+description = "Study. Crate Crush only."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-02834"
+
+[[feature]]
+id = "smooth-50"
+name = "50 pictures a second (study)"
+description = "Study. Crate Crush only."
+group = "Visual"
+default_enabled = false
+
+[[plugin]]
+feature = "smooth-50"
+id = "crash-bash.smooth-50"
+netplay = "host_only"
