@@ -17,6 +17,9 @@ State on 2026-12-26: version 0.1.0 is being prepared. Scripts played it; no pers
 | Real sound device, the game's volume at zero: 0 gaps and 0 lost samples in 2 minutes of battle | MacBook, kit made there from the same code |
 | Level of the menu's music: within 0.1 dB of a second model of the sound chip that plays the same notes | Mac mini, program built from source |
 
+"0 sound gaps" on the Mac mini means that the game always had sound ready. The silent test device used there takes about 5 % less sound than
+the game makes, and the rest is dropped. The real device dropped nothing in its 2 minutes.
+
 The Windows kit was unpacked and its program and tools started on a clean Windows, without a disc.
 
 ## Not tested

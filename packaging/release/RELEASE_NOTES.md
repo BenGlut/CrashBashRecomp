@@ -1,5 +1,3 @@
-Not released yet. The release workflow stops while this line is here: TO CHECK
-
 Crash Bash Recompiled @VERSION@: the first version, for the European disc (SCES-02834).
 
 **Install:** unpack the kit for your system, start the program, choose your own `.cue` in the setup window, then "Generate & rebuild". No game
