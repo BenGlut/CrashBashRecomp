@@ -32,7 +32,7 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
+macos = "installed from the kit and played by a script on an M1 Mac; not by a person yet"
 windows = "not tested"
 linux = "not tested"
 

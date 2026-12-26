@@ -33,6 +33,7 @@ Your memory cards are in the kit's folder, in `saves` or in `build-release/saves
 
 | What | State |
 |---|---|
+| The kit, as a new player (macOS, M1) | By a script: unzipped, built in 4 minutes from its own window, started, one battle won |
 | Logos, language, main menu | Reached on a Mac (M4) by a script, in English and in French |
 | Four controllers on the multitap | All four reach the game (script) |
 | Crate Crush, four players, Jungle Bash | Played to the golden cup by a script; 30 minutes without a stop on a Mac mini (M4) at the console's speed, no gap in the sound |
