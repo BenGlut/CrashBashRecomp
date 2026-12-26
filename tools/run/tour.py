@@ -3,6 +3,7 @@
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
+prims: with each picture the drawing commands of its last three frames, <name>.json. menus: stop after the choice of the arena.
 options: the screen of the options too. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +25,9 @@ def stop(name):
     global last; r = call('hd_textures') if HD else {}; f = frame(); part = {k: r.get(k, 0) - last.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
     ok(call('screenshot_hires', path=f'{D}/{name}.png'), 'picture'); last = r
     n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
+if 'prims' in sys.argv:                            # what each stop drew, command by command (a build with the engine's histories: tools/run/build.sh dev)
+    usual = stop
+    def stop(name): usual(name); json.dump([ok(call('gpu_frame_dump', frame=frame() - k, count=8192), 'history')['entries'] for k in (1, 2, 3)], open(f'{D}/{name}.json', 'w'))
 ok(call('pause'), 'pause')
 if frame() > 300: sys.exit(f'FAILED: paused too late, frame {frame()}')
 for p in range(1, 5): hold('', p)
@@ -42,6 +46,7 @@ for _ in range(3): tap('DOWN')
 step(60); tap('CROSS', after=400); stop('characters')
 for p in range(1, 5): tap('CROSS', p)
 step(300); stop('arenas')
+if 'menus' in sys.argv: report(); sys.exit(print('TOUR OK'))
 for _ in range(ARENA): tap('DOWN', after=40)
 for n in (200, 200, 900): tap('CROSS', after=n)
 stop('explained')
