@@ -91,7 +91,9 @@
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Four players** | One multitap in port 1, already plugged in: all four controllers reach the game |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc, measured during 30 minutes of battles |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap and nothing lost in 30 minutes of battles on a real sound device, with the volume at zero; the level of the menu's music was compared with a second model of the console's sound chip |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | English and French were used. German, Italian and Spanish are in the menu, not tested yet |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | All five, from the menus to a battle |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in about 2 minutes (M4) |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; the frames and portraits of the menus are a third wider |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, saving on the memory card and the other mini-games: **not tested yet** |
 

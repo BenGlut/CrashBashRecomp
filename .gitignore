@@ -100,3 +100,4 @@ starvation_dump.jsonl
 *.sbi
 /saves-test/
 /remote/
+hero/

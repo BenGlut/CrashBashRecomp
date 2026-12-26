@@ -56,7 +56,7 @@ text = "The free OpenBIOS is in the Crash Bash kit: no BIOS file to look for"
 
 [[adds]]
 id = "widescreen"
-text = "Optional 16:9, off by default: more of the arena at both sides; faces, counters and texts are a third wider"
+text = "Optional 16:9, off by default: more of the arena at both sides; faces, timer and texts keep their shape"
 
 [[controls]]
 pad = "D-pad"
@@ -80,7 +80,7 @@ action = "Back in the menus"
 
 [[status]]
 area = "Title screen, language, main menu"
-state = "Reached by a script on a Mac mini M4, in English and French"
+state = "Reached by a script on a Mac mini M4, in all five languages"
 
 [[status]]
 area = "Crate Crush, four players on a multitap"
@@ -100,3 +100,6 @@ state = "Not tested: only Adventure mode saves"
 
 [[known_issues]]
 text = "The disc is copy protected: without the .sbi file made from your own disc, only Crate Crush runs. The project does not provide this file."
+
+[[known_issues]]
+text = "In 16:9 the frames, portraits and small pictures of the menus are a third wider than in 4:3."

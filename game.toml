@@ -33,6 +33,8 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# The end of a picture: crash-bash.widescreen narrows the faces and health bars there (mods/plugins/crashbash_widescreen.c).
+mod_function_entry_funcs = ["0x80027060"]
 
 [runtime]
 window_title = "Crash Bash Recompiled"
@@ -51,6 +53,8 @@ aspect_ratio = "4:3"
 [widescreen]
 gte_game_mode = true
 native_wide = false
+auto_ui_squash = true             # flat texts, timer and fruits keep their shape, each where it is; faces and bars: mods/plugins/crashbash_widescreen.c
+auto_ui_anchor = "in_place"
 
 # Four players sit on one multitap in port 1: the game reads its pads 1-A to 1-D there (0x80065674).
 # The runtime builds the multitap only with MAX_PLAYERS 5 or more: see CMakeLists.txt.

@@ -7,8 +7,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 Two options, both off until you turn them on in the launcher (Mods).
 
 - HD Textures (from your disc): every texture 4 times larger, made on your computer from your own disc. A first pass rounds the outlines, a second one
-  (Real-ESRGAN, an AI) smooths them. Seen in the menus, the choice of characters and the four levels of Crate Crush.
-- Widescreen 16:9: more of the arena at both sides. Faces, counters and texts are a third wider. Seen in the same places.
+  (Real-ESRGAN, an AI) smooths them. Seen in the menus, the choice of characters and the four levels of Crate Crush; in the first level in all five languages.
+- Widescreen 16:9: more of the arena at both sides. Texts, timer, faces and health bars keep their shape; the frames, portraits
+  and small pictures of the menus are a third wider. Seen in the same places.
+- The launcher's mods can be changed without the `.sbi` file of the disc: before, every switch was refused and the message gave no reason.
 - The framework is the one the other games use (`kit-common` fe461d25).
 
 ## 0.1.0 - 2026-12-26

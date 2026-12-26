@@ -1,12 +1,34 @@
-Crash Bash Recompiled @VERSION@: the first version, for the European disc (SCES-02834).
+Crash Bash Recompiled 0.2.0 (European disc, SCES-02834), now with **HD textures made on your computer from your own disc** and an **optional 16:9 picture**. Both are off
+until you turn them on in the launcher (MODS). Still early work: scripts played it, no person has yet.
 
-**Install:** unpack the kit for your system, start the program, choose your own `.cue` in the setup window, then "Generate & rebuild". No game
-data and no PlayStation BIOS is included or needed (OpenBIOS is bundled).
+**New in 0.2.0**
+- **HD Textures (from your disc)**: turn it on, the textures are made once, with a progress bar, then press PLAY. The first pass rounds the outlines; the second is an AI
+  (Real-ESRGAN, about 50 MB, downloaded once from its own page) that draws every texture 4 times larger. About 2 minutes and 210 MB on an Apple M4. Without a graphics card
+  for it, or with "Pass 2" unticked, the first pass alone is used. No texture of the game is in the kit.
+- **Widescreen 16:9**: more of the arena at both sides; faces, health bars, timer and texts keep their shape.
+- The launcher's mods can be changed without the `.sbi` file of the disc.
 
-**Copy protection:** with the `.cue` and `.bin` alone only Crate Crush in Battle mode runs. The rest needs the `.sbi` file made from the same
-disc, beside the `.cue`; if you choose such a part without it, a message says so and the game closes. This project gives no such file.
+**You need your own disc**, as a `.cue` file with its `.bin`. **No BIOS file is needed**: the free OpenBIOS is in the kit.
 
-**What runs, seen on Macs (M1, M4) by test scripts:** menus in English and French, Crate Crush with four players on one
-multitap, won to the golden cup, 30 minutes at the console's speed without a gap in the sound.
+**Copy protection:** with the `.cue` and `.bin` alone only Crate Crush in Battle mode runs. The rest needs the `.sbi` file made from the same disc, beside the `.cue`; if you
+choose such a part without it, a message says so and the game closes. This project gives no such file.
 
-**Not tested:** everything that needs the `.sbi`, saving, Windows, Linux, play by a person.
+1. Download the kit of your system and unzip it. `README.md` lists the build tools to install first (Windows: none).
+2. Open **Crash_Bash**, choose your `.cue`, click **Generate & rebuild**, then play.
+
+| Tested | macOS (Apple Silicon) | Windows | Linux |
+|---|---|---|---|
+| Kit opens | TO CHECK | TO CHECK | not tested |
+| Kit set up from a disc | TO CHECK | not tested | not tested |
+| HD switch: both passes, first pass alone, PLAY, off again | TO CHECK | not tested | not tested |
+| HD textures and 16:9 in the menus and the four levels of Crate Crush | TO CHECK | not tested | not tested |
+| 30 minutes at full speed with HD and 16:9, no sound gap | TO CHECK | not tested | not tested |
+
+Known issues:
+- 16:9: the frames, portraits and small pictures of the menus are a third wider than in 4:3.
+- Memory with HD on: TO CHECK
+- HD needs OpenGL and an internal resolution of 4x or more; the second pass needs a graphics card with Vulkan or Metal.
+
+**Not tested:** everything that needs the `.sbi`, saving, a real controller, play by a person. Tell us what you see: open an issue with your system and the place in the game.
+
+Unofficial fan project, not connected to the owners of Crash Bash. Keep the built game for yourself.

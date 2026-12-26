@@ -16,8 +16,8 @@ State on 2026-12-26: version 0.1.0 is public, 0.2.0 is being prepared. Scripts p
 | 30 minutes of battles without a stop, 4 of them won: no half minute below 49.7 pictures a second, 0 sound gaps, 0 unknown code, 2828 instructions interpreted | kit, Mac mini |
 | Real sound device, the game's volume at zero: 0 gaps and 0 lost samples in 30 minutes of battles, 49.55 pictures a second or more | kit, Mac mini. Also 2 minutes on the MacBook, with a kit made there |
 | Level of the menu's music: within 0.1 dB of a second model of the sound chip that plays the same notes | Mac mini, program built from source |
-| HD textures, both passes, not in a kit yet: every visible texture replaced from the language list to a battle of four players in the four levels of Crate Crush, 0 unknown code | Mac mini, program built from source |
-| 16:9, not in a kit yet: the same places, in the same battles, the sides filled | Mac mini, program built from source |
+| HD textures, both passes, not in a kit yet: every visible texture replaced from the language list to a battle of four players in the four levels of Crate Crush, 0 unknown code; in the first level in all five languages | Mac mini, program built from source |
+| 16:9, not in a kit yet: the same places, in the same battles, the sides filled; faces, bars, timer and texts keep their shape (looked at again in the first and the last level) | Mac mini, program built from source |
 
 "0 sound gaps" in the other runs on the Mac mini means that the game always had sound ready. The silent test device used there takes about 5 % less sound than
 the game makes, and the rest is dropped. The real device dropped nothing.
@@ -29,8 +29,8 @@ The Windows kit was unpacked and its program and tools started on a clean Window
 - Everything that needs the `.sbi` file of the disc: Adventure mode, saving and loading, Polar Push, Pogo Pandemonium, Ballistix, and the mini-games
   that a new memory card keeps closed (Tank Wars, Crash Dash, Medieval Mayhem and the last arenas). Tournament mode was not opened.
 - The three other levels of Crate Crush were opened with four players, not played. Battles with two or three players.
-- German, Italian and Spanish. A real controller. The game on Windows and on Linux.
-- HD textures and 16:9 in the mini-games that need the `.sbi`; the speed of the game with them; HD textures in German, Italian and Spanish.
+- German, Italian and Spanish after the first battle. A real controller. The game on Windows and on Linux.
+- HD textures and 16:9 in the mini-games that need the `.sbi`; the speed of the game with them.
 - What a real console sounds like: the music was compared with a second model of the sound chip, not with a recording.
 
 ## Next, in this order
@@ -39,5 +39,6 @@ Each step is finished when it is proven, and written in the table above with whe
 
 1. **An `.sbi` made from the player's own disc**: Adventure mode opens, a game is saved, the program is closed, and the saved game is loaded.
 2. **Each other mini-game**, first level, with four players.
-3. **Version 0.2.0**: HD textures and 16:9 in a kit, off by default. More pictures a second is studied (NOTES.md), not promised.
+3. **Version 0.2.0**: HD textures and 16:9 in a kit, off by default. More pictures a second is studied, not promised.
+   Later, in 0.3.0: the menus' frames, portraits and small pictures in their own shape in 16:9.
 4. **A person plays**, with real controllers. Windows and Linux with a real disc: players' reports.

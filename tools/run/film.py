@@ -119,7 +119,7 @@ if f1 - f0 != i: sys.exit('FAILED: pictures and guest frames differ')
 slot('load'); a = tap(); [step(m, d) for m, d in best]; z = tap(); bars(); again = place(); print('played again', again, 'the same' if again == end else 'NOT THE SAME')
 r = ok(call('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(a), count=str(z - a)), 'sound'); still('end'); sound = r['frames'] / 44100; print(f'sound {sound:.2f} s for {i / 49.75:.2f} s of pictures')
 for x in ('one.wav', 'look.png'): os.remove(f'{D}/{x}')
-open(f'{D}/take.txt', 'w').write(f"""what: Crate Crush, Jungle Bash: one player and three of the game's own characters, 4:3, internal resolution {IR}, no mod, English{', the buttons of ' + os.path.basename(OF.rstrip('/')) if OF else ''}
+open(f'{D}/take.txt', 'w').write(f"""what: Crate Crush, Jungle Bash: one player and three of the game's own characters, 4:3, internal resolution {IR}, {'HD textures, both passes' if os.environ.get('GAME_HD') else 'original textures'}, English{', the buttons of ' + os.path.basename(OF.rstrip('/')) if OF else ''}
 first guest frame: {f0 + 1}
 pictures: {i}, one per guest frame, f0000.png to f{i - 1:04d}.png, 49.75 a second
 sound: sound.wav, 44100 Hz, {sound:.2f} s, {'the same buttons played again at a stretch from the same save state' if again == end else 'NOT the same play as the pictures'}

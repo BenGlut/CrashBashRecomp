@@ -14,7 +14,7 @@ on) if [ -n "$ESRGAN" ]; then C=mods/cache/crash-bash-hd/realesrgan-ncnn-vulkan-
   run on "wait:120;view:mods;wait:60;click:$CLICK;wait:900;shot:$S/on1.png;wait-ready;wait:60;shot:$S/on2.png;quit"; grep -i "hdpack\|prepar" "$L/on.log" | tail -4 | cut -c1-250; state;;
 pass1) rm -rf "$PACK" mods/state.toml*
   run pass1 "wait:120;view:mods;wait:60;mod-select:1;wait:60;click:$OPTION;wait:60;shot:$S/pass1-1.png;click:$CLICK;wait:900;wait-ready;wait:60;shot:$S/pass1-2.png;quit"; grep -i "hdpack\|prepar" "$L/pass1.log" | tail -4 | cut -c1-250; state;;
-play) port() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }; port && { echo "port 4373 is in use"; exit 1; }
+play) port() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }; for _ in $(seq 360); do port || break; sleep 5; done; port && { echo "port 4373 is in use"; exit 1; }
   PSX_VSYNC=0 PSX_INTERNAL_RESOLUTION="${IR:-4x}" PSX_DEBUG_SERVER=1 PSX_X_DEBUG_PAUSE=1 PSX_X_INPUT_INJECT_FULL=1 LNG_SCRIPT="wait:60;play" ./Crash_Bash --hidden-window --debug-port 4373 --disc "$CUE" > "$L/play.log" 2>&1 & R=$!
   trap 'kill $R 2>/dev/null; wait $R 2>/dev/null' EXIT; for _ in $(seq 120); do port && break; kill -0 $R 2>/dev/null || break; sleep .5; done
   cd "$W" && GAME_HD=1 "${PY:-python3}" tools/run/tour.py "$S/play" 0; grep "preloaded" "$L/play.log" | cut -c1-200;;

@@ -94,11 +94,20 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. Screens in 16 bit, if any, are not in the pack: none
   was met.
 
+The launcher refused every mod switch for a right disc without its `.sbi`: its disc check answers "warning", and only "right" opened the mods. Corrected in our
+recomp-ui branch (`crash-bash-kit`), with a line in its test `launcher_mod_gate_test.c`.
+
 ## 16:9 (looked at on the Mac mini, 2026-12-26)
 
 `mods/plugins/crashbash_widescreen.c` asks for 16:9, and `[widescreen] native_wide = false` in game.toml compresses the 3D before the game sees it. The arena goes on
-at both sides without a hole, in the menus and in Crate Crush. What is drawn flat (faces, timer, texts, frames) is a third wider. The game played the same way as in 4:3
-in the pictures compared. The other mini-games were not seen.
+at both sides without a hole, in the menus and in Crate Crush. The game played the same way as in 4:3 in the pictures compared. The other mini-games were not seen.
+
+What is drawn flat would be a third wider. `auto_ui_squash` with `auto_ui_anchor = "in_place"` gives texts, timer and fruits their shape back, each where it is (`edges`
+moves the texts of the menus). Faces and health bars lie deeper in the picture's list, where the framework does not look: the mod walks the list just before the game shows it
+(0x80027060), finds each face (64 x 32, at line 13) with the bar right behind it, and narrows both around the middle of the fruit. The menus' frames, portraits and small pictures
+stay a third wider. The mod counts its calls (`mod_counters` of the debug server; `tour.py` prints them): 2,986 pictures and 3,292 faces from the language list to a battle in 16:9.
+With the mod off it is never called, and the nine pictures of the same tour in 4:3 are those of the 0.1.0 kit, dot for dot (`tools/run/same_pictures.py`).
+The timer's colon blinks: it is missing in half of the pictures, in 4:3 too.
 
 ## Commands
 
