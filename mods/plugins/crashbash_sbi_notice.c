@@ -23,7 +23,7 @@ static int s_told;
 
 static void start(void) { s_told = 0; }
 
-static void tell(const char *name)
+static void tell_missing(const char *name)
 {
     char text[512];
     SDL_Event quit;
@@ -54,7 +54,7 @@ static void vblank(void)
     for (i = 0; i < sizeof k_parts / sizeof k_parts[0]; i++)
         if (entry == FILE_TABLE + 8u * k_parts[i].part) {
             s_told = 1;
-            tell(k_parts[i].name);
+            tell_missing(k_parts[i].name);
             return;
         }
 }
