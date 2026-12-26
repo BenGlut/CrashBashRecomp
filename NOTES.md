@@ -69,6 +69,7 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - Menu shown: 0x8009D980 points to its record of 0x14 bytes in the titles part, and is 0 before the first menu: 0x800BBDB8 Select Game Type,
   0x800BBDCC number of players, 0x800BBDE0 Adventure Mode. Language: 0x8004EA28 (0 English, 1 French). While the language list shows,
   0x8009FFD8 points to its second line (0x800B37D0). The line chosen in Select Game Type is at 0x800BC5C4. 0x8005ADC8 looks like a menu number and is not one.
+- Crate Crush: the cups won by players 1 to 4 are four bytes at 0x8005C4BC, set back to 0 when a new battle starts. A round lasts 90 s; a draw gives no cup.
 - Region: 0x8002D194 reads the letter at 0xBFC7FF52 of the BIOS ('E' Europe, 'A' America, else Japan). OpenBIOS holds 0 there, so the game takes
   the Japanese branch, runs at 60 Hz for a moment, then sets PAL 50 Hz by itself. What else depends on it was not looked for.
 
