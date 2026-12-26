@@ -2,7 +2,7 @@
 """film.py <folder> [seconds]: film one battle of Crate Crush, one player against three of the game's own: every guest picture (f0000.png and up, native
 size), the sound of the same moment (sound.wav), stills, take.txt. Start it through run.sh with PSX_X_DEBUG_PAUSE=1.
 Good play is searched: from a save state, two seconds at a time, many ways to move are tried at full speed and the best one is kept (own health up, the
-others' down, read from the four bars on the screen). Then the whole is played once picture by picture, and once more at a stretch for the sound."""
+others' down, read from the four bars on the screen, and much ground covered). Then the whole is played once picture by picture, and once more at a stretch for the sound."""
 import hashlib, os, random, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -73,14 +73,15 @@ slot('save'); print(call('savestate_status')); rng = random.Random(int(os.enviro
 for part in range(SEC // 2):
     slot('save', 2); b0 = bars(); tries = []
     for k in range(int(os.environ.get('TRIES', 8))):
-        slot('load', 2); way = []; n = 0; x, y = at                                     # x, y: about where the player is; it goes through the middle
+        slot('load', 2); way = []; n = 0; x, y = at; gone = 0; wide = k % 2                                     # x, y: about where the player is; it goes through the middle
         while n < 98:
-            tx, ty = rng.uniform(.2, .8), rng.uniform(.2, .8); d = '+'.join(filter(None, ('UP' if ty < y - .1 else 'DOWN' if ty > y + .1 else '', 'LEFT' if tx < x - .1 else 'RIGHT' if tx > x + .1 else ''))) or 'UP'
+            tx, ty = (rng.uniform(.2, .8), rng.uniform(.2, .8)) if wide else (x + rng.uniform(-.4, .4), y + rng.uniform(-.4, .4)); d = '+'.join(filter(None, ('UP' if ty < y - .1 else 'DOWN' if ty > y + .1 else '', 'LEFT' if tx < x - .1 else 'RIGHT' if tx > x + .1 else ''))) or 'UP'
             m = min(98 - n, rng.randint(10, 24)); way.append((m, d)); n += m; go = m * SPEED / (1.4 if '+' in d else 1)
-            x = min(1, max(0, x + go * (('RIGHT' in d) - ('LEFT' in d)))); y = min(1, max(0, y + go * (('DOWN' in d) - ('UP' in d))))
+            u = min(1, max(0, x + go * (('RIGHT' in d) - ('LEFT' in d)))); v = min(1, max(0, y + go * (('DOWN' in d) - ('UP' in d))))
+            gone += abs(u - x) + abs(v - y); x, y = u, v
             if n < 92 and rng.random() < .6: a = rng.choice(['CIRCLE', 'CIRCLE', 'SQUARE', 'SQUARE', 'CROSS']); way.append((4, d + '+' + a)); n += 4
         for m, d in way: step(m, d)
-        b = bars(); tries.append((round(3 * (b[0] - b0[0]) - sum(b[1:]) + sum(b0[1:]), 2), k, way, b, (x, y)))
+        b = bars(); tries.append((round(3 * (b[0] - b0[0]) - sum(b[1:]) + sum(b0[1:]) + .25 * gone - (2 if b[0] < .35 else 0), 2), k, way, b, (x, y)))
     tries.sort(key=lambda x: -x[0]); s, k, way, b, at = tries[0]; slot('load', 2); [step(m, d) for m, d in way]; best += [(2, '')] + way; print(f'part {part}: {[x[0] for x in tries]} bars {[round(x, 2) for x in b]} {time.time() - t:.0f} s', flush=True)
 turbo(0); print('cups', list(ram(CUPS, 4)))
 def place(): return hashlib.sha256(ram(CUPS, 4) + ram(0x800527F0, 0x2C0) + open(f'{D}/look.png', 'rb').read()).hexdigest()[:16], bars()
