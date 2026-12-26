@@ -22,11 +22,11 @@ choose such a part without it, a message says so and the game closes. This proje
 | Kit set up from a disc | yes | not tested | not tested |
 | HD switch: both passes, first pass alone, PLAY, off again | TO CHECK | not tested | not tested |
 | HD textures and 16:9 in the menus and the four levels of Crate Crush | yes (built from source) | not tested | not tested |
-| 30 minutes at full speed with HD and 16:9, no sound gap | yes (built from source) | not tested | not tested |
+| 30 minutes at full speed with HD and 16:9, no sound gap | yes (built from source, commit c7af17a: the same game code) | not tested | not tested |
 
 Known issues:
 - 16:9: the frames, portraits and small pictures of the menus are a third wider than in 4:3.
-- Memory: about 1.2 GB with HD on, 0.8 GB without.
+- Memory: about 1.2 GB with HD on, 0.8 GB without. After 30 minutes it still grew by about 1 MB a minute.
 - HD needs OpenGL and an internal resolution of 4x or more; the second pass needs a graphics card with Vulkan or Metal.
 
 **Not tested:** everything that needs the `.sbi`, saving, a real controller, play by a person. Tell us what you see: open an issue with your system and the place in the game.
