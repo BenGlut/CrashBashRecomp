@@ -22,10 +22,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/hero.webp" alt="Four characters fight with crates in the jungle. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="880">
+  <img src="docs/readme/hero.webp" alt="Four characters fight with crates in the jungle. A line moves across the picture: the resolution of the console on its left, four times that with HD textures on its right" width="880">
 </p>
 
-<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: 4x with <b>DualPass HD</b>, made from your own disc.</sub></p>
 
 <div align="center">
 
