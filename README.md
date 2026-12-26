@@ -258,7 +258,9 @@ fifteen parts of the game, the multitap and the copy protection work.
 
 - **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
 - **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
-- **[crash_bash_decomp](https://github.com/jake-r-r-w/crash_bash_decomp)** by jake-r-r-w (MIT): names and facts of the game's code.
+- **[crash_bash_decomp](https://github.com/jake-r-r-w/crash_bash_decomp)** by jake-r-r-w (MIT): names and facts of the game's code, and the
+  layout of its textures.
+- **[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)** by Xintao Wang and others (BSD-3-Clause): the second pass of the HD textures.
 - Two other projects on this game were read for facts, and no code was taken from them:
   [psx-crash-bash](https://github.com/SomeoneIsWorking/psx-crash-bash) and [BashRecomp](https://github.com/NyperYuhgard/BashRecomp).
 

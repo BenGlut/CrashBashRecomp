@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 - not released
+
+Two options, both off until you turn them on in the launcher (Mods).
+
+- HD Textures (from your disc): every texture 4 times larger, made on your computer from your own disc. A first pass rounds the outlines, a second one
+  (Real-ESRGAN, an AI) smooths them. Seen in the menus, the choice of characters and the four levels of Crate Crush.
+- Widescreen 16:9: more of the arena at both sides. Faces, counters and texts are a third wider. Seen in the same places.
+- The framework is the one the other games use (`kit-common` fe461d25).
+
 ## 0.1.0 - 2026-12-26
 
 First version, for the European disc (SCES-02834).

@@ -38,13 +38,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/bash_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SCES-02834-dualpass --ai"
+ai_pass = true
+time = "about 2 minutes on an M4 Mac"
+size = "about 210 MB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]
 id = "players"
@@ -53,6 +53,10 @@ text = "Four players on a multitap, already plugged in: give each one a controll
 [[adds]]
 id = "disc"
 text = "The free OpenBIOS is in the Crash Bash kit: no BIOS file to look for"
+
+[[adds]]
+id = "widescreen"
+text = "Optional 16:9, off by default: more of the arena at both sides; faces, counters and texts are a third wider"
 
 [[controls]]
 pad = "D-pad"
@@ -81,6 +85,10 @@ state = "Reached by a script on a Mac mini M4, in English and French"
 [[status]]
 area = "Crate Crush, four players on a multitap"
 state = "Played to the golden cup by a script on a Mac mini M4, 30 minutes at full speed without a gap in the sound; not played by a person yet"
+
+[[status]]
+area = "HD textures and 16:9, both off by default"
+state = "Seen in the menus and in battles of the four levels of Crate Crush by a script on a Mac mini M4; no person has played with them yet"
 
 [[status]]
 area = "Adventure mode, Polar Push, Pogo Pandemonium, Ballistix"

@@ -88,6 +88,8 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - Joints: two faces of a model that share an edge say which borders lie side by side. 2,167 borders go on in their neighbour; both passes see 12 texels of it.
   `tools/assets/joint_check.py` measures the step between two borders over 4,464 joints, 0 to 255, on average: disc 5.9 (usual neighbour) and 8.3 (another one),
   pass 1 5.8 and 8.2, both passes 4.0 and 7.2.
+- Counted with both passes in the four levels of Crate Crush, French: every draw replaced in the first three; in the fourth 0.1 to 0.6 % stay, all of one
+  picture of 64 x 16 without a visible dot.
 - The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4, four processes.
 - `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. Screens in 16 bit, if any, are not in the pack: none
   was met.
