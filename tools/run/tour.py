@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""tour.py <folder> [arena 0 to 3] [lang=0 to 4] [dump] [clock] [options] [results]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
+"""tour.py <folder> [arena 0 to 3] [lang=0 to 4] [dump] [clock] [options] [results] [gold]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
-options: the screen of the options too. results: the battle goes on for 10,000 frames or to the golden cup, counted every 1500 frames. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
+options: the screen of the options too. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -55,7 +55,8 @@ for k in range(2, 5):
     step(90); stop(f'battle{k}')
 if 'results' in sys.argv:
     cups = lambda: list(ram(0x8005C4BC, 4)); r = random.Random(3); left = 4
-    for k in range(1, 200):
+    if 'gold' in sys.argv: [ok(call('write_ram', addr=hex(0x8005C4BC + p), val='0x2'), 'cups') for p in range(4)]; print('cups written', cups())
+    for k in range(1, 700 if 'gold' in sys.argv else 200):
         for p in range(1, 5): hold(r.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+CIRCLE', 'LEFT+SQUARE', 'RIGHT+CIRCLE', 'DOWN+SQUARE']) if max(cups()) < 3 else '', p)
         step(50 if max(cups()) < 3 else 150)
         if max(cups()) == 3: left -= 1; stop(f'golden cup {4 - left}')

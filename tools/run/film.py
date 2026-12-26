@@ -4,12 +4,13 @@ size), the sound of the same moment (sound.wav), stills, take.txt. Start it thro
 Good play is searched: from a save state, two seconds at a time, many ways to move are tried at full speed and the best one is kept (own health up, the
 others' down, read from the four bars on the screen, and much ground covered). Then the whole is played once picture by picture, and once more at a stretch for the sound.
 The buttons are kept in inputs.txt. film.py <folder> of=<take>: no search, the buttons of that take from the save state it left (same program, same card folder).
+arena=1 to 3: another level of Crate Crush than the first, Jungle Bash.
 With IR=4x in front of run.sh: the same pictures at another resolution. STATE=1: the search again from the save state that is there."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib, os, random, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
-OF = next((a[3:] for a in sys.argv[2:] if a.startswith('of=')), ''); IR = os.environ.get('IR', 'native'); SHOT = 'screenshot_file' if IR == 'native' else 'screenshot_hires'
+ARENA = next((int(a[6:]) for a in sys.argv[2:] if a.startswith('arena=')), 0); OF = next((a[3:] for a in sys.argv[2:] if a.startswith('of=')), ''); IR = os.environ.get('IR', 'native'); SHOT = 'screenshot_file' if IR == 'native' else 'screenshot_hires'
 D = os.path.abspath(sys.argv[1]); SEC = next((int(a) for a in sys.argv[2:] if a.isdigit()), 30); ST = D + '/stills'; os.makedirs(ST, exist_ok=True)
 TABLE, LOADED, SLOT, MENU, TEXT, CUPS = 0x8004EA64, 0x8009DB24, 0x800B29B8, 0x8009D980, 0x8009FFD8, 0x8005C4BC; MAIN, PLAYERS, FRANCAIS = 0x800BBDB8, 0x800BBDCC, 0x800B37D0
 bash = lambda: u32(LOADED) - TABLE == 8 * 1089 and u32(SLOT) == 0x60
@@ -57,8 +58,8 @@ def bars():                                       # green pixels of the four hea
                 R, G, B = r[y][3 * x:3 * x + 3]; n += G > 90 and G > R + 25 and G > B + 25
             best[p] = max(best[p], n / (w * .1))
     return best
-def panel():                                      # a page of explanations lies over the arena: its yellow frame
-    w, h, r = look(0.8); return max(sum(r[y][3 * x] > 130 and r[y][3 * x + 1] > 130 and r[y][3 * x + 2] < 120 for y in range(int(h * .3), int(h * .78))) for x in range(int(w * .08), int(w * .14))) > h * .3
+def panel():                                      # a page of explanations lies over the arena: its yellow frame, pale over the snow
+    w, h, r = look(0.8); return max(sum(r[y][3 * x] > 130 and r[y][3 * x + 1] > 130 and r[y][3 * x + 2] < min(r[y][3 * x:3 * x + 2]) - 25 for y in range(int(h * .3), int(h * .78))) for x in range(int(w * .08), int(w * .14))) > h * .15
 def step(n, keys=''):
     b = NONE
     for k in filter(None, keys.split('+')): b &= ~(1 << BIT[k])
@@ -71,6 +72,7 @@ turbo = lambda on: ok(call('turbo', enabled=int(on)), 'turbo')
 put(1); reach('language', lambda: u32(TEXT) == FRANCAIS, 'START'); still('language'); reach('main-menu', lambda: u32(MENU) == MAIN, 'CROSS'); frames(120); still('menu')
 press('DOWN'); reach('players', lambda: u32(MENU) == PLAYERS, 'CROSS'); frames(60); still('players')
 press('CROSS', after=250); still('characters'); press('CROSS', after=250); still('characters-2')
+if ARENA and not (OF or os.environ.get('STATE')): frames(100); [press('DOWN', after=60) for _ in range(ARENA)]; still('arena')
 READY = OF or os.environ.get('STATE')
 if READY: ok(call('pause'), 'pause'); put(1); slot('load'); step(100)           # the first load of a run does not always play the same
 else:
@@ -119,7 +121,7 @@ if f1 - f0 != i: sys.exit('FAILED: pictures and guest frames differ')
 slot('load'); a = tap(); [step(m, d) for m, d in best]; z = tap(); bars(); again = place(); print('played again', again, 'the same' if again == end else 'NOT THE SAME')
 r = ok(call('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(a), count=str(z - a)), 'sound'); still('end'); sound = r['frames'] / 44100; print(f'sound {sound:.2f} s for {i / 49.75:.2f} s of pictures')
 for x in ('one.wav', 'look.png'): os.remove(f'{D}/{x}')
-open(f'{D}/take.txt', 'w').write(f"""what: Crate Crush, Jungle Bash: one player and three of the game's own characters, 4:3, internal resolution {IR}, {'HD textures, both passes' if os.environ.get('GAME_HD') else 'original textures'}, English{', the buttons of ' + os.path.basename(OF.rstrip('/')) if OF else ''}
+open(f'{D}/take.txt', 'w').write(f"""what: Crate Crush, {'Jungle Bash' if not ARENA else f'level {ARENA + 1}'}: one player and three of the game's own characters, 4:3, internal resolution {IR}, {'HD textures, both passes' if os.environ.get('GAME_HD') else 'original textures'}, English{', the buttons of ' + os.path.basename(OF.rstrip('/')) if OF else ''}
 first guest frame: {f0 + 1}
 pictures: {i}, one per guest frame, f0000.png to f{i - 1:04d}.png, 49.75 a second
 sound: sound.wav, 44100 Hz, {sound:.2f} s, {'the same buttons played again at a stretch from the same save state' if again == end else 'NOT the same play as the pictures'}

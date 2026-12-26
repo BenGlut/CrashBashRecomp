@@ -16,7 +16,8 @@
   "explanations and level 2 en": [1089456, 1089456],
   "explanations and level 3 en": [1008429, 1008429],
   "explanations and level 4 en": [1142053, 1147071],
-  "level 1, rounds to their end, results and a cup won": [5402365, 5402365]
+  "level 1, rounds to their end, results and a cup won": [5402365, 5402365],
+  "level 1, golden cup (two cups each written into the memory first)": [381844, 381844]
  },
  "files": {
   "looked_at": 1352,
@@ -28,6 +29,6 @@
   "Parts 138 to 142: five full-screen pictures of the start (legal notice, big Crash Bash logo, Universal, Sony, Eurocom). 16 bits without a colour table, sent straight to the screen, not a texture.",
   "Of the 16,362 pictures in the texture sets the tool leaves 98: 72 are copies of one test pattern of 16 x 16 without a colour table, 26 have no visible dot. 25 more sets hold only that test pattern and are not counted as files with pictures.",
   "Level 4: the 0.3 % of draws without an HD picture are all of one picture of 64 x 16 without a visible dot.",
-  "Not counted in the running game: the golden cup, Tournament, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix) or a saved game. Their textures are read from the disc and are in the pack."
+  "Not counted in the running game: Tournament, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix) or a saved game. Their textures are read from the disc and are in the pack."
  ]
 }
