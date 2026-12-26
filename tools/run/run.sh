@@ -19,6 +19,7 @@ if [ -n "${GAME_HD:-}${GAME_WIDE:-}" ]; then
   [ -z "${GAME_HD:-}" ] || { ln -s "$GAME_HD" "$PACK"; option hd-textures; }; [ -z "${GAME_WIDE:-}" ] || option widescreen
 fi
 listening() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }
+for _ in $(seq 360); do listening || break; sleep 5; done            # a run in another folder: wait for it, half an hour at most
 listening && { echo "port 4373 is in use"; options_off; exit 1; }
 CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }; options_off' EXIT
 start() {                                   # 0 = the game runs and its debug server listens

@@ -26,6 +26,10 @@ def dump(name):
     with open(f'{W}/logs/ram/{name}.bin', 'wb') as f:
         for a in range(0, 0x200000, 0x1000): f.write(ram(0x80000000 + a, 0x1000))
 
+def memory():                                                     # megabytes of the game's program
+    import subprocess; pid = subprocess.run(['lsof', '-t', '-nP', '-iTCP:4373', '-sTCP:LISTEN'], capture_output=True, text=True).stdout.split()
+    return int(subprocess.run(['ps', '-o', 'rss=', '-p', pid[0]], capture_output=True, text=True).stdout or 0) // 1024 if pid else 0
+FLIPS = 0x8005D274                                                # one more for each new picture
 for p in range(1, 5): put(p)
 def loud():
     if GOAL == 'sound' and call('audio_stats')['taps'][2]['nonzero']: sys.exit('FAILED: the sound is not silent')
@@ -55,7 +59,7 @@ if GOAL in ('battle', 'soak', 'sound'):                                    # few
     shot('cups-to-win')
 reach('crate-crush', lambda: overlay() == 'bash', 'CROSS', port=one, patience=200)       # arena, kind of battle, number of cups
 if GOAL == 'walk': dump('match-0')
-NEED = 2 if GOAL in ('battle', 'soak', 'sound') else 3; rng = random.Random(1); t0 = last = time.time(); f0 = f1 = frame(); n = 0; bad = []; won = [0] * 4; battles = 0; gaps = lambda: call('audio_stats')['out'].get('underruns'); drops = lambda: call('audio_stats')['out']['overflow_drops']; g0, d0 = gaps(), drops()
+NEED = 2 if GOAL in ('battle', 'soak', 'sound') else 3; rng = random.Random(1); t0 = last = time.time(); f0 = f1 = frame(); p1 = u32(FLIPS); n = 0; bad = []; won = [0] * 4; battles = 0; gaps = lambda: call('audio_stats')['out'].get('underruns'); drops = lambda: call('audio_stats')['out']['overflow_drops']; g0, d0 = gaps(), drops()
 while time.time() - t0 < LONG and overlay() == 'bash':
     for p in range(4): put(found[p], rng.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+RIGHT', 'DOWN+LEFT', 'CROSS', 'SQUARE', 'CIRCLE', 'UP+CROSS']))
     loud(); frames(rng.randint(6, 24)); cups = list(ram(CUPS, 4))
@@ -70,7 +74,7 @@ while time.time() - t0 < LONG and overlay() == 'bash':
         elif not any(cups) and 0 < max(won) < NEED: fail(f'the cups went from {won} to 0 and no winner was seen')
         won = cups
     if time.time() - last > (30 if GOAL == 'soak' else 10):
-        v = (frame() - f1) / (time.time() - last); last, f1 = time.time(), frame(); n += 1; g = gaps(); say(f'match {v:.2f} VBlanks a second, sound gaps {g}, unknown code {call("dispatch_stats")["miss_total"]}')
+        v = (frame() - f1) / (time.time() - last); new = (u32(FLIPS) - p1) / (time.time() - last); last, f1, p1 = time.time(), frame(), u32(FLIPS); n += 1; g = gaps(); say(f'match {v:.2f} VBlanks a second, {new:.1f} new pictures, {memory()} MB, sound gaps {g}, unknown code {call("dispatch_stats")["miss_total"]}')
         if v < 49: bad.append(f'{v:.1f} VBlanks a second at {last - t0:.0f} s')
         if g: bad.append(f'{g} sound gaps at {last - t0:.0f} s')
         if GOAL != 'soak' or n % 4 == 0: shot(f'match-{n}')
