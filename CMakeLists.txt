@@ -30,6 +30,9 @@ psxrecomp_add_game_runtime(psx-runtime
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
 )
 
+# The message when a part of the game needs the missing .sbi file (package mods/preloaded/packages/crash-bash.sbi-notice).
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_sbi_notice.c")
+
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different

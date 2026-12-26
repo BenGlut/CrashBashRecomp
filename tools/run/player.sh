@@ -3,7 +3,8 @@
 # Heavy: tools/heavy_lock.sh crashbash-player ...; soak measures speed and sound: start it through the shared alone.sh.
 #  setup   unzip, open the program, click Generate & rebuild (at SETUP_CLICK="x,y"; "none" = only a picture of the window), wait until the built game opens by itself; then battle
 #  battle  open the built program, press PLAY, then the route: French, main menu, four players, Crate Crush to the golden cup
-#  soak    the same way in, then 30 minutes (SOAK_MIN) of battles at normal speed, on the real sound device at volume 0
+#  soak    the same way in, then 30 minutes (SOAK_MIN) of battles at normal speed, on the silent test device
+# The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player"; mkdir -p "$L"; CUE="$W/$(ls ISO/*.cue | head -1)"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
 export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
@@ -15,16 +16,15 @@ game() { # <name> <route>...: PLAY in the window, the route, then stop the game
   uptime; "$PY" tools/run/route.py "$@"; local c=$?; uptime; kill $R 2>/dev/null; wait $R 2>/dev/null; R=""; echo "$n: exit $c"; [ $c = 0 ] || { grep -v 'overflow dropped' "$L/$n.log" | tail -5 | cut -c1-300; exit 1; }
 }
 case "$3" in
-setup) [ -e "$K" ] && { echo "$K exists"; exit 2; }; mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1; cd "$K" || exit 1; echo "zip $(shasum -a 256 "$Z" | cut -c1-16)"; echo "VERSION $(cat VERSION)"; T=$(date +%s)
+setup) [ -e "$K" ] && { echo "$K exists"; exit 2; }; mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1; Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; mkdir -p "$K"; K="$(cd "$K" && pwd)"; echo "zip $(shasum -a 256 "$Z" | cut -c1-16)"; cd "$K" || exit 1; echo "VERSION $(cat VERSION)"; T=$(date +%s)
   S="wait:120;shot:$L/setup1.png"; [ -n "$SETUP_CLICK" ] && S="$S;click:$SETUP_CLICK;wait:600;shot:$L/setup2.png;wait:54000" || S="$S;quit"
-  env -i PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" CUE="$CUE" zsh -lc 'exec ./Crash_Bash --disc "$CUE"' > "$L/setup.log" 2>&1 & R=$!
+  env -i KIT_PATH="$KIT_PATH" PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" CUE="$CUE" zsh -lc 'export PATH="${KIT_PATH:-$PATH}"; echo "python3: $(python3 --version)"; exec ./Crash_Bash --disc "$CUE"' > "$L/setup.log" 2>&1 & R=$!
   [ -z "$SETUP_CLICK" ] && { wait $R; R=""; tail -3 "$L/setup.log" | cut -c1-200; exit 0; }
-  for _ in $(seq 240); do sleep 5; grep -q "game config .*build-release" "$L/setup.log" && break; kill -0 $R 2>/dev/null || break; done; sleep 10
+  for i in $(seq 240); do sleep 5; grep -q "game config .*build-release" "$L/setup.log" && break; kill -0 $R 2>/dev/null || break; [ $i = 36 ] && [ ! -d build-release ] && { echo "nothing is being built after 3 minutes: see $L/setup2.png"; break; }; done; sleep 10
   grep -q "game config .*build-release" "$L/setup.log" && echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
-  grep -i 'sbi' "$L/setup.log" | head -2 | cut -c1-250; ls -la build-release/Crash_Bash; du -sh .
+  head -1 "$L/setup.log"; ls -la build-release/Crash_Bash; du -sh .
   kill $R; wait $R 2>/dev/null; R=""; pkill -f "$K/build-release/"; cd "$W"; exec "$W/tools/run/player.sh" "$Z" "$K" battle;;
 battle) game battle battle 1200; find "$K" -name "card1.mcd" -exec ls -la {} \;;;
-soak) unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER; [ -e "$B/settings.toml" ] && cp "$B/settings.toml" "$L/"; printf '[audio]\nvolume = 0\n' > "$B/settings.toml"    # the real sound device, at volume 0
-  game soak soak $(( ${SOAK_MIN:-30} * 60 ));;
-*) sed -n 2,6p "$0"; exit 2;;
+soak) game soak soak $(( ${SOAK_MIN:-30} * 60 ));;
+*) sed -n 2,7p "$0"; exit 2;;
 esac

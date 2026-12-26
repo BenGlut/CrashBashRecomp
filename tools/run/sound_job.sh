@@ -1,0 +1,6 @@
+#!/bin/bash
+# sound_job.sh <built folder> [seconds]: does a real sound device keep up with the game? In silence: volume 0 in settings.toml, proved first on the test device.
+# It measures sound: start it through the shared alone.sh.
+cd "$(dirname "$0")/../.."; B="$1"; T="$B/settings.toml"; [ -e "$T" ] && cp "$T" "$T.keep"; trap 'rm -f "$T"; [ -e "$T.keep" ] && mv "$T.keep" "$T"' EXIT; printf '[audio]\nvolume = 0\n' > "$T"
+echo "== test device"; tools/run/run.sh "$B" tools/run/route.py sound 15 | grep -v audiodiag | tee logs/sound-job.txt | tail -6 | cut -c1-250; grep -q "not silent" logs/sound-job.txt && exit 1; grep -q "sound device:" logs/sound-job.txt || exit 1
+echo "== real device"; GAME_AUDIO=coreaudio tools/run/run.sh "$B" tools/run/route.py sound "${2:-120}" | grep -v audiodiag | tail -14 | cut -c1-250; R=${PIPESTATUS[0]}; grep -i 'audio\|sdl' logs/game.log | grep -v 'overflow\|audiodiag' | head -5 | cut -c1-200; exit $R

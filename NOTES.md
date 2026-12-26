@@ -1,7 +1,7 @@
 # Crash Bash (Europe): notes
 
 Facts of the disc and of its code. Addresses are of the European program SCES_028.34; the USA disc (SCUS-94570) has others.
-"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+"Read" means read in the code or on the disc; a fact seen in the running game says so.
 
 ## Disc
 
@@ -42,14 +42,17 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
   coprocessor register r3.
 - After loading 848, 1082, 1085, 1086 or 1087, the engine (0x80092494 to 0x80092514) restores their first 0x2000 bytes with that value.
 - A .cue/.bin image has no subchannel. psxrecomp reads one from an `.sbi` file with the name of the .cue, beside it. Without it the five
-  parts stay scrambled; the title menus and the nine other
-  parts are not scrambled.
-- Measured without the file (Mac mini, 2026-12-26): the four levels of Crate Crush open. Adventure mode shows its first pictures, then "loading" for ever: the memory
-  no longer changes and the hub's first bytes are noise. Polar Push stands still in
-  the same way. Pogo Pandemonium and Ballistix stop the program (unknown dispatch at 0x800B2C38 and 0x800B2DD0). `tools/run/arenas.sh` shows it.
+  parts stay scrambled; the title menus and the nine other parts are not scrambled.
+- Measured without the file (Mac mini, 2026-12-26): the four levels of Crate Crush open. Adventure mode shows its first pictures, then
+  "loading" for ever: the memory no longer changes and the hub's first bytes are noise. Polar Push stands still in the same way. Pogo
+  Pandemonium and Ballistix stop the program (unknown dispatch at 0x800B2C38 and 0x800B2DD0). Seen with `tools/run/arenas.sh`, before the
+  message below existed.
 - On a new memory card Battle mode opens Crate Crush, Polar Push, Pogo Pandemonium and Ballistix, four levels each. The others are locked until a
   card with an Adventure save is read. The save screens are in the engine; the only way to them that was seen is Adventure mode.
-- psxrecomp warns about this disc when no file was loaded (our commit in `crash-bash-common`).
+- psxrecomp warns about this disc when no file was loaded (since `kit-common` 1513ecec, and in our pin): the launcher shows "SBI File: Missing".
+- `mods/plugins/crashbash_sbi_notice.c` (package `crash-bash.sbi-notice`, on by default) reads the word at 0x8009DB24. When one of the five parts is
+  asked for and the drive has no `.sbi`, it shows a message and closes the game. `tools/run/sbi_notice.sh` tries the four ways to them, and `box`
+  opens the message itself. psxrecomp shows a message of its own ("Missing SBI") at each start.
 - This port does not remove the protection and carries no value or file for it. The file has to come from the player's own disc.
 
 ## Multitap: four players
@@ -86,6 +89,9 @@ tools/heavy_lock.sh crashbash-battle tools/run/run.sh build-release tools/run/ro
 tools/heavy_lock.sh crashbash-soak tools/run/run.sh build-release tools/run/route.py soak 1800      # 30 minutes of battles
 tools/heavy_lock.sh crashbash-sound env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/loudness.py && tools/run/loudness_check.py logs/sound
 tools/heavy_lock.sh crashbash-player tools/run/player.sh <kit.zip> <new folder> setup                # then battle, then soak
+tools/heavy_lock.sh crashbash-notice tools/run/sbi_notice.sh build-release box                       # the message about the missing .sbi
+tools/heavy_lock.sh crashbash-film env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.py logs/film 30
+alone.sh crashbash-sound tools/run/sound_job.sh build-release 120                                    # the real sound device, silent (alone.sh is shared)
 tools/heavy_lock.sh crashbash-build-measure tools/run/build.sh measure
 tools/heavy_lock.sh crashbash-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
 ```

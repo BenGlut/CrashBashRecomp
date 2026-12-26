@@ -1,0 +1,24 @@
+format_version = 5
+id = "crash-bash.sbi-notice"
+version = "1.0.0"
+name = "Message when the .sbi file is missing"
+author = "CrashBashRecomp"
+description = "Says what is missing when a part of the game cannot run without the .sbi file of your disc. It changes nothing in the game."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-02834"
+
+[[feature]]
+id = "sbi-notice"
+name = "Message when the .sbi file is missing"
+description = "Adventure mode, Polar Push, Pogo Pandemonium, Ballistix and Tank Wars need the .sbi file made from your own disc. Without it, a message says so and the game closes."
+group = "Quality of Life"
+default_enabled = true
+hidden = true
+
+[[plugin]]
+feature = "sbi-notice"
+id = "crash-bash.sbi-notice"

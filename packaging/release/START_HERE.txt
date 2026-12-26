@@ -8,6 +8,9 @@ Crash Bash Recompiled @VERSION@
 This disc is copy protected. With the .cue and .bin alone, only Crate Crush in
 Battle mode runs. The rest needs the .sbi file made from the same disc, beside
 the .cue and with the same name. This kit does not contain it.
+Adventure mode, Polar Push, Pogo Pandemonium and Ballistix are such parts. If you
+choose one without the file, a message tells you so and the game closes. With the
+file they are not tested yet.
 
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
 Your memory cards are inside this folder, in saves or in build-release/saves.
