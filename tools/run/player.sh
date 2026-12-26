@@ -3,7 +3,7 @@
 # Heavy: tools/heavy_lock.sh crashbash-player ...; soak measures speed and sound: start it through the shared alone.sh.
 #  setup   unzip, open the program, click Generate & rebuild (SETUP_CLICK="x,y"; without it only a picture of the window), wait until the built game opens by itself
 #  battle  open the built program, press PLAY, then the route: French, main menu, four players, Crate Crush to the golden cup
-#  soak    the same way in, then 30 minutes (SOAK_MIN) of battles at normal speed
+#  soak    the same way in, then 30 minutes (SOAK_MIN) of battles at normal speed, on the real sound device at volume 0
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player"; mkdir -p "$L"; CUE="$W/$(ls ISO/*.cue | head -1)"; B="$K/build-release"
 export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
@@ -23,6 +23,7 @@ setup) [ -e "$K" ] && { echo "$K exists"; exit 2; }; mkdir -p "$K" && unzip -q "
   grep -q "game config .*build-release" "$L/setup.log" && echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
   grep -i 'sbi' "$L/setup.log" | head -2 | cut -c1-250; ls -la build-release/Crash_Bash; du -sh .;;
 battle) game battle battle 1200; find "$K" -name "card1.mcd" -exec ls -la {} \;;;
-soak) game soak soak $(( ${SOAK_MIN:-30} * 60 ));;
+soak) unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER; [ -e "$B/settings.toml" ] && cp "$B/settings.toml" "$L/"; printf '[audio]\nvolume = 0\n' > "$B/settings.toml"    # the real sound device, at volume 0
+  game soak soak $(( ${SOAK_MIN:-30} * 60 ));;
 *) sed -n 2,6p "$0"; exit 2;;
 esac

@@ -35,10 +35,11 @@ Your memory cards are in the kit's folder, in `saves` or in `build-release/saves
 |---|---|
 | Logos, language, main menu | Reached on a Mac (M4) by a script, in English and in French |
 | Four controllers on the multitap | All four reach the game (script) |
-| Crate Crush, four players, Jungle Bash | Played to the golden cup by a script; 25 minutes at full speed, 50 steps a second |
+| Crate Crush, four players, Jungle Bash | Played to the golden cup by a script; 30 minutes without a stop on a Mac mini (M4) at the console's speed, no gap in the sound |
 | Crate Crush, the three other levels | Opened with four players, not played |
 | Adventure mode, Polar Push, Pogo Pandemonium, Ballistix, with the `.sbi` | **Not tested** |
 | Saving and loading (only Adventure mode saves) | **Not tested** |
+| Level of the music in the main menu | Within 0.1 dB of a second model of the sound chip that plays the same notes |
 | Play by a person, sound on a speaker | Not tested |
 | Windows, Linux | Not tested |
 

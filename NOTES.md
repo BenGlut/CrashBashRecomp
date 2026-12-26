@@ -83,6 +83,9 @@ tools/heavy_lock.sh crashbash-build tools/run/build.sh
 tools/heavy_lock.sh crashbash-title tools/run/run.sh build-release tools/run/route.py title
 tools/heavy_lock.sh crashbash-walk tools/run/run.sh build-release tools/run/walk.py "2300 CROSS 700"
 tools/heavy_lock.sh crashbash-battle tools/run/run.sh build-release tools/run/route.py battle
+tools/heavy_lock.sh crashbash-soak tools/run/run.sh build-release tools/run/route.py soak 1800      # 30 minutes of battles
+tools/heavy_lock.sh crashbash-sound env PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/loudness.py && tools/run/loudness_check.py logs/sound
+tools/heavy_lock.sh crashbash-player tools/run/player.sh <kit.zip> <new folder> setup                # then battle, then soak
 tools/heavy_lock.sh crashbash-build-measure tools/run/build.sh measure
 tools/heavy_lock.sh crashbash-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
 ```
