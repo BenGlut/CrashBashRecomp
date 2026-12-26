@@ -1,9 +1,53 @@
-# Crash Bash Recompiled
+<h1 align="center">Crash Bash Recompiled</h1>
 
-![The icon of this project: four players around a box](assets/psxrecomp.png)
+<p align="center">
+  <b>The 2000 PlayStation party game, running as a native program on your computer.</b><br>
+  Crate Crush for one to four players, in high resolution. Built from <i>your own</i> disc.
+</p>
 
-Crash Bash for the PlayStation (2000, European disc SCES-02834), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game is built on your computer, from your own disc.
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bash/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bash/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bash/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bash/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/CrashBashRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/CrashBashRecomp?label=version&color=e4589f" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/CrashBashRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/CrashBashRecomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Four characters fight with crates in the jungle. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/players.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/start.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **1 to 4 players** | **High resolution** | **Original speed** | **No BIOS to find** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bash/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/crash-bash/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/crash-bash/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/crash-bash/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/crash-bash/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/crash-bash/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/crash-bash/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/crash-bash/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/crash-bash/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/crash-bash/">日本語</a>
+</p>
 
 > [!IMPORTANT]
 > **You need your own copy of the game, and for most of it the `.sbi` file of your disc too.** This project contains no game code or
