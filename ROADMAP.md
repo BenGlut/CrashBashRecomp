@@ -17,6 +17,7 @@ State on 2026-12-26: version 0.1.0 is public, 0.2.0 is being prepared. Scripts p
 | Real sound device, the game's volume at zero: 0 gaps and 0 lost samples in 30 minutes of battles, 49.55 pictures a second or more | kit, Mac mini. Also 2 minutes on the MacBook, with a kit made there |
 | Level of the menu's music: within 0.1 dB of a second model of the sound chip that plays the same notes | Mac mini, program built from source |
 | HD textures, both passes, not in a kit yet: every visible texture replaced from the language list to a battle of four players in the four levels of Crate Crush, 0 unknown code; in the first level in all five languages | Mac mini, program built from source |
+| 30 minutes of battles with HD textures at 4x and 16:9: 49.63 pictures a second or more, 0 sound gaps, 0 lost samples, 1.2 GB of memory | Mac mini, program built from source, real sound device at volume zero |
 | 16:9, not in a kit yet: the same places, in the same battles, the sides filled; faces, bars, timer and texts keep their shape (looked at again in the first and the last level) | Mac mini, program built from source |
 
 "0 sound gaps" in the other runs on the Mac mini means that the game always had sound ready. The silent test device used there takes about 5 % less sound than
@@ -30,7 +31,7 @@ The Windows kit was unpacked and its program and tools started on a clean Window
   that a new memory card keeps closed (Tank Wars, Crash Dash, Medieval Mayhem and the last arenas). Tournament mode was not opened.
 - The three other levels of Crate Crush were opened with four players, not played. Battles with two or three players.
 - German, Italian and Spanish after the first battle. A real controller. The game on Windows and on Linux.
-- HD textures and 16:9 in the mini-games that need the `.sbi`; the speed of the game with them.
+- HD textures and 16:9 in the mini-games that need the `.sbi`.
 - What a real console sounds like: the music was compared with a second model of the sound chip, not with a recording.
 
 ## Next, in this order

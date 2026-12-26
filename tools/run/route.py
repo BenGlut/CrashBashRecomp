@@ -71,6 +71,11 @@ while time.time() - t0 < LONG and overlay() == 'bash':
             for k in range(4): frames(150); shot(f'golden-cup-{k}')
             say('BATTLE WON by player', cups.index(max(cups)) + 1)
             if GOAL == 'battle': break
+            for k in range(40):                                              # only Cross: other buttons could choose to leave in the menu that comes after the cup
+                if overlay() != 'bash' or not any(ram(CUPS, 4)): break
+                press('CROSS', one, after=100)
+                if k < 4: shot(f'after-cup-{k}')
+            cups = list(ram(CUPS, 4)); say('next battle', cups)
         elif not any(cups) and 0 < max(won) < NEED: fail(f'the cups went from {won} to 0 and no winner was seen')
         won = cups
     if time.time() - last > (30 if GOAL == 'soak' else 10):
@@ -84,7 +89,7 @@ shot('end'); say(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (tim
 if GOAL == 'sound':
     g, d = gaps() - g0, drops() - d0; print(f'sound device: {g} gaps, {d} samples dropped')
     if g or d: fail('the sound device does not keep up')
-if GOAL == 'soak' and overlay() != 'bash': fail('the game left the battle')
+if GOAL in ('soak', 'sound') and overlay() != 'bash': fail('the game left the battle')
 if GOAL == 'soak' and bad: fail('; '.join(bad[:8]))
 if GOAL == 'battle' and not battles: fail(f'no winner after {LONG:.0f} s')
 print('ROUTE OK:', GOAL)

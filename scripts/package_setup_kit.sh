@@ -62,7 +62,8 @@ for f in CMakeLists.txt game.toml game_options.toml VERSION codegen_setup.c \
          assets/psxrecomp.png; do
   args+=(--project-file "$f")
 done
-args+=(--project-dir seeds --project-dir aot)
+# tools/assets makes the HD textures from the player's disc: without it the launcher's switch does nothing.
+args+=(--project-dir seeds --project-dir aot --project-dir tools/assets)
 CRASHBASH_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.sh \
   --build-dir build-ci --artifact "${ARTIFACT}" \
   --zip-prefix CrashBashRecomp --exe-name "${EXE}" \

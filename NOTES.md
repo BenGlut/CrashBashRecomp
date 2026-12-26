@@ -90,7 +90,9 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
   pass 1 5.8 and 8.2, both passes 4.0 and 7.2.
 - Counted with both passes in the four levels of Crate Crush, French: every draw replaced in the first three; in the fourth 0.1 to 0.6 % stay, all of one
   picture of 64 x 16 without a visible dot.
-- The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4, four processes.
+- The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4; 20 s and 3 min 38 on a MacBook with an M1.
+- 30 minutes of battles with both passes at 4x and 16:9 on a real sound device, volume zero (Mac mini M4): 49.63 pictures a second or more in 173 readings, 25 new ones,
+  0 sound gaps, 0 lost samples. Memory grows from 1.06 to 1.16 GB in the first ten minutes, then by about 1 MB a minute.
 - `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. Screens in 16 bit, if any, are not in the pack: none
   was met.
 

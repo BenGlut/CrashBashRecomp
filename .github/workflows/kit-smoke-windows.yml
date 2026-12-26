@@ -71,7 +71,6 @@ jobs:
       - name: HD texture pack tool runs (made-up texture)
         working-directory: kit
         run: |
-          # not every kit has it
           if (Test-Path tools\assets\selftest_hdpack.py) {
             python tools\assets\selftest_hdpack.py
             if ($LASTEXITCODE -ne 0) { throw "HD texture pack tool failed ($LASTEXITCODE)" }
@@ -79,7 +78,8 @@ jobs:
               python tools\assets\selftest_hdpack.py --ai
               if ($LASTEXITCODE -ne 0) { throw "HD texture pack tool, pass 2, failed ($LASTEXITCODE)" }
             }
-          } else { "no HD texture pack tool in this kit" }
+          } elseif (Get-ChildItem mods -Recurse -Directory -Filter "crash-bash.hd-textures") { throw "the kit has the HD switch but not its tool, tools/assets" }
+          else { "no HD texture pack tool in this kit" }
 
       - name: Overlay toolchain stages and its emitter starts (as rebuild does)
         working-directory: kit
@@ -139,6 +139,9 @@ jobs:
       - name: HD texture pack tool runs (made-up texture)
         working-directory: kit
         run: |
-          [ -f tools/assets/selftest_hdpack.py ] || { echo "no HD texture pack tool in this kit"; exit 0; }
+          if [ ! -f tools/assets/selftest_hdpack.py ]; then
+            [ -z "$(find mods -type d -name crash-bash.hd-textures)" ] || { echo "the kit has the HD switch but not its tool, tools/assets"; exit 1; }
+            echo "no HD texture pack tool in this kit"; exit 0
+          fi
           python3 tools/assets/selftest_hdpack.py
           if grep -q -- --ai tools/assets/selftest_hdpack.py; then python3 tools/assets/selftest_hdpack.py --ai; fi

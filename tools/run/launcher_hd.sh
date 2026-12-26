@@ -1,11 +1,11 @@
 #!/bin/bash
 # launcher_hd.sh look | on | play | off | pass1: the switch "HD Textures (from your disc)" of the launcher's Mods page, pressed as a player does, in a copy of the build and
 # with a hidden window. Look first: the pictures give the place of the switch for CLICK=x,y. ESRGAN=<folder>: Real-ESRGAN that is on this computer already
-# (the download itself is not tried then). pass1: a new pack with "Pass 2" unticked first, at OPTION=x,y. play: the launcher's PLAY, then tour.py counts the HD pictures.
-W="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$W" || exit 1; L="$W/work/launch"; S="$L/shots"; CUE="$W/$(ls ISO/*.cue | head -1)"; export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy LNG_TEST_HIDDEN=1
-[ "$1" = look ] && rm -rf "$L"                 # a new copy each time
-if [ ! -d "$L/build-release" ]; then mkdir -p "$S" "$L/tools"; cp -cR build-release "$L/" && rm -rf "$L/build-release/mods/texture-packs" "$L/build-release/mods/state.toml"*; ln -s "$W/tools/assets" "$L/tools/assets"; fi
-cd "$L/build-release" || exit 1; PACK=mods/texture-packs/SCES-02834-dualpass
+# (the download itself is not tried then). KIT=<folder>: a kit that is set up already, used as it is, not a copy. pass1: a new pack with "Pass 2" unticked first, at OPTION=x,y. play: the launcher's PLAY, then tour.py counts the HD pictures.
+W="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$W" || exit 1; L="$W/work/launch${KIT:+-kit}"; S="$L/shots"; CUE="$W/$(ls ISO/*.cue | head -1)"; export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy LNG_TEST_HIDDEN=1
+B="$L/build-release"; [ "$1" = look ] && rm -rf "$L"                 # a new copy each time
+if [ -n "$KIT" ]; then B="$KIT/build-release"; mkdir -p "$S"; elif [ ! -d "$B" ]; then mkdir -p "$S" "$L/tools"; cp -cR build-release "$L/" && rm -rf "$L/build-release/mods/texture-packs" "$L/build-release/mods/state.toml"*; ln -s "$W/tools/assets" "$L/tools/assets"; fi
+cd "$B" || exit 1; PACK=mods/texture-packs/SCES-02834-dualpass
 run() { local t; t=$(date +%s); LNG_SCRIPT="$2" ./Crash_Bash --disc "$CUE" > "$L/$1.log" 2>&1; echo "$1: exit $?, $(( $(date +%s) - t )) s"; }
 state() { grep -A3 'crash-bash.hd-textures"' mods/state.toml; cat "$PACK/status.txt"; ls "$PACK/bash-texture-replacements" | wc -l; }
 case "$1" in
@@ -13,7 +13,7 @@ look) run look "wait:120;view:mods;wait:60;shot:$S/look1.png;mod-select:1;wait:6
 on) if [ -n "$ESRGAN" ]; then C=mods/cache/crash-bash-hd/realesrgan-ncnn-vulkan-20220424; mkdir -p "$C" && cp -R "$ESRGAN/." "$C/"; fi
   run on "wait:120;view:mods;wait:60;click:$CLICK;wait:900;shot:$S/on1.png;wait-ready;wait:60;shot:$S/on2.png;quit"; grep -i "hdpack\|prepar" "$L/on.log" | tail -4 | cut -c1-250; state;;
 pass1) rm -rf "$PACK" mods/state.toml*
-  run pass1 "wait:120;view:mods;wait:60;mod-select:1;wait:60;click:$OPTION;wait:60;shot:$S/pass1-1.png;click:$CLICK;wait:900;wait-ready;wait:60;shot:$S/pass1-2.png;quit"; grep -i "hdpack\|prepar" "$L/pass1.log" | tail -4 | cut -c1-250; state;;
+  run pass1 "wait:120;view:mods;wait:60;click:190,${CLICK#*,};wait:60;click:$OPTION;wait:60;shot:$S/pass1-1.png;click:$CLICK;wait:900;wait-ready;wait:60;shot:$S/pass1-2.png;quit"; grep -i "hdpack\|prepar" "$L/pass1.log" | tail -4 | cut -c1-250; state; grep -q "pass 2" "$PACK/status.txt" && { echo "FAILED: pass 2 was made"; exit 1; };;
 play) port() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }; for _ in $(seq 360); do port || break; sleep 5; done; port && { echo "port 4373 is in use"; exit 1; }
   PSX_VSYNC=0 PSX_INTERNAL_RESOLUTION="${IR:-4x}" PSX_DEBUG_SERVER=1 PSX_X_DEBUG_PAUSE=1 PSX_X_INPUT_INJECT_FULL=1 LNG_SCRIPT="wait:60;play" ./Crash_Bash --hidden-window --debug-port 4373 --disc "$CUE" > "$L/play.log" 2>&1 & R=$!
   trap 'kill $R 2>/dev/null; wait $R 2>/dev/null' EXIT; for _ in $(seq 120); do port && break; kill -0 $R 2>/dev/null || break; sleep .5; done

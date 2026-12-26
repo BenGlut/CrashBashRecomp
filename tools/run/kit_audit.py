@@ -30,7 +30,7 @@ for z in sys.argv[1:]:
         if DATA.search(n) and not framework: err.append('name of game data: ' + n)
         if hashlib.sha256(d).digest() in disc: err.append(f'a file of the disc: {n} = {disc[hashlib.sha256(d).digest()]}')
         if (m := PRIVATE.search(d)) and not (framework and public(n, d)): err.append(f'private path in {n}: {m[0]}')
-    err += ['missing ' + n for n in ('Crash_Bash.exe' if win else 'Crash_Bash', 'bios/openbios.bin', 'VERSION', 'README.md', 'LICENSE', 'game.toml', 'assets/psxrecomp.png') if n not in names]
+    err += ['missing ' + n for n in ('Crash_Bash.exe' if win else 'Crash_Bash', 'bios/openbios.bin', 'VERSION', 'README.md', 'LICENSE', 'game.toml', 'assets/psxrecomp.png', *git(W, 'ls-files', 'tools/assets').split()) if n not in names]
     if 'VERSION' in names and f.read('VERSION').decode().split() != open(f'{W}/VERSION').read().split(): err.append('VERSION differs')
     print(f'{os.path.basename(z)}: {len(names)} files, {os.path.getsize(z) / 1e6:.0f} MB, compared with {len(disc)} files of the disc:', 'FAILED' if err else 'OK'); [print('  ', e) for e in err[:30]]
     print('   BIOS files:', [n for n in names if n.startswith('bios/')]); bad |= bool(err)

@@ -70,6 +70,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Four players](#four-players)
 - [Controls](#controls)
+- [HD textures and 16:9](#hd-textures-and-169)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
 - [Credits](#credits), [license](#license) and [legal](#legal)
@@ -92,7 +93,7 @@
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc, measured during 30 minutes of battles |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap and nothing lost in 30 minutes of battles on a real sound device, with the volume at zero; the level of the menu's music was compared with a second model of the console's sound chip |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | All five, from the menus to a battle |
-| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in about 2 minutes (M4) |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in 2 to 4 minutes |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; the frames and portraits of the menus are a third wider |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, saving on the memory card and the other mini-games: **not tested yet** |
@@ -181,6 +182,30 @@ gives health back. The last one standing wins the round, or the one with the mos
 
 Every key can be changed in the launcher.
 
+## HD textures and 16:9
+
+Two options of the launcher, under **MODS**. Both are off until you turn them on, and neither needs the `.sbi` file.
+
+<p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>
+<p align="center"><sub>The same moment of a battle at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
+
+**HD Textures (from your disc)** draws every texture 4 times larger. The textures are made on your computer, from your own disc: none is in the kit.
+
+1. Turn the switch on and wait for the progress bar: about **2 minutes** on an M4 Mac, **4 minutes** on an M1, once. It needs about 210 MB of disk.
+2. Click **▶ PLAY**.
+
+Two passes make them. The first rounds the outlines. The second is an AI, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the launcher downloads it once
+from its own page (about 50 MB) and runs it on your computer. It needs a graphics card with Vulkan or Metal; without one, the first pass is used alone. You can also
+untick **Pass 2** before you turn the switch on. HD textures need OpenGL and an internal resolution of 4x or more, which are the kit's own settings.
+
+**Widescreen 16:9** shows more of the arena at both sides. Faces, health bars, timer and texts keep their shape; the frames, portraits and small pictures of the menus
+are a third wider.
+
+With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, without a gap in the sound; the game then uses about 1.2 GB of memory, against 0.8 GB
+without HD.
+
+Both were looked at in the menus and in the four levels of Crate Crush. The other mini-games were not seen with them.
+
 ## Troubleshooting
 
 <details>
@@ -250,7 +275,8 @@ fifteen parts of the game, the multitap and the copy protection work.
 | Path | Contents |
 |---|---|
 | `game.toml`, `seeds/`, `aot/` | Configuration of the game, list of its functions, recipe of its parts |
-| `tools/` | Checks, the scripts that play the game, measures |
+| `tools/` | Checks, the scripts that play the game, measures; `tools/assets/` makes the HD textures |
+| `mods/` | The switches of the launcher: HD textures, 16:9, the message about the `.sbi` |
 | `packaging/`, `scripts/` | How the kits are made |
 | `docs/` | The pictures of this page |
 | `psxrecomp/`, `recomp-ui/` | Framework submodules |
