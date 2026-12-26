@@ -29,6 +29,14 @@ def slot(op):
     fail(f'state {op} never done: {call("savestate_status")}')
 def hd(): return {k: v for k, v in call('hd_textures').items() if isinstance(v, (int, float)) and k != 'id'}
 
+def offsets():                                   # the drawing offsets the game sent (GP0 E5) in the last pictures; only a build with the engine's histories keeps them
+    seen = set(); f = frame(); sign = lambda v: v - 2048 if v & 1024 else v
+    for n in range(f - 8, f - 1):
+        r = call('gpu_frame_dump', frame=n, count=8192)
+        if not r.get('ok'): return 'not kept by this build'
+        seen |= {(sign(int(e['w'][0], 16) & 2047), sign(int(e['w'][0], 16) >> 11 & 2047)) for e in r['entries'] if e['op'] == '0xE5'}
+    return sorted(seen)
+
 for p in range(1, 5): put(p)
 reach('language', lambda: u32(TEXT) == FRANCAIS, 'START'); press('DOWN'); reach('main-menu', lambda: u32(MENU) == MAIN, 'CROSS'); frames(100)
 press('DOWN'); reach('players', lambda: u32(MENU) == PLAYERS, 'CROSS')
@@ -60,7 +68,7 @@ for r in range(ROUNDS):
                 if seen == 2:
                     p = shot(f'{r + 1}-{level + 1}-played'); looks.setdefault(level, pixels(p))
         for p in range(1, 5): put(p)
-        probe(f'{r + 1}-level{level + 1}'); print('HD', hd(), flush=True)
+        probe(f'{r + 1}-level{level + 1}'); print('HD', hd(), 'drawing offsets', offsets(), flush=True)
 print(f'HIGHEST: {top[0]} MB in ps, {top[1]} MB footprint, {ROUNDS} rounds of four levels, {(time.time() - t0) / 60:.0f} minutes'); report()
 for a in range(4):
     for b in range(a):
