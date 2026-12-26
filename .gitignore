@@ -99,3 +99,4 @@ starvation_dump.jsonl
 # Subchannel files of protected discs, test memory cards
 *.sbi
 /saves-test/
+/remote/

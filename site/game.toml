@@ -37,12 +37,16 @@ windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "Title menus, mini-games, Adventure mode"
+area = "Title screen, language, main menu"
+state = "Reached by a script on a Mac mini M4; not played by a person yet"
+
+[[status]]
+area = "Mini-games, Adventure mode"
 state = "Not tested yet"
 
 [[status]]
 area = "Four players with a multitap"
-state = "Not tested yet"
+state = "The four pads answer in the main menu (Mac mini M4); no mini-game played yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "No mini-game has been played yet."

@@ -54,6 +54,17 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - Pads: eight records of 0x58 bytes at 0x800527F0, buttons held at +0x40, pressed at +0x48. `pads_update` is 0x800137D0.
 - psxrecomp has a multitap, but compiles it only with MAX_PLAYERS 5 or more (`runtime/src/sio.c`) and says nothing below: hence 5 in
   `CMakeLists.txt` with `players = 4` in `game.toml`. The debug server drives pads 1 to 5.
+- The game's pad library asks each pad once for its DualShock mode (command 43h) inside the exchange of the four pads. psxrecomp then
+  answered with four bytes for ever and the game saw no pad: corrected in `runtime/src/sio.c`, with a test (`tools/run/test_sio.sh`).
+
+## Start and menus (measured on the Mac mini, 2026-12-26)
+
+- OpenBIOS starts the game (entry at VBlank 121). Order: legal screen, Universal, Eurocom, title logo, language, main menu. With START and CROSS
+  pressed all along the main menu comes about 2200 VBlanks after the start. While a logo loads, the game does not read its pads.
+- Menu shown: 0x8009D980 points to its record of 0x14 bytes in the titles part, and is 0 before the first menu: 0x800BBDB8 Select Game Type,
+  0x800BBDCC number of players, 0x800BBDE0 Adventure Mode. The line chosen in Select Game Type is at 0x800BC5C4. 0x8005ADC8 looks like a menu number and is not one.
+- Region: 0x8002D194 reads the letter at 0xBFC7FF52 of the BIOS ('E' Europe, 'A' America, else Japan). OpenBIOS holds 0 there, so the game takes
+  the Japanese branch, runs at 60 Hz for a moment, then sets PAL 50 Hz by itself. What else depends on it was not looked for.
 
 ## Commands
 
@@ -63,6 +74,7 @@ Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4373. The 
 tools/heavy_lock.sh crashbash-gen tools/run/generate.sh
 tools/heavy_lock.sh crashbash-build tools/run/build.sh
 tools/heavy_lock.sh crashbash-title tools/run/run.sh build-release tools/run/route.py title
+tools/heavy_lock.sh crashbash-walk tools/run/run.sh build-release tools/run/walk.py "2300 CROSS 700"
 tools/heavy_lock.sh crashbash-battle tools/run/run.sh build-release tools/run/route.py battle
 tools/heavy_lock.sh crashbash-build-measure tools/run/build.sh measure
 tools/heavy_lock.sh crashbash-measure tools/run/run.sh build-measure tools/run/battle_then_measure.py
