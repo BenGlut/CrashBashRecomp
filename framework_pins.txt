@@ -1,4 +1,4 @@
-psxrecomp=f085dec6 (f085dec66a26c24569fbf2c605f41657062e3cd5) BenGlut/psxrecomp crash-bash-common, local only = kit-common 7ed77fc5 (RetroPortingToolKit/psxrecomp 5756c2ed + 20 commits) + 2 commits, the multitap correction and the warning about the missing .sbi file of this disc. kit-common: setup host for self-compile kits, one place for a kit's memory cards, portable toolchain fallback, a fallback HD texture pack behind the player's own, and one game's HD menu code behind [video] hd_menu_profile (off by default).
+psxrecomp=5647dc0c (5647dc0cae8ab53a24ad82dae42d5fd00bcba2c6) BenGlut/psxrecomp crash-bash-common, local only = kit-common 64bb62cd (RetroPortingToolKit/psxrecomp 5756c2ed + 21 commits) + 1 commit: the known-disc list names SCES-02834, so a player without the .sbi file is told
 recomp-ui=c40e9d5 (c40e9d59d172b690ccc05fec3c3f59acc91ba279) BenGlut/recomp-ui micro-machines-v3-kit = upstream 298a4c5 + 1 commit
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)
