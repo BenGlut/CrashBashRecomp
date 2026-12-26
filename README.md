@@ -37,7 +37,7 @@ Crash Bash for the PlayStation (2000, European disc SCES-02834), translated to n
 | <img src="docs/screenshots/title.jpg" alt="The title of the game with its stars"> | <img src="docs/screenshots/menu.jpg" alt="The main menu, with Crash on his stand"> | <img src="docs/screenshots/characters.jpg" alt="The choice of the eight characters"> |
 | <img src="docs/screenshots/battle1.jpg" alt="Four characters fight with crates in the jungle"> | <img src="docs/screenshots/battle2.jpg" alt="Another moment of the same battle"> | <img src="docs/screenshots/cup.jpg" alt="The golden cup of the winner"> |
 
-<p align="center"><sub>Pictures from this port, at the original resolution.</sub></p>
+<p align="center"><sub>Pictures from this port at 4x, the kit's own setting: four times the resolution of the console, in 4:3.</sub></p>
 
 ## What works
 
