@@ -55,8 +55,30 @@ id = "disc"
 text = "The free OpenBIOS is in the Crash Bash kit: no BIOS file to look for"
 
 [[adds]]
+id = "hd"
+text = "HD textures made from your own disc"
+
+[[adds]]
 id = "widescreen"
 text = "Optional 16:9, off by default: more of the arena at both sides; faces, timer and texts keep their shape"
+
+[[mods]]
+id = "crash-bash.hd-textures"
+name = "HD Textures (from your disc)"
+text = "Makes HD textures from your own disc, once, then uses them"
+since = "0.2.0"
+tested = "macOS"
+experimental = false
+offline_only = false
+
+[[mods]]
+id = "crash-bash.widescreen"
+name = "Widescreen 16:9"
+text = "Shows more of the arenas on a 16:9 screen; seen in the menus and in Crate Crush only"
+since = "0.2.0"
+tested = "macOS"
+experimental = false
+offline_only = false
 
 [[controls]]
 pad = "D-pad"
