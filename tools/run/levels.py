@@ -29,13 +29,10 @@ def slot(op):
     fail(f'state {op} never done: {call("savestate_status")}')
 def hd(): return {k: v for k, v in call('hd_textures').items() if isinstance(v, (int, float)) and k != 'id'}
 
-def offsets():                                   # the drawing offsets the game sent (GP0 E5) in the last pictures; only a build with the engine's histories keeps them
-    seen = set(); f = frame(); sign = lambda v: v - 2048 if v & 1024 else v
-    for n in range(f - 8, f - 1):
-        r = call('gpu_frame_dump', frame=n, count=8192)
-        if not r.get('ok'): return 'not kept by this build'
-        seen |= {(sign(int(e['w'][0], 16) & 2047), sign(int(e['w'][0], 16) >> 11 & 2047)) for e in r['entries'] if e['op'] == '0xE5'}
-    return sorted(seen)
+def offsets():                                   # the drawing offsets in force (GP0 E5), read 60 times over about two seconds: {offset: times}
+    seen = {}
+    for _ in range(60): o = tuple(call('gpu_state')['draw_offset']); seen[o] = seen.get(o, 0) + 1; time.sleep(0.03)
+    return seen
 
 for p in range(1, 5): put(p)
 reach('language', lambda: u32(TEXT) == FRANCAIS, 'START'); press('DOWN'); reach('main-menu', lambda: u32(MENU) == MAIN, 'CROSS'); frames(100)
@@ -43,7 +40,7 @@ press('DOWN'); reach('players', lambda: u32(MENU) == PLAYERS, 'CROSS')
 for _ in range(3): press('DOWN')
 press('CROSS', after=250)
 for p in range(1, 5): press('CROSS', p, after=40)
-frames(250); shot('choose-level'); slot('save'); print('memory in the menu', memory(), 'HD', hd(), flush=True); probe('0-menu')
+frames(250); shot('choose-level'); slot('save'); print('memory in the menu', memory(), 'HD', hd(), 'drawing offsets', offsets(), flush=True); probe('0-menu')
 rng = random.Random(1); looks = {}; top = [0, 0]; t0 = time.time()
 for r in range(ROUNDS):
     for level in range(4):
