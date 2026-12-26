@@ -27,14 +27,14 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "4 min"
+memory = "about 0.9 GB"
+measured_on = "Mac M1, macOS"
 
 [systems]
-macos = "installed from the kit and played by a script on an M1 Mac; not by a person yet"
-windows = "not tested"
-linux = "not tested"
+macos = "built"
+windows = "untested"
+linux = "untested"
 
 [[status]]
 area = "Title screen, language, main menu"
