@@ -9,11 +9,12 @@ contains no game data. The two passes are explained in dualpass.py; pass 2 (--ai
 
 Files read by psxrecomp: Hashes.ini + bash-texture-replacements/TTTTTTTT-*.png, T = CRC-32 of the texture that the game uploads.
   T-index.png     red = palette index: one picture follows every palette (flashes, fades). Pass 1 only.
+  T-00000000.png  a full-screen picture of the start, which has no palette.
   T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette). It wins over T-index."""
-import os, sys, zlib
+import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bash_gfx as g, dualpass as d
-VERSION = 1      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 2      # raise it when the pictures change: the launcher then makes the pack again
 
 def collect(disc, parts=None):
     """-> (arts, sheets): sheets = {crc: dict(w, h, data, put={(mode, palette): {(x, y, w, h): number of the art}})}, mode 0: 16 colours, 1: 256"""
@@ -37,6 +38,9 @@ def collect(disc, parts=None):
                 for x in set(here.get((n, p), ())):
                     if (m, q) in here: z = x if (m, q) == (n, p) else here[m, q][0]; j = arts[x].more[side]; j[z, s, a, b] = j.get((z, s, a, b), 0) + times
     for a in arts: surround(a, arts)
+    for i in g.SCREENS:
+        px = (parts is None or i in parts) and g.screen(disc.part(i))
+        if px: data = struct.pack('<%dH' % len(px), *px); sheets[zlib.crc32(data)] = dict(w=g.SCREEN[0], h=g.SCREEN[1], data=data, put={(2, None): d.direct(*g.SCREEN, [v or 0x8000 for v in px], arts)})
     return arts, sheets
 
 def border(a, side, depth=0):
@@ -63,7 +67,7 @@ def surround(a, arts):
 
 def read(source, only, say):
     arts, sheets = collect(g.Disc(source), only and [int(v) for v in only.split(',')])
-    for s in sheets.values(): (mode, _), put = next(iter(s['put'].items())); s['index'] = mode, put
+    for s in sheets.values(): (mode, _), put = next(iter(s['put'].items())); s['index'] = (mode, put) if mode < 2 else None
     return arts, sheets
 
 TOOL = d.Tool('Crash Bash', 'bash_hdpack.py', VERSION, 'bash-texture-replacements', read, __doc__, only=('--parts', 'only these parts of CRASHBSH.DAT, for a test: 40,42'))

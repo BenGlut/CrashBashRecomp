@@ -360,7 +360,7 @@ class Tool:
     """name, file: of the game and of its tool. version: raise it when the pictures change, the launcher then makes the pack again. images: folder in
     the pack. read(source, only, say) -> (arts, sheets); it raises OSError or ValueError with a sentence for the player when the disc is not right.
     sheets: {CRC-32 of what the game uploads: dict(w, h, data = the bytes, w in 16 bit words,
-      put = {(mode, palette): {(x, y, w, h): number of the art}}, mode 0: 16 colours, 1: 256,
+      put = {(mode, palette): {(x, y, w, h): number of the art}}, mode 0: 16 colours, 1: 256, 2: 16 bits a dot, palette None (see direct()),
       index = (mode, {place: number}): the picture that follows every palette, or None,
       away = {mode: bytes}: see other_kind(); optional)}
     only: (option, help) to make a part of the pack, for a test. blend(arts, hd, say, pool, p0, p1): last touch on the AI's pictures, in place.
@@ -531,6 +531,18 @@ def opposite(col, w, h):
     if col.count(0) * 10 > w * h: return False, False
     return w >= 8 and join([(0, y) for y in range(h)], (1, 0), (w - 1, 0)), h >= 8 and join([(x, 0) for x in range(w)], (0, 1), (0, h - 1))
 
+def direct(w, h, px, arts, size=64):
+    """a picture of 16 bits a dot, px = its colours, cut into drawings of at most 256 colours that see each other -> put, for mode 2. The dots that are
+    0 stay empty: give 0x8000 for black where the game shows the picture without drawing it"""
+    put = {}; todo = [(x, y, min(size, w - x), min(size, h - y)) for y in range(0, h, size) for x in range(0, w, size)]
+    while todo:
+        x, y, tw, th = todo.pop(0); col = [c for r in range(y, y + th) for c in px[r * w + x:r * w + x + tw]]; pal = sorted(set(col))
+        if len(pal) > 256: a, b = tw - tw // 2, th - th // 2; todo += [(x + i, y + j, m, n) for j, n in ((0, b), (b, th - b)) for i, m in ((0, a), (a, tw - a))]; continue
+        at = {c: n for n, c in enumerate(pal)}; clamp = lambda v, n: min(max(v, 0), n - 1); xs = [clamp(v, w) for v in range(x - REACH, x + tw + REACH)]
+        put[x, y, tw, th] = len(arts)
+        arts.append(Art(tw, th, bytes(at[c] for c in col), tuple(pal), [px[clamp(r, h) * w + v] for r in range(y - REACH, y + th + REACH) for v in xs], REACH, flat=False))
+    return put
+
 def solid(a): return None
 def around(w, h, across, down): return [y % h if down else min(max(y, 0), h - 1) for y in range(-PAD, h + PAD)], [x % w if across else min(max(x, 0), w - 1) for x in range(-PAD, w + PAD)]
 def texture(w, h, px, pal):
@@ -594,8 +606,9 @@ def texture_2(job):
 NOTHING = b'\0' * 16
 def write_sheet(job):
     """one picture of a sheet: base = the sheet with square texels, then the drawings, the largest last. The places in away stay empty"""
-    path, w, h, data, mode, pal, put, away = job; tw = w * (2 if mode else 4); W = tw * 4
-    px = data if mode else bytes(v for b in data for v in (b & 15, b >> 4)); size = 1 if pal is None else 4; tab = None if pal is None else [c16(c) for c in pal]; rows = []
+    path, w, h, data, mode, pal, put, away = job; tw = w * (4, 2, 1)[mode]; W = tw * 4; size = 4 if pal or mode == 2 else 1; rows = []
+    if mode == 2: px = struct.unpack('<%dH' % (w * h), data); tab = {c: c16(c) for c in set(px)}
+    else: px = data if mode else bytes(v for b in data for v in (b & 15, b >> 4)); tab = None if pal is None else [c16(c) for c in pal]
     for y in range(h):
         r = px[y * tw:(y + 1) * tw]
         if tab is None: r = b''.join([bytes((v,)) * 4 for v in r])
@@ -606,13 +619,13 @@ def write_sheet(job):
         if isinstance(art, Kept): art = art.rows(pal) if pal or mode else [bytes(v & 15 for v in r) for r in art.rows()]
         for r, row in enumerate(art): rows[y * 4 + r][x * 4 * size:(x + aw) * 4 * size] = row
     b = b''.join(rows)
-    if pal is None: v = bytearray(b'\0\0\0\xff' * len(b)); v[::4] = b; b = bytes(v)
+    if size == 1: v = bytearray(b'\0\0\0\xff' * len(b)); v[::4] = b; b = bytes(v)
     png(path, W, h * 4, b); return 1
 
 def dyed(rows, pal):
     if isinstance(rows, Kept): return rows         # its colours are given when the sheet is written
     tab = [c16(c) for c in pal]; return [b''.join([tab[v] for v in r]) for r in rows]
-def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
+def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, '00000000' if mode == 2 else 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
 
 def pack_1(arts, sheets, out, say, pool, p0, p1):
     """the index pictures, and one picture for each palette that no index picture serves -> the drawings, as rows of palette indices.
@@ -625,7 +638,7 @@ def pack_1(arts, sheets, out, say, pool, p0, p1):
     for crc, s in sheets.items():
         index = s.get('index')
         if index: jobs.append(sheet_job(out, crc, s, index[0], None, [(k, rows[n]) for k, n in index[1].items()]))
-        jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
+        jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal or arts[n].pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
     say.pool(pool.imap_unordered(write_sheet, jobs), len(jobs), p0 + (p1 - p0) * .8, p1, 'Pass 1: pictures'); return rows
 
 def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=None):
@@ -659,7 +672,7 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
         if isinstance(v, Kept): rows[k] = v; hd[k] = None
     def art(k, pal):
         if hd.get(k): return [r.translate(tool.shades) for r in hd[k]] if tool.shades else hd[k]
-        return dyed(rows[k], pal)
+        return dyed(rows[k], pal or arts[k].pal)
     jobs = (sheet_job(out, crc, s, m, pal, [(k, art(q, pal)) for k, q in put.items()]) for crc, s in sheets.items() for (m, pal), put in s['put'].items())
     again = [(crc, s) for crc, s in sheets.items() if s.get('index') and any(isinstance(rows[n], Kept) for n in s['index'][1].values())]   # their index picture is made from the AI's
     jobs = itertools.chain(jobs, (sheet_job(out, crc, s, s['index'][0], None, [(k, rows[n]) for k, n in s['index'][1].items()]) for crc, s in again))

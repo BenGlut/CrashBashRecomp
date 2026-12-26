@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """selftest_dualpass.py: dualpass.py on made-up drawings, without a disc, without the AI. Some seconds. Contains no game data."""
-import multiprocessing, os, subprocess, sys, tempfile, zlib
+import multiprocessing, os, struct, subprocess, sys, tempfile, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dualpass as d
 
@@ -78,8 +78,19 @@ def test_follow(tmp):
         assert (n, bad, err, os.listdir(new)) == (1, 0, None, [os.path.basename(f)]) and set(d.read_png(f)[3][::4]) == {0, 1, 2}
     finally: d.cards, d.try_card, d.ask_ai = keep
 
+def test_direct(tmp):
+    """a picture of 16 bits a dot: cut into drawings of 256 colours at most, and no joint shows"""
+    w, h = 100, 70; few = [0x8000 | 0x7FFF * ((x - 50) ** 2 + (y - 35) ** 2 < 900) for y in range(h) for x in range(w)]; arts = []; put = d.direct(w, h, few, arts)
+    assert sorted(put) == [(0, 0, 64, 64), (0, 64, 64, 6), (64, 0, 36, 64), (64, 64, 36, 6)]
+    data = struct.pack('<%dH' % len(few), *few); f = os.path.join(tmp, 'direct.png'); d.write_sheet(d.sheet_job(tmp, 1, dict(w=w, h=h, data=data), 2, None, [(k, d.dyed(d.plain(arts[n]), arts[n].pal)) for k, n in put.items()]))
+    pal = tuple(sorted(set(few))); one = d.Art(w, h, bytes(pal.index(c) for c in few), pal); W, H, c, b = d.read_png(os.path.join(tmp, '00000001-00000000.png'))
+    assert (W, H, c) == (w * 4, h * 4, 4) and b == b''.join(d.dyed(d.plain(one), pal)), 'a joint shows'
+    many = [(x * 31 // w) | (y * 31 // h) << 5 | (x * y % 32) << 10 or 0x8000 for y in range(h) for x in range(w)]; arts = []; put = d.direct(w, h, many, arts)
+    assert all(len(a.pal) <= 256 for a in arts) and len(arts) > 4 and sum(k[2] * k[3] for k in put) == w * h
+    assert all(arts[n].pal[arts[n].px[r * k[2] + q]] == many[(k[1] + r) * w + k[0] + q] for k, n in put.items() for r in range(k[3]) for q in range(k[2]))
+
 if __name__ == '__main__':
     if len(sys.argv) > 1: d.run(TOOL)
     else:
-        with tempfile.TemporaryDirectory() as t: test(t); test_textures(t); test_follow(t)
+        with tempfile.TemporaryDirectory() as t: test(t); test_textures(t); test_follow(t); test_direct(t)
         print('dualpass.py: OK')

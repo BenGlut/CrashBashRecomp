@@ -13,6 +13,7 @@ The part after a texture set is the model that wears it. Its faces say which bor
           this palette"""
 import collections, os, re, struct, zlib
 PROGRAM, TABLE, PARTS = 'SCES_028.34', 0x8004EA64, 1349
+SCREENS, SCREEN = range(138, 143), (512, 240)      # the full-screen pictures of the start, and what the game sends of each
 
 class Disc:
     """a raw image (2352 bytes a sector) of one data track"""
@@ -63,6 +64,15 @@ def texture_set(d):
         out.append(dict(at=p, w=w, h=h, bits=16 if k is None else 8 if ref & 1 else 4, pal=k, ref=ref, flags=flags, frames=frames, f4=a, f6=b, data=d[p + 20:p + 20 + w * h * 2]))
         p += 20 + w * h * 2
     return pals, out, dict(end=p, size=size, anim=struct.unpack_from('<I', d, 0x18)[0], pal=pal)
+
+def screen(d):
+    """a full-screen picture (TGA, 16 bits, last row first) as the game sends it to the display (0x800185FC): first row first, red and blue swapped, cut to
+    the display -> the colours of its dots, or None"""
+    w, h = SCREEN
+    if len(d) < 18 or d[1:3] != b'\0\2' or d[16] != 16: return None
+    have = struct.unpack_from('<2H', d, 12)
+    if have[0] != w or have[1] < h or len(d) < 18 + w * have[1] * 2: return None
+    px = struct.unpack_from('<%dH' % (w * have[1]), d, 18); return [v >> 10 & 31 | v & 0x3E0 | (v & 31) << 10 for y in range(h) for v in px[(have[1] - 1 - y) * w:(have[1] - y) * w]]
 
 def moving(d, pics):
     """the frames of the moving textures: [(number of the picture they take the place of, data)]"""
