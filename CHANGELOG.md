@@ -7,7 +7,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 Nothing new to play: the game code is the same, the framework under it is newer (`kit-common` 4136b79e, seven corrections made for the other games).
 
 - Memory: the program no longer carries the tables in which the engine keeps its last events for developers. They took up to 600 MB and filled little
-  by little, so the game grew while you played. Found on Gran Turismo 2 first.
+  by little, so the game grew while you played. Now it takes at most about 840 MB with HD textures and 380 MB without (menus and the four levels of
+  Crate Crush, Mac mini M4). Counted as 0.2.0 was: 650 MB instead of 1.2 GB, 220 MB instead of 0.8 GB. Found on Gran Turismo 2 first.
 - Building the game: data that looks like code is no longer compiled, and a very large file of generated code is cut into several.
 - On Apple Silicon and other ARM computers, the check of the code that the game loads from the disc uses the processor's own instructions.
 - When the game meets code that was not translated, the crash report gives the real number. Before, it always said zero.

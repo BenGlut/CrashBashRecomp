@@ -65,7 +65,7 @@ for r in range(ROUNDS):
             if time.time() - last > 30:
                 last = time.time(); m = memory(); top = [max(a, b or 0) for a, b in zip(top, m)]; seen += 1
                 say(f'round {r + 1} level {level + 1}, {(last - t0) / 60:.1f} min: {m[0]} MB in ps, {m[1]} MB footprint')
-                if seen == 2:
+                if seen == (2 if LONG >= 90 else 1):
                     p = shot(f'{r + 1}-{level + 1}-played'); looks.setdefault(level, pixels(p))
         for p in range(1, 5): put(p)
         probe(f'{r + 1}-level{level + 1}'); print('HD', hd(), 'drawing offsets', offsets(), flush=True)

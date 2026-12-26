@@ -202,8 +202,8 @@ untick **Pass 2** before you turn the switch on. HD textures need OpenGL and an 
 **Widescreen 16:9** shows more of the arena at both sides. Faces, health bars, timer and texts keep their shape; the frames, portraits and small pictures of the menus
 are a third wider.
 
-With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, without a gap in the sound; the game then uses about 1.2 GB of memory, against 0.8 GB
-without HD.
+With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, without a gap in the sound. The game takes at most
+about 840 MB of memory with HD textures and 380 MB without, in the menus and the four levels of Crate Crush; playing the four levels a second time took no more.
 
 Both were looked at in the menus and in the four levels of Crate Crush. The other mini-games were not seen with them.
 
