@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""tour.py <folder> [arena 0 to 3] [lang=0 to 4] [dump] [clock]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
+"""tour.py <folder> [arena 0 to 3] [lang=0 to 4] [dump] [clock] [options] [results]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
-dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart."""
-import json, os, sys, time
+dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
+options: the screen of the options too. results: the battle goes on for 10,000 frames or to the golden cup, counted every 1500 frames. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
+import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
 D = os.path.abspath(sys.argv[1]); ARENA = next((int(a) for a in sys.argv[2:] if a.isdigit()), 0); os.makedirs(D, exist_ok=True); HD = bool(os.environ.get('GAME_HD')); LANG = next((int(a[5:]) for a in sys.argv if a.startswith('lang=')), 1)
@@ -18,11 +19,11 @@ def hold(keys, port=1):
     for k in filter(None, keys.split('+')): b &= ~(1 << BIT[k])
     now[port] = b; ok(call('set_input', port=port, buttons=hex(b), connected=1), 'pad')
 def tap(keys, port=1, after=20): hold(keys, port); step(6); hold('', port); step(after)
-last = {}
+last = {}; seen = {}
 def stop(name):
     global last; r = call('hd_textures') if HD else {}; f = frame(); part = {k: r.get(k, 0) - last.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
     ok(call('screenshot_hires', path=f'{D}/{name}.png'), 'picture'); last = r
-    n = part['draw_queries']; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
+    n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
 ok(call('pause'), 'pause')
 if frame() > 300: sys.exit(f'FAILED: paused too late, frame {frame()}')
 for p in range(1, 5): hold('', p)
@@ -31,6 +32,11 @@ ok(call('turbo', enabled=1), 'turbo'); step(300 - frame()); step(2000); stop('la
 for _ in range(LANG): tap('DOWN', after=60)
 if not LANG: step(66)
 tap('CROSS', after=700); stop('menu')
+if 'options' in sys.argv:
+    for _ in range(3): tap('DOWN', after=60)
+    tap('CROSS', after=400); stop('options'); tap('TRIANGLE', after=400)
+    for _ in range(3): tap('UP', after=60)
+    stop('menu again')
 tap('DOWN', after=60); tap('CROSS', after=200)
 for _ in range(3): tap('DOWN')
 step(60); tap('CROSS', after=400); stop('characters')
@@ -47,8 +53,18 @@ for k in range(2, 5):
     step(60)
     for keys, port in (('RIGHT+CIRCLE', 1), ('UP', 2), ('DOWN+CROSS', 3), ('LEFT', 4)): hold(keys, port)
     step(90); stop(f'battle{k}')
+if 'results' in sys.argv:
+    cups = lambda: list(ram(0x8005C4BC, 4)); r = random.Random(3); left = 4
+    for k in range(1, 200):
+        for p in range(1, 5): hold(r.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+CIRCLE', 'LEFT+SQUARE', 'RIGHT+CIRCLE', 'DOWN+SQUARE']) if max(cups()) < 3 else '', p)
+        step(50 if max(cups()) < 3 else 150)
+        if max(cups()) == 3: left -= 1; stop(f'golden cup {4 - left}')
+        elif k % 30 == 0: stop(f'round, frame {frame()}'); print('  cups', cups())
+        if not left: break
+    else: print('no golden cup')
 r = call('hd_textures') if HD else {}; print({k: v for k, v in r.items() if k not in ('id', 'ok', 'root')})
 if 'clock' in sys.argv:
     for k in range(12): step(6); ok(call('screenshot_hires', path=f'{D}/clock{k:02d}.png'), 'picture')
 print('counted by the mods:', {c['name']: c['count'] for c in call('mod_counters').get('counters', [])})
+[open(a[6:], 'w').write(json.dumps(seen)) for a in sys.argv if a.startswith('count=')]
 report(); print('TOUR OK')

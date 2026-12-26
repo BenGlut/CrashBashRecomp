@@ -189,7 +189,8 @@ Two options of the launcher, under **MODS**. Both are off until you turn them on
 <p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>
 <p align="center"><sub>The same moment of a battle at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
 
-**HD Textures (from your disc)** draws every texture 4 times larger. The textures are made on your computer, from your own disc: none is in the kit.
+**HD Textures (from your disc)** draws the textures of the menus, characters and arenas 4 times larger. They are made on your computer, from your own disc: none is in the kit.
+The five full-screen pictures of the start (Sony, Universal, Eurocom, the legal notice and the big Crash Bash logo) stay as on the disc.
 
 1. Turn the switch on and wait for the progress bar: about **2 minutes** on an M4 Mac, **4 minutes** on an M1, once. It needs about 210 MB of disk.
 2. Click **▶ PLAY**.

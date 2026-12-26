@@ -93,8 +93,10 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4; 20 s and 3 min 38 on a MacBook with an M1.
 - 30 minutes of battles with both passes at 4x and 16:9 on a real sound device, volume zero (Mac mini M4): 49.63 pictures a second or more in 173 readings, 25 new ones,
   0 sound gaps, 0 lost samples (program of commit c7af17a). Memory grows from 1.06 to 1.16 GB in the first ten minutes, then by about 1 MB a minute.
-- `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. Screens in 16 bit, if any, are not in the pack: none
-  was met.
+- `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. `count=` writes them for `docs/hd-coverage.json`.
+- Every part of `CRASHBSH.DAT` and the program were looked at. Outside the 408 sets, only parts 138 to 142 hold pictures: TGA, 512 x 256 or 512 x 240, 16 bit without a palette. They are
+  the legal notice, the big logo, Universal, Sony and Eurocom, sent to the screen at the start; the engine does not count them as textures and the pack leaves them.
+  Of the 16,362 pictures in the sets the tool leaves 98: 72 are copies of one test pattern of 16 x 16 without a palette (25 sets hold nothing else), 26 have no visible dot.
 
 The launcher refused every mod switch for a right disc without its `.sbi`: its disc check answers "warning", and only "right" opened the mods. Corrected in our
 recomp-ui branch (`crash-bash-kit`), with a line in its test `launcher_mod_gate_test.c`.

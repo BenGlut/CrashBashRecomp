@@ -3,7 +3,7 @@ until you turn them on in the launcher (MODS). Still early work: scripts played 
 
 **New in 0.2.0**
 - **HD Textures (from your disc)**: turn it on, the textures are made once, with a progress bar, then press PLAY. The first pass rounds the outlines; the second is an AI
-  (Real-ESRGAN, about 50 MB, downloaded once from its own page) that draws every texture 4 times larger. About 2 minutes on an Apple M4, 4 on an M1, and 210 MB. Without a graphics card
+  (Real-ESRGAN, about 50 MB, downloaded once from its own page) that draws the textures of the menus, characters and arenas 4 times larger. About 2 minutes on an Apple M4, 4 on an M1, and 210 MB. Without a graphics card
   for it, or with "Pass 2" unticked, the first pass alone is used. No texture of the game is in the kit.
 - **Widescreen 16:9**: more of the arena at both sides; faces, health bars, timer and texts keep their shape.
 - The launcher's mods can be changed without the `.sbi` file of the disc.
@@ -20,11 +20,12 @@ choose such a part without it, a message says so and the game closes. This proje
 |---|---|---|---|
 | Kit opens | yes | yes, without a disc | not tested |
 | Kit set up from a disc | yes | not tested | not tested |
-| HD switch: both passes, first pass alone, PLAY, off again | TO CHECK | not tested | not tested |
+| HD switch: both passes, first pass alone, PLAY, off again | yes | first pass only, on a made-up texture, no disc | first pass only, on a made-up texture, no disc |
 | HD textures and 16:9 in the menus and the four levels of Crate Crush | yes (built from source) | not tested | not tested |
 | 30 minutes at full speed with HD and 16:9, no sound gap | yes (built from source, commit c7af17a: the same game code) | not tested | not tested |
 
 Known issues:
+- HD textures: the five full-screen pictures of the start (Sony, Universal, Eurocom, the legal notice and the big Crash Bash logo) stay as on the disc.
 - 16:9: the frames, portraits and small pictures of the menus are a third wider than in 4:3.
 - Memory: about 1.2 GB with HD on, 0.8 GB without. After 30 minutes it still grew by about 1 MB a minute.
 - HD needs OpenGL and an internal resolution of 4x or more; the second pass needs a graphics card with Vulkan or Metal.
