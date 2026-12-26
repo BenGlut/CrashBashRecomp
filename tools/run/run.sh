@@ -10,6 +10,9 @@ export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER="${GAME_AUDIO:-dum
 [ -n "${IR:-}" ] || export PSX_SUPERSAMPLE=1.0      # IR=4x: four times the console's resolution, for films and pictures
 # GAME_HD=<pack folder>: with the option "HD Textures (from your disc)" on, as the launcher sets it, and this pack. GAME_WIDE=1: with the 16:9 option.
 # The option file is put back at the end.
+listening() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }
+for _ in $(seq 360); do listening || break; sleep 5; done            # a run in another folder: wait for it, half an hour at most
+listening && { echo "port 4373 is in use"; exit 1; }
 MODS="$DIR/mods"; PACK="$MODS/texture-packs/SCES-02834-dualpass"
 option() { printf '\n[[package]]\nid = "crash-bash.%s"\n\n[[feature]]\npackage_id = "crash-bash.%s"\nid = "%s"\nenabled = true\n' $1 $1 $1 >> "$MODS/state.toml"; }
 options_off() { [ -n "${GAME_HD:-}${GAME_WIDE:-}${GAME_SMOOTH:-}" ] || return 0; [ -z "${GAME_HD:-}" ] || rm -f "$PACK"; mv -f "$MODS/state.toml.before" "$MODS/state.toml"; }
@@ -18,8 +21,6 @@ if [ -n "${GAME_HD:-}${GAME_WIDE:-}${GAME_SMOOTH:-}" ]; then
   mkdir -p "$MODS/texture-packs"; [ -f "$MODS/state.toml" ] || echo 'format_version = 2' > "$MODS/state.toml"; cp "$MODS/state.toml" "$MODS/state.toml.before"
   [ -z "${GAME_HD:-}" ] || { ln -s "$GAME_HD" "$PACK"; option hd-textures; }; [ -z "${GAME_WIDE:-}" ] || option widescreen; [ -z "${GAME_SMOOTH:-}" ] || option smooth-50
 fi
-listening() { lsof -nP -iTCP:4373 -sTCP:LISTEN >/dev/null 2>&1; }
-listening && { echo "port 4373 is in use"; options_off; exit 1; }
 CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }; options_off' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"

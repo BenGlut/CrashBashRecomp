@@ -39,6 +39,7 @@ target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/cra
 
 # 16:9 (package mods/preloaded/packages/crash-bash.widescreen), off unless the player turns it on.
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_widescreen.c")
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_smooth_50.c")
 
 # HD textures made from the player's disc (crash-bash.hd-textures): it runs tools/assets/bash_hdpack.py with the Python that builds the game.
 find_package(Python3 COMPONENTS Interpreter)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""tour.py <folder> [arena 0 to 3] [dump]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
+"""tour.py <folder> [arena 0 to 3] [lang=0 to 4] [dump]: menus, characters, then one level of Crate Crush with four players, always the same pictures: every step is counted in frames
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
-dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/assets/hd_seen.py reads it; never in a commit)."""
+dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit)."""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
-D = os.path.abspath(sys.argv[1]); ARENA = next((int(a) for a in sys.argv[2:] if a.isdigit()), 0); os.makedirs(D, exist_ok=True); HD = bool(os.environ.get('GAME_HD'))
+D = os.path.abspath(sys.argv[1]); ARENA = next((int(a) for a in sys.argv[2:] if a.isdigit()), 0); os.makedirs(D, exist_ok=True); HD = bool(os.environ.get('GAME_HD')); LANG = next((int(a[5:]) for a in sys.argv if a.startswith('lang=')), 1)
 def ok(r, what):
     if not r.get('ok'): sys.exit(f'FAILED: {what}: {r}')
     return r
@@ -27,7 +27,10 @@ ok(call('pause'), 'pause')
 if frame() > 300: sys.exit(f'FAILED: paused too late, frame {frame()}')
 for p in range(1, 5): hold('', p)
 if 'dump' in sys.argv: ok(call('hd_textures', dump=1), 'dump')
-ok(call('turbo', enabled=1), 'turbo'); step(300 - frame()); step(2000); stop('language'); tap('DOWN', after=60); tap('CROSS', after=700); stop('menu')
+ok(call('turbo', enabled=1), 'turbo'); step(300 - frame()); step(2000); stop('language')
+for _ in range(LANG): tap('DOWN', after=60)
+if not LANG: step(66)
+tap('CROSS', after=700); stop('menu')
 tap('DOWN', after=60); tap('CROSS', after=200)
 for _ in range(3): tap('DOWN')
 step(60); tap('CROSS', after=400); stop('characters')
@@ -44,4 +47,6 @@ for k in range(2, 5):
     step(60)
     for keys, port in (('RIGHT+CIRCLE', 1), ('UP', 2), ('DOWN+CROSS', 3), ('LEFT', 4)): hold(keys, port)
     step(90); stop(f'battle{k}')
-r = call('hd_textures') if HD else {}; print({k: v for k, v in r.items() if k not in ('id', 'ok', 'root')}); report(); print('TOUR OK')
+r = call('hd_textures') if HD else {}; print({k: v for k, v in r.items() if k not in ('id', 'ok', 'root')})
+for k in range(12): step(6); ok(call('screenshot_hires', path=f'{D}/clock{k:02d}.png'), 'picture')
+report(); print('TOUR OK')
