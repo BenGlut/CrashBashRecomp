@@ -89,7 +89,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played. The Tournament starts; it was not played to its end |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played. A Tournament went through its first three levels; it was not played to its end |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Crash Dash, Medieval Mayhem** | The eight levels open with four players once a memory card has unlocked them, and ran for two minutes each with random buttons |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **Memory card** | The game writes a saved game, and reads it back after a new start. In this test a script filled the save in the memory and asked for it: the game's own save screen, in Adventure mode, was not seen |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Four players** | One multitap in port 1, already plugged in: all four controllers reach the game |
