@@ -4,7 +4,7 @@ from the start, so a run with the HD pack and one without show the same moments.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
 prims: with each picture the drawing packets of the game's two lists, in drawing order, <name>.json: [address, layer, words]. menus: stop after the choice of the arena.
-options: the screen of the options too. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
+options: the screen of the options too; boxes, with options: also its music and pad screens, and the pause of the battle. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -25,13 +25,14 @@ def stop(name):
     global last; r = call('hd_textures') if HD else {}; f = frame(); part = {k: r.get(k, 0) - last.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
     ok(call('screenshot_hires', path=f'{D}/{name}.png'), 'picture'); last = r
     n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
+shot = stop
 if 'prims' in sys.argv:                            # read in the game's memory, as crashbash_widescreen.c sees and changes them
     usual = stop
     def packets(ram, a):
         """one list: 4096 heads, drawn from the last to the first; the packets lie anywhere in the memory"""
         import struct
         out = []; at = (a & 0x1FFFFF) + 0x3FFC; low = at - 0x3FFC; layer = 4095
-        while len(out) < 20000:
+        for _ in range(60000):                     # not for ever: a list the game is still making can come back on itself
             if low <= at < low + 0x4000: layer = (at - low) // 4
             tag, = struct.unpack_from('<I', ram, at); n = tag >> 24
             if n: out.append([hex(0x80000000 | at), layer, ['%08x' % v for v in struct.unpack_from('<%dI' % n, ram, at + 4)]])
@@ -50,7 +51,10 @@ if not LANG: step(66)
 tap('CROSS', after=700); stop('menu')
 if 'options' in sys.argv:
     for _ in range(3): tap('DOWN', after=60)
-    tap('CROSS', after=400); stop('options'); tap('TRIANGLE', after=400)
+    tap('CROSS', after=400); stop('options')
+    if 'boxes' in sys.argv:
+        tap('CROSS', after=300); stop('music'); tap('TRIANGLE', after=300); tap('DOWN', after=60); tap('CROSS', after=300); stop('pad'); tap('TRIANGLE', after=300)
+    tap('TRIANGLE', after=400)
     for _ in range(3): tap('UP', after=60)
     stop('menu again')
 tap('DOWN', after=60); tap('CROSS', after=200)
@@ -70,6 +74,7 @@ for k in range(2, 5):
     step(60)
     for keys, port in (('RIGHT+CIRCLE', 1), ('UP', 2), ('DOWN+CROSS', 3), ('LEFT', 4)): hold(keys, port)
     step(90); stop(f'battle{k}')
+if 'boxes' in sys.argv: [hold('', p) for p in range(1, 5)]; tap('START', after=100); stop('pause'); [(step(2), shot(f'pause+{k}')) for k in (2, 4, 6)]; tap('START', after=60)
 if 'results' in sys.argv:
     cups = lambda: list(ram(0x8005C4BC, 4)); r = random.Random(3); left = 4
     if 'gold' in sys.argv: [ok(call('write_ram', addr=hex(0x8005C4BC + p), val='0x2'), 'cups') for p in range(4)]; print('cups written', cups())
