@@ -33,6 +33,8 @@
 |:---:|:---:|:---:|:---:|
 | **1 to 4 players** | **High resolution** | **Original speed** | **No BIOS to find** |
 
+**Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇪🇸 Spanish · 🇮🇹 Italian
+
 </div>
 
 <p align="center">
