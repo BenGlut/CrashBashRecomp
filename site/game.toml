@@ -25,7 +25,7 @@ linux = "Crash_Bash"
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]
 windows = []
-linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "development files of zlib, OpenGL, X11, Wayland and sound"]
 
 [build]
 time = "2 to 4 minutes"
@@ -125,7 +125,7 @@ area = "Saving and loading"
 state = "The game writes its save on the memory card and reads it back after a new start (Mac mini M4; a script filled the save). The save screen is in Adventure mode and was not seen"
 
 [[known_issues]]
-text = "The disc is copy protected: without the .sbi file made from your own disc, these run: Crate Crush, in Battle Mode and as a Tournament, and Crash Dash and Medieval Mayhem with a saved game that has won them. The project does not provide this file."
+text = "The disc is copy protected: without the .sbi file made from your own disc, these run: Crate Crush, in Battle Mode and as a Tournament up to its last cup (its ending needs the file: a message says so and the game closes), and Crash Dash and Medieval Mayhem with a saved game that has won them. The project does not provide this file."
 
 [[known_issues]]
 text = "With HD textures the game uses up to about 860 MB of memory, against 350 MB without them (menus and the four levels of Crate Crush, Mac mini M4)."

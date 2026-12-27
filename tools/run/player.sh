@@ -1,8 +1,8 @@
 #!/bin/bash
 # player.sh <kit.zip> <new folder> <setup|update|battle|soak>: what a new player does with the kit, in a hidden window and silent.
 # Heavy: tools/heavy_lock.sh crashbash-player ...; soak measures speed and sound: start it through the shared alone.sh.
-#  setup   unzip, open the program, click Generate & rebuild (at SETUP_CLICK="x,y"; "none" = only a picture of the window), wait until the built game opens by itself; then battle
-#  update  <new folder> is a copy of an older kit that is built: the new kit goes over it, as a player may do. The program must ask for the build and give the new version; cards,
+#  setup   unzip, open the program, click Generate & rebuild (at SETUP_CLICK="x,y"; "none" = only a picture of the window), wait until the built game opens by itself; then battle (NO_BATTLE=1: not)
+#  update  <new folder> holds an older kit, built at that very place (a copy or a moved folder fails: CMake keeps the full paths): the new kit goes over it, as a player may do. The program must ask for the build and give the new version; cards,
 #          settings, mods and HD pack must stay as they were; the second start must go straight to the game. Then battle. The message moves the button: SETUP_CLICK=none first
 #  battle  open the built program, press PLAY, then the route: French, main menu, four players, Crate Crush to the golden cup
 #  soak    the same way in, then 30 minutes (SOAK_MIN) of battles at normal speed, on the silent test device
@@ -25,12 +25,14 @@ build_it() { # in the kit's folder: the program, the click, the build, until the
   for i in $(seq 240); do sleep 5; grep -q "game config .*build-release" "$L/setup.log" && break; kill -0 $R 2>/dev/null || break; [ $i = 36 ] && [ ! -d build-release ] && { echo "nothing is being built after 3 minutes: see $L/setup2.png"; break; }; done; sleep 10
   grep -q "game config .*build-release" "$L/setup.log" && echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
 }
-kept() { ( cd "$K" && for f in saves/card1.mcd saves/card2.mcd build-release/settings.toml build-release/mods/state.toml; do [ -e $f ] && shasum $f || echo "- $f"; done; find build-release/mods/texture-packs -type f 2>/dev/null | sort | xargs shasum | shasum ); }
+kept() { # the mods: which are on, not the order of the lines, which the launcher writes anew
+  ( cd "$K" && for f in saves/card1.mcd saves/card2.mcd build-release/settings.toml; do [ -e $f ] && shasum $f || echo "- $f"; done
+  "$PY" -c 'import json, sys, tomllib; print("mods:", json.dumps({k: sorted(v, key=str) if isinstance(v, list) else v for k, v in tomllib.load(open(sys.argv[1], "rb")).items()}, sort_keys=True))' build-release/mods/state.toml; find build-release/mods/texture-packs -type f 2>/dev/null | sort | xargs shasum | shasum ); }
 case "$3" in
 setup) [ -e "$K" ] && { echo "$K exists"; exit 2; }; mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1; Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; mkdir -p "$K"; K="$(cd "$K" && pwd)"; echo "zip $(shasum -a 256 "$Z" | cut -c1-16)"; cd "$K" || exit 1; echo "VERSION $(cat VERSION)"; T=$(date +%s)
   build_it
   head -1 "$L/setup.log"; ls -la build-release/Crash_Bash; du -sh .
-  kill $R; wait $R 2>/dev/null; R=""; pkill -f "$K/build-release/"; cd "$W"; exec "$W/tools/run/player.sh" "$Z" "$K" battle;;
+  kill $R; wait $R 2>/dev/null; R=""; pkill -f "$K/build-release/"; cd "$W"; [ -n "${NO_BATTLE:-}" ] && { echo "SETUP OK"; exit 0; }; exec "$W/tools/run/player.sh" "$Z" "$K" battle;;
 update) [ -d "$B" ] || { echo "$K holds no built game"; exit 2; }; K="$(cd "$K" && pwd)"; O="$(cat "$K/build-release/psx_game_version.txt")"; echo "the folder holds $O"
   kept > "$L/before.txt"; unzip -qo "$Z" -d "$K" || exit 1; cd "$K" || exit 1; V="$(cat VERSION)"; echo "the new kit is $V"; T=$(date +%s); build_it; grep "codegen_setup:" "$L/setup.log" || { echo "FAILED: the program did not ask for the update"; exit 1; }
   kill $R; wait $R 2>/dev/null; R=""; pkill -f "$K/build-release/"; sleep 2; [ "$(cat build-release/psx_game_version.txt)" = "$V" ] || { echo "FAILED: the built game is $(cat build-release/psx_game_version.txt)"; exit 1; }

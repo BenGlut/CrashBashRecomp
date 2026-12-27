@@ -5,11 +5,15 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ## 0.4.0 - not released
 
 - A new version unzipped over an older folder is noticed: the program says which version the folder holds and asks for **Generate & rebuild**. Before, it started the old game
-  without a word. Saves, settings, mods and the HD pack stay. (The check was written for Crash Bandicoot 3 and is the same in every game.)
+  without a word. Saves, settings, mods and the HD pack stay. (The check was written for Crash Bandicoot 3 and is the same in every game.) Everything is compiled again then,
+  whatever the dates of the files are (written for Grand Theft Auto).
+- Newest shared framework (`kit-common` cf630a4c): an update also works in a folder that was moved or renamed; the setup downloads its tools with a Python that has no
+  certificates; two text functions of OpenBIOS are corrected; on macOS, code that is compiled while the game runs no longer stops the sound for a moment the first time it is used
+  (found and measured in Resident Evil 2).
 - The message for a missing `.sbi` file names all that runs without it: Crate Crush, as a Tournament too, and Crash Dash and Medieval Mayhem with a saved game that has won
-  them. It said "only Crate Crush".
+  them. It said "only Crate Crush". After the last cup of a Tournament it says that the Tournament's ending needs the file.
 - Tried for the first time, nothing had to change: the memory card (a script filled the save in the memory and asked for it; the game wrote the card and read it back after a new start), the eight levels of Crash Dash and Medieval
-  Mayhem, unlocked by such a card, and Tournament, which opens.
+  Mayhem, unlocked by such a card, and Tournament, won over the four levels of Crate Crush.
 
 ## 0.3.0 - 2026-12-27
 

@@ -61,12 +61,13 @@
 >
 > | Beside each other in one folder | What you can play |
 > |---|---|
-> | `.cue` and `.bin` | **Crate Crush**, its four levels, in Battle mode and as a Tournament, one to four players |
+> | `.cue` and `.bin` | **Crate Crush**, its four levels, in Battle mode and as a Tournament up to its last cup, one to four players |
 > | The same, and a memory card with a saved game that has won them | **Crash Dash** and **Medieval Mayhem** too, four levels each, in Battle mode |
 > | `.cue`, `.bin` and the `.sbi` made from the same disc | Meant for the whole game, but **not tested yet** |
 >
 > **Without the `.sbi`, Adventure mode, Polar Push, Pogo Pandemonium, Ballistix and Tank Wars do not run**: if you choose one, a message says what is
-> missing and the game closes. The launcher shows it before you play, too. This project does not remove the protection and does not give the file.
+> missing and the game closes. The same happens after the last cup of a
+> Crate Crush Tournament: its ending is protected too. The launcher shows that the file is missing before you play. This project does not remove the protection and does not give the file.
 
 ## Contents
 
@@ -93,7 +94,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played. A Tournament went through its first three levels; it was not played to its end |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played. A Tournament was won, all four levels one after the other (a script gave two cups to each player in every level); its ending needs the `.sbi` |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Crash Dash, Medieval Mayhem** | The eight levels open with four players once a memory card has unlocked them, and ran for two minutes each with random buttons |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **Memory card** | The game writes a saved game, and reads it back after a new start. In this test a script filled the save in the memory and asked for it: the game's own save screen, in Adventure mode, was not seen |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Four players** | One multitap in port 1, already plugged in: all four controllers reach the game |
@@ -120,7 +121,7 @@ tested. [ROADMAP.md](ROADMAP.md) lists every check and what comes next. Tell us 
 | **Played by a script** | Built and checked automatically, not yet played | Built automatically, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/CrashBashRecomp/releases/latest)**. Unzip yours into a folder of
-its own, for example `Documents/CrashBash`. **For a new version, take a new folder:** unzipped over the old one, the old game would still start.
+its own, for example `Documents/CrashBash`. To update a game that is installed already, see the end of step 4.
 
 ### 2. Have your disc image ready
 
@@ -136,7 +137,7 @@ The game is compiled on your computer, so it needs a C compiler and a few tools.
 |---|---|
 | **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
 | **Windows** | Nothing: the kit fetches its own tools. |
-| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
+| **Linux** | A compiler, CMake, Ninja, Python 3.11 or newer, and the development files of zlib, OpenGL, X11, Wayland and the sound system. The command for Ubuntu 24.04 is below. |
 
 ```bash
 xcode-select --install
@@ -144,6 +145,16 @@ xcode-select --install
 
 ```bash
 brew install cmake ninja python
+```
+
+**Ubuntu 24.04** (tried on a fresh one with the kit of Micro Machines V3, not with this game: the setup window opens and its first step passes;
+the whole build is not proven yet):
+
+```bash
+sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev \
+  libgl1-mesa-dev libopengl0 libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+  libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
+  wayland-protocols libdecor-0-dev libasound2-dev libpulse-dev libudev-dev
 ```
 
 ### 4. Start the game and let it build itself
@@ -158,6 +169,10 @@ this page. Click OK and play.
 
 To reach it: choose your language with **Cross** (`X` on the keyboard), then **Battle Mode**, the number of players, the characters, and
 **Crate Crush**, the first arena.
+
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Crash_Bash`**: the window names the
+version it found. Click **Generate & rebuild…** again; your saves, settings, mods and HD textures stay. It works
+in a folder that you moved or renamed, too.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
