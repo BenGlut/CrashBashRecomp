@@ -3,7 +3,7 @@
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
-prims: with each picture the drawing commands of its last three frames, <name>.json. menus: stop after the choice of the arena.
+prims: with each picture the drawing packets of the game's two lists, in drawing order, <name>.json: [address, layer, words]. menus: stop after the choice of the arena.
 options: the screen of the options too. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,9 +25,25 @@ def stop(name):
     global last; r = call('hd_textures') if HD else {}; f = frame(); part = {k: r.get(k, 0) - last.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
     ok(call('screenshot_hires', path=f'{D}/{name}.png'), 'picture'); last = r
     n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
-if 'prims' in sys.argv:                            # what each stop drew, command by command (a build with the engine's histories: tools/run/build.sh dev)
+if 'prims' in sys.argv:                            # read in the game's memory, as crashbash_widescreen.c sees and changes them
     usual = stop
-    def stop(name): usual(name); json.dump([ok(call('gpu_frame_dump', frame=frame() - k, count=8192), 'history')['entries'] for k in (1, 2, 3)], open(f'{D}/{name}.json', 'w'))
+    def read(a, n): return b''.join(bytes.fromhex(ok(call('read_ram', addr=hex(a + i), len=min(4096, n - i)), 'read_ram')['hex']) for i in range(0, n, 4096))
+    def packets(a):
+        """one list: 4096 heads, drawn from the last to the first, then where its first packet lies, and the next free one"""
+        import struct
+        head = read(a, 0x400C); first, end = struct.unpack_from('<I4xI', head, 0x4000)
+        if not 0x80010000 <= first <= end <= 0x80200000: return None
+        body = read(first, end - first); out = []; at = a + 0x3FFC; layer = 4095
+        while len(out) < 20000:
+            data, base = (head, a) if a <= at < a + 0x4000 else (body, first)
+            if data is head: layer = (at - a) // 4
+            if not 0 <= at - base <= len(data) - 4: break
+            tag, = struct.unpack_from('<I', data, at - base); n = tag >> 24
+            if n and data is body: out.append([hex(at), layer, ['%08x' % v for v in struct.unpack_from('<%dI' % n, data, at - base + 4)]])
+            if tag & 0xFFFFFF == 0xFFFFFF: break
+            at = 0x80000000 | tag & 0xFFFFFF
+        return out
+    def stop(name): usual(name); json.dump([packets(a) for a in (0x8005D374, 0x8005D374 + 16396)], open(f'{D}/{name}.json', 'w'))
 ok(call('pause'), 'pause')
 if frame() > 300: sys.exit(f'FAILED: paused too late, frame {frame()}')
 for p in range(1, 5): hold('', p)

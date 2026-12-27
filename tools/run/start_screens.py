@@ -2,7 +2,7 @@
 """start_screens.py <folder> [last frame] [all]: the screens from power-on to the language list, without a button pressed: which upload lies on display, and whether it is
 still whole. Any build; the HD pack must be on, because the engine follows uploads only then.
   GAME_HD=work/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/start_screens.py logs/start
-One line at each change: the display's place and size, then the upload under its first pixel (hash, size, the part still untouched, 1 = in the pack). A picture 20 frames later.
+One line at each change: the display's place and size, then the upload under its first pixel (hash, size, the part still untouched, 1 = in the pack). 20 frames later the high-resolution picture, and what the window shows (its shape in 16:9).
 all: a picture every 4 frames too, in <folder>/all, to look at the fades one by one."""
 import sys
 from steps import *
@@ -17,5 +17,5 @@ while frame() < LAST:
     was = now; step(4)
     if ALL and not d['disabled']: call('screenshot_hires', path=f'{D}/all/{frame():05d}.png')
     for f in [f for f in due if f <= frame()]:
-        if due.pop(f) and not d['disabled']: call('screenshot_hires', path=f'{D}/{frame():05d}.png')
+        if due.pop(f) and not d['disabled']: call('screenshot_hires', path=f'{D}/{frame():05d}.png'); picture(f'{D}/{frame():05d}-window.png')
 r = call('hd_textures'); print({k: r.get(k) for k in ('draw_queries', 'matched_draws', 'applied_draws', 'displayed_pictures')}); print('ROUTE OK: start screens')
