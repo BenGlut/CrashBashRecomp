@@ -1,0 +1,24 @@
+format_version = 5
+id = "crash-bash.pause-text"
+version = "1.0.0"
+name = "Text of the pause menu"
+author = "CrashBashRecomp"
+description = "Shows the text of the pause menu, which was missing."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-02834"
+
+[[feature]]
+id = "pause-text"
+name = "Text of the pause menu"
+description = "The game adds this text to a picture that is already sent. The console was still drawing it; here it came too late."
+group = "Quality of Life"
+default_enabled = true
+hidden = true
+
+[[plugin]]
+feature = "pause-text"
+id = "crash-bash.pause-text"

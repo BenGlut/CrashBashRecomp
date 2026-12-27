@@ -124,7 +124,4 @@ state = "Not tested: only Adventure mode saves"
 text = "The disc is copy protected: without the .sbi file made from your own disc, only Crate Crush runs. The project does not provide this file."
 
 [[known_issues]]
-text = "The pause menu shows its box, the faces and the scores, but not its words. The repair is being looked for."
-
-[[known_issues]]
 text = "With HD textures the game uses up to about 840 MB of memory, against 380 MB without them (menus and the four levels of Crate Crush, Mac mini M4)."

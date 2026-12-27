@@ -4,6 +4,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.3.0 - not released
 
+- The words of the pause are back: its menu, rules, options and questions, the menu at the end of a match, and the title of the rules before each match.
+  They were missing in every version up to 0.2.1.
 - HD textures: the two full-screen pictures of the start (Sony, Universal) are in HD too. The game sends them straight to the screen, which the framework did not look at. The
   three other pictures named in 0.2.0 are on the disc, but the European game never shows them.
 - Widescreen 16:9: the frames and portraits of the menus keep their shape. They were a third wider.

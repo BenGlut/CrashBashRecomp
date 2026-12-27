@@ -121,6 +121,15 @@ buttons and faces that lie in a box one can see through (found by their size, th
 own middle and leaves the box, as in the options of the sound and the scores of the pause. What is done here is marked for the framework
 (`psx_mod_anchor_hud_primitive_projected`): without the mark it narrows again a dark inside less than half as wide as the picture, seen in the options and the main menu.
 
+The texts of the pause (0.3.0, `mods/plugins/crashbash_pause_text.c`, always on). The game writes them while it works out the next picture, before the drawing pass chooses that
+picture's list, through a pointer (0x80057FA8) that still names the list it has just sent. The console was still drawing that list, so they were seen. The framework holds the game
+until a list is drawn (`hold_cpu_for_gpu_linked_list`), so they came too late and no picture of 50 in a row had them, at 4:3 and 16:9, 1x and 4x, 0.2.1 too. The mod moves the
+pointer to the next list when one is sent; the text comes one picture later than on the console.
+In the decompilation (crash_bash_decomp) one function only draws at that moment, `DrawPauseMenu`: the pause, its rules, options, sound and pad screens, the two questions before leaving,
+the title of the rules before a match, the message for a pad pulled out, the label of the demo, and the menu at the end of a match. Every other text is drawn after the list is chosen.
+Seen on the Mac mini (2026-12-27), at 4:3 and 16:9: the text is in each of 50 pictures in a row, and in all these screens but the pad message and the demo. The other screens of the tour,
+the battle and the second after the pause are the same as before, dot for dot.
+
 With the mod off it is never called, and the nine pictures of the same tour in 4:3 are those of the 0.1.0 kit, dot for dot (`tools/run/same_pictures.py`).
 The timer's colon blinks: it is missing in half of the pictures, in 4:3 too.
 

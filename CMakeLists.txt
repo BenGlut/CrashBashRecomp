@@ -44,6 +44,9 @@ psxrecomp_add_game_runtime(psx-runtime
 # The message when a part of the game needs the missing .sbi file (package mods/preloaded/packages/crash-bash.sbi-notice).
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_sbi_notice.c")
 
+# The texts of the pause, which the game adds to a picture already sent (package crash-bash.pause-text, always on).
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_pause_text.c")
+
 # 16:9 (package mods/preloaded/packages/crash-bash.widescreen), off unless the player turns it on.
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crashbash_widescreen.c")
 

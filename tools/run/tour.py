@@ -4,7 +4,7 @@ from the start, so a run with the HD pack and one without show the same moments.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
 prims: with each picture the drawing packets of the game's two lists, in drawing order, <name>.json: [address, layer, words]. menus: stop after the choice of the arena.
-options: the screen of the options too; boxes, with options: also its music and pad screens, and the pause of the battle. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
+options: the screen of the options too; boxes, with options: also its music and pad screens, and the pause of the battle; second: one second of it and one after it, every picture, pause-00.png to 49; pauses: its other screens. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -25,7 +25,6 @@ def stop(name):
     global last; r = call('hd_textures') if HD else {}; f = frame(); part = {k: r.get(k, 0) - last.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
     ok(call('screenshot_hires', path=f'{D}/{name}.png'), 'picture'); last = r
     n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
-shot = stop
 if 'prims' in sys.argv:                            # read in the game's memory, as crashbash_widescreen.c sees and changes them
     usual = stop
     def packets(ram, a):
@@ -74,14 +73,21 @@ for k in range(2, 5):
     step(60)
     for keys, port in (('RIGHT+CIRCLE', 1), ('UP', 2), ('DOWN+CROSS', 3), ('LEFT', 4)): hold(keys, port)
     step(90); stop(f'battle{k}')
-if 'boxes' in sys.argv: [hold('', p) for p in range(1, 5)]; tap('START', after=100); stop('pause'); [(step(2), shot(f'pause+{k}')) for k in (2, 4, 6)]; tap('START', after=60)
+def second(name): [(step(1), ok(call('screenshot_hires', path=f'{D}/{name}-{k:02d}.png'), 'picture')) for k in range(50 if 'second' in sys.argv else 0)]
+if 'boxes' in sys.argv:
+    [hold('', p) for p in range(1, 5)]; tap('START', after=100); stop('pause'); second('pause'); tap('START', after=60); stop('after'); second('after')
+if 'pauses' in sys.argv:                           # every screen of the pause; TRIANGLE goes back
+    def go(*keys): [tap(k, after=30) for k in keys]
+    tap('START', after=60); go('DOWN', 'DOWN', 'CROSS'); stop('pause options'); go('CROSS'); stop('pause sound'); go('TRIANGLE', 'DOWN', 'CROSS'); stop('pause pad'); go('TRIANGLE', 'TRIANGLE')
+    stop('pause back'); go('DOWN', 'DOWN', 'DOWN', 'CROSS'); stop('pause leave'); go('TRIANGLE', *['DOWN'] * 4, 'CROSS'); stop('pause quit'); go('TRIANGLE', 'DOWN', 'CROSS'); stop('pause rules')
+    go(*['CROSS'] * 8); stop('after rules')
 if 'results' in sys.argv:
-    cups = lambda: list(ram(0x8005C4BC, 4)); r = random.Random(3); left = 4
+    cups = lambda: list(ram(0x8005C4BC, 4)); r = random.Random(3); left = 9
     if 'gold' in sys.argv: [ok(call('write_ram', addr=hex(0x8005C4BC + p), val='0x2'), 'cups') for p in range(4)]; print('cups written', cups())
     for k in range(1, 700 if 'gold' in sys.argv else 200):
         for p in range(1, 5): hold(r.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+CIRCLE', 'LEFT+SQUARE', 'RIGHT+CIRCLE', 'DOWN+SQUARE']) if max(cups()) < 3 else '', p)
         step(50 if max(cups()) < 3 else 150)
-        if max(cups()) == 3: left -= 1; stop(f'golden cup {4 - left}')
+        if max(cups()) == 3: left -= 1; stop(f'golden cup {9 - left}')
         elif k % 30 == 0: stop(f'round, frame {frame()}'); print('  cups', cups())
         if not left: break
     else: print('no golden cup')
