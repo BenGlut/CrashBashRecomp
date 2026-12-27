@@ -27,23 +27,19 @@ def stop(name):
     n = part['draw_queries']; seen[name] = [part['matched_draws'], n]; print(f'{name:12s} frame {f}' + (f"  {part['matched_draws']} of {n} draws matched ({100 * part['matched_draws'] / max(n, 1):.1f} %), {part['applied_draws']} replaced" if HD else ''), flush=True)
 if 'prims' in sys.argv:                            # read in the game's memory, as crashbash_widescreen.c sees and changes them
     usual = stop
-    def read(a, n): return b''.join(bytes.fromhex(ok(call('read_ram', addr=hex(a + i), len=min(4096, n - i)), 'read_ram')['hex']) for i in range(0, n, 4096))
-    def packets(a):
-        """one list: 4096 heads, drawn from the last to the first, then where its first packet lies, and the next free one"""
+    def packets(ram, a):
+        """one list: 4096 heads, drawn from the last to the first; the packets lie anywhere in the memory"""
         import struct
-        head = read(a, 0x400C); first, end = struct.unpack_from('<I4xI', head, 0x4000)
-        if not 0x80010000 <= first <= end <= 0x80200000: return None
-        body = read(first, end - first); out = []; at = a + 0x3FFC; layer = 4095
+        out = []; at = (a & 0x1FFFFF) + 0x3FFC; low = at - 0x3FFC; layer = 4095
         while len(out) < 20000:
-            data, base = (head, a) if a <= at < a + 0x4000 else (body, first)
-            if data is head: layer = (at - a) // 4
-            if not 0 <= at - base <= len(data) - 4: break
-            tag, = struct.unpack_from('<I', data, at - base); n = tag >> 24
-            if n and data is body: out.append([hex(at), layer, ['%08x' % v for v in struct.unpack_from('<%dI' % n, data, at - base + 4)]])
-            if tag & 0xFFFFFF == 0xFFFFFF: break
-            at = 0x80000000 | tag & 0xFFFFFF
+            if low <= at < low + 0x4000: layer = (at - low) // 4
+            tag, = struct.unpack_from('<I', ram, at); n = tag >> 24
+            if n: out.append([hex(0x80000000 | at), layer, ['%08x' % v for v in struct.unpack_from('<%dI' % n, ram, at + 4)]])
+            at = tag & 0x1FFFFC
+            if tag & 0xFFFFFF == 0xFFFFFF or at > 0x1FFF00: break
         return out
-    def stop(name): usual(name); json.dump([packets(a) for a in (0x8005D374, 0x8005D374 + 16396)], open(f'{D}/{name}.json', 'w'))
+    def ram(): return bytes.fromhex(ok(call('read_ram', addr='0x80000000', len=0x200000), 'read_ram')['hex'])
+    def stop(name): usual(name); m = ram(); json.dump([packets(m, a) for a in (0x8005D374, 0x8005D374 + 16396)], open(f'{D}/{name}.json', 'w'))
 ok(call('pause'), 'pause')
 if frame() > 300: sys.exit(f'FAILED: paused too late, frame {frame()}')
 for p in range(1, 5): hold('', p)
