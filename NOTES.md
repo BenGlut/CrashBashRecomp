@@ -49,6 +49,13 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
   message below existed.
 - On a new memory card Battle mode opens Crate Crush, Polar Push, Pogo Pandemonium and Ballistix, four levels each. The others are locked until a
   card with an Adventure save is read. The save screens are in the engine; the only way to them that was seen is Adventure mode.
+- Memory card (`tools/run/card.py`; names from `card.c` of crash_bash_decomp, MIT; the European addresses read in SCES_028.34): the save is one block, `BESCES-02834`, built at
+  0x80066DAC. From 0x200 four slots of 8 + 0x194 bytes: characters, then a copy of the game's state (0x8005C3F0); in the state one byte for each level at 0xEC, not 0 when it is won in
+  Adventure mode. At 0x87C the sum of the words from 0x200 to 0x870. Status at 0x80066DA4: 2 card read, 0x10 a save is there, 0x20 room for one; request at 0x80066DA8 (1 = write), then a wait at
+  0x80068DAC that counts down all the time. The seven arenas' lists are at 0x800BD510: {levels, count}, a level is {1 open or 2 to be won, number, ...}.
+- Seen with such a card and no `.sbi` (0.3.0 kit, Mac mini, 2026-12-27): CIRCLE on a locked level of Battle mode takes the won levels from the card. Crash Dash (part 1084) and Medieval Mayhem
+  (1081, 1080, 1079, 1077) then run; Tank Wars (1087) is one of the five scrambled parts. Tournament opens Crate Crush. The load screen (Adventure mode, load a game) gives the state back; from the
+  script's save the game then goes to the title, not to Adventure mode, because that state was taken in the main menu.
 - psxrecomp warns about this disc when no file was loaded (since `kit-common` 1513ecec, and in our pin): the launcher shows "SBI File: Missing".
 - `mods/plugins/crashbash_sbi_notice.c` (package `crash-bash.sbi-notice`, on by default) reads the word at 0x8009DB24. When one of the five parts is
   asked for and the drive has no `.sbi`, it shows a message and closes the game. `tools/run/sbi_notice.sh` tries the four ways to them, and `box`
@@ -111,7 +118,9 @@ recomp-ui branch (`crash-bash-kit`), with a line in its test `launcher_mod_gate_
 ## 16:9 (looked at on the Mac mini, 2026-12-26)
 
 `mods/plugins/crashbash_widescreen.c` asks for 16:9, and `[widescreen] native_wide = false` in game.toml compresses the 3D before the game sees it. The arena goes on
-at both sides without a hole, in the menus and in Crate Crush. The game played the same way as in 4:3 in the pictures compared. The other mini-games were not seen.
+at both sides without a hole, in the menus and in Crate Crush. The game played the same way as in 4:3 in the pictures compared. In Crash Dash and Medieval Mayhem
+(looked at on 2026-12-27) faces, bars, scores and timer keep their shape, but the scenery ends before the edge in four levels: Crash Dash 2 (a black corner at the right) and 3 (black at both sides), Medieval
+Mayhem 1 (black at the lower right) and 4 (pale and black corners at the top). The game draws nothing there.
 
 What is drawn flat would be a third wider. `auto_ui_squash` with `auto_ui_anchor = "in_place"` gives texts, timer and fruits their shape back, each where it is (`edges`
 moves the texts of the menus). Faces and health bars lie deeper in the picture's list, where the framework does not look: the mod walks the list just before the game shows it

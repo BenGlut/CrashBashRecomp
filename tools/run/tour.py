@@ -3,6 +3,8 @@
 from the start, so a run with the HD pack and one without show the same moments. At each stop: a picture, and what the engine replaced of what it drew since the last stop.
   GAME_HD=remote/hd/pass1 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/tour.py logs/tour/hd 0
 dump: also what the game drew, texture by texture, in the pack's folder dumps/ (tools/run/hd_seen.py reads it; never in a commit). clock: twelve more pictures, six frames apart.
+level=5,0 to 6,3: a level of Crash Dash or Medieval Mayhem in place of Crate Crush; they are locked, so GAME_CARDS has to name a folder with the card that card.py save made. play=<seconds>:
+it then goes on with random buttons, counted every 1500 frames. adventure: the game's own load screen first (Adventure mode, load a game), and back.
 prims: with each picture the drawing packets of the game's two lists, in drawing order, <name>.json: [address, layer, words]. menus: stop after the choice of the arena.
 options: the screen of the options too; boxes, with options: also its music and pad screens, and the pause of the battle; second: one second of it and one after it, every picture, pause-00.png to 49; pauses: its other screens. results: the battle goes on to the golden cup, counted every 1500 frames; gold: from two cups each, written into the memory, so that the next one won is the golden one. count=<file>: the draws of each stop, for docs/hd-coverage.json."""
 import json, os, random, sys, time
@@ -12,6 +14,8 @@ D = os.path.abspath(sys.argv[1]); ARENA = next((int(a) for a in sys.argv[2:] if 
 def ok(r, what):
     if not r.get('ok'): sys.exit(f'FAILED: {what}: {r}')
     return r
+LEVEL = next(([int(x) for x in a[6:].split(',')] for a in sys.argv if a.startswith('level=')), None); PLAY = next((int(a[5:]) for a in sys.argv if a.startswith('play=')), 0)
+PART = 1089 if not LEVEL else 1084 if LEVEL[0] == 5 else (1081, 1080, 1079, 1077)[LEVEL[1]]
 now = {p: NONE for p in range(1, 5)}
 def step(n):
     while n > 0: k = min(n, 200); ok(call('step', frames=k, buttons=hex(now[1]), port=1, wait=True), 'step'); n -= k
@@ -56,23 +60,36 @@ if 'options' in sys.argv:
     tap('TRIANGLE', after=400)
     for _ in range(3): tap('UP', after=60)
     stop('menu again')
+if 'adventure' in sys.argv:
+    tap('CROSS', after=200); stop('adventure'); tap('DOWN', after=60); tap('CROSS', after=400); stop('load a game')
+    for k in ('RIGHT', 'DOWN', 'LEFT', 'UP'): tap(k, after=30)
+    stop('load slots'); tap('TRIANGLE', after=400); tap('TRIANGLE', after=400); stop('menu after load')
 tap('DOWN', after=60); tap('CROSS', after=200)
 for _ in range(3): tap('DOWN')
 step(60); tap('CROSS', after=400); stop('characters')
 for p in range(1, 5): tap('CROSS', p)
 step(300); stop('arenas')
 if 'menus' in sys.argv: report(); sys.exit(print('TOUR OK'))
-for _ in range(ARENA): tap('DOWN', after=40)
+for _ in range(LEVEL[0] if LEVEL else 0): tap('RIGHT', after=60)
+for _ in range(LEVEL[1] if LEVEL else ARENA): tap('DOWN', after=60 if LEVEL else 40)
+if LEVEL: stop('locked'); tap('CIRCLE', after=100); stop('unlocked')
 for n in (200, 200, 900): tap('CROSS', after=n)
 stop('explained')
 for n in (60,) * 7 + (400,): tap('CROSS', after=n)               # up to six pages of explanations; one press too many is a jump
-if u32(0x8009DB24) != 0x8004EA64 + 8 * 1089: stop('failed'); sys.exit('FAILED: this is not Crate Crush')
+if u32(0x8009DB24) != 0x8004EA64 + 8 * PART: stop('failed'); sys.exit('FAILED: this is not the level that was chosen')
 stop('battle1')
 for k in range(2, 5):
     for keys, port in (('UP', 1), ('RIGHT+CROSS', 2), ('LEFT', 3), ('DOWN+SQUARE', 4)): hold(keys, port)
     step(60)
     for keys, port in (('RIGHT+CIRCLE', 1), ('UP', 2), ('DOWN+CROSS', 3), ('LEFT', 4)): hold(keys, port)
     step(90); stop(f'battle{k}')
+if PLAY:
+    rng = random.Random(3)
+    for k in range(1, PLAY + 1):
+        for p in range(1, 5): hold(rng.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+CIRCLE', 'LEFT+SQUARE', 'RIGHT+CIRCLE', 'DOWN+SQUARE', 'CROSS']), p)
+        step(50)
+        if k % 30 == 0: stop(f'play {k} s')
+    [hold('', p) for p in range(1, 5)]
 def second(name): [(step(1), ok(call('screenshot_hires', path=f'{D}/{name}-{k:02d}.png'), 'picture')) for k in range(50 if 'second' in sys.argv else 0)]
 if 'boxes' in sys.argv:
     [hold('', p) for p in range(1, 5)]; tap('START', after=100); stop('pause'); second('pause'); tap('START', after=60); stop('after'); second('after')

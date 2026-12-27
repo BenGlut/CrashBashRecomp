@@ -13,7 +13,7 @@ game_id = "SCES-02834"
 [[feature]]
 id = "widescreen"
 name = "Widescreen 16:9"
-description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. Looked at in the menus and in Crate Crush only."
+description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. The scenery of a few levels ends before the edge."
 group = "Visual"
 default_enabled = false
 

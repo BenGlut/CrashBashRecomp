@@ -23,6 +23,9 @@ State on 2026-12-27: version 0.3.0. Scripts played it; no person has yet.
 | PLAY at once after the HD pack is made, twice; every texture replaced at nine stops, the two pictures of the start too | kit a51c179, Mac mini (Real-ESRGAN was copied there, its download was not tried again) |
 | HD textures and 16:9, 60 s in each of the four levels: 49.73 pictures a second or more, 0 sound gaps, the device read all the sound | kit a51c179, MacBook Pro M1, real sound device at volume zero |
 | 30 minutes of battles with HD textures at 4x and 16:9: 49.71 pictures a second or more, 0 sound gaps, 3 battles won, 0 unknown code | kit a51c179, Mac mini, test sound device |
+| Memory card: the game writes a saved game (`BESCES-02834`) and, after a new start of the program, reads the same bytes back; its load screen shows it and loads it. The script filled the first place of the save in the memory (every locked level of Battle mode won) and asked for the save, because the save screen is in Adventure mode; finding the card, the file, the sum, writing and reading are the game's | kit f166376 (0.3.0), Mac mini |
+| Without an `.sbi`, with that card: Circle on a locked level unlocks, and the four levels of Crash Dash and the four of Medieval Mayhem open and run with four players, 0 unknown code. Tank Wars asks for the `.sbi`: message, and the game closes. Tournament, Crate Crush: starts | kit f166376, Mac mini |
+| HD textures in those eight levels, the load screen too, two minutes each with random buttons, 4:3 and 16:9: every texture replaced (16 runs) | kit f166376, Mac mini |
 | Memory in the menus and the four levels of Crate Crush: 860 MB at most with HD textures and 16:9 (the levels twice, 20 minutes, no growth in the second round), 349 MB without | kit a51c179, Mac mini |
 | 16:9: the same places, in the same battles, the sides filled; faces, bars, timer and texts keep their shape (looked at again in the first and the last level) | Mac mini, program built from source |
 
@@ -35,8 +38,8 @@ first pass there from a made-up texture; the second pass could not run, for want
 
 ## Not tested
 
-- Everything that needs the `.sbi` file of the disc: Adventure mode, saving and loading, Polar Push, Pogo Pandemonium, Ballistix, and the mini-games
-  that a new memory card keeps closed (Tank Wars, Crash Dash, Medieval Mayhem and the last arenas). Tournament mode was not opened.
+- Everything that needs the `.sbi` file of the disc: Adventure mode and its save screen, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars and the last arenas.
+- The eight levels of Crash Dash and Medieval Mayhem: a round won, the results, the speed and the sound on a real device. A Tournament to its end.
 - The three other levels of Crate Crush were opened with four players, not played. Battles with two or three players.
 - German, Italian and Spanish after the first battle. A real controller. The game on Windows and on Linux.
 - HD textures and 16:9 in the mini-games that need the `.sbi`.

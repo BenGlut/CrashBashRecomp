@@ -6,6 +6,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 - A new version unzipped over an older folder is noticed: the program says which version the folder holds and asks for **Generate & rebuild**. Before, it started the old game
   without a word. Saves, settings, mods and the HD pack stay. (The check was written for Crash Bandicoot 3 and is the same in every game.)
+- The message for a missing `.sbi` file names all that runs without it: Crate Crush, as a Tournament too, and Crash Dash and Medieval Mayhem with a saved game that has won
+  them. It said "only Crate Crush".
+- Tried for the first time, nothing had to change: the memory card (a script filled the save in the memory and asked for it; the game wrote the card and read it back after a new start), the eight levels of Crash Dash and Medieval
+  Mayhem, unlocked by such a card, and Tournament, which opens.
 
 ## 0.3.0 - 2026-12-27
 

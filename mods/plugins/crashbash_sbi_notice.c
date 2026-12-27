@@ -25,14 +25,15 @@ static void start(void) { s_told = 0; }
 
 static void tell_missing(const char *name)
 {
-    char text[512];
+    char text[640];
     SDL_Event quit;
     SDL_Window **windows;
     int count = 0, hidden;
     snprintf(text, sizeof text,
              "%s needs the .sbi file of your disc, and there is none beside your .cue file.\n\n"
-             "This disc is copy protected. Without that file, only Crate Crush runs (Battle Mode, first arena). "
-             "The game closes now: start it again to play Crate Crush.\n\nREADME.md explains it.", name);
+             "This disc is copy protected. Without that file these run: Crate Crush, in Battle Mode and as a Tournament; and in Battle Mode "
+             "Crash Dash and Medieval Mayhem, if your memory card holds a saved game with these levels won. "
+             "The game closes now: start it again to play them.\n\nREADME.md explains it.", name);
     fprintf(stderr, "crash-bash: %s\n", text);
     fflush(stderr);
     windows = SDL_GetWindows(&count);

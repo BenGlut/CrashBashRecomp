@@ -57,10 +57,11 @@
 >
 > | Beside each other in one folder | What you can play |
 > |---|---|
-> | `.cue` and `.bin` | **Battle mode, Crate Crush**: its four levels, one to four players |
+> | `.cue` and `.bin` | **Crate Crush**, its four levels, in Battle mode and as a Tournament, one to four players |
+> | The same, and a memory card with a saved game that has won them | **Crash Dash** and **Medieval Mayhem** too, four levels each, in Battle mode |
 > | `.cue`, `.bin` and the `.sbi` made from the same disc | Meant for the whole game, but **not tested yet** |
 >
-> **Without the `.sbi`, Adventure mode, Polar Push, Pogo Pandemonium and Ballistix do not run**: if you choose one, a message says what is
+> **Without the `.sbi`, Adventure mode, Polar Push, Pogo Pandemonium, Ballistix and Tank Wars do not run**: if you choose one, a message says what is
 > missing and the game closes. The launcher shows it before you play, too. This project does not remove the protection and does not give the file.
 
 ## Contents
@@ -88,7 +89,9 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played. The Tournament starts; it was not played to its end |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Crash Dash, Medieval Mayhem** | The eight levels open with four players once a memory card has unlocked them, and ran for two minutes each with random buttons |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **Memory card** | The game writes a saved game, and reads it back after a new start. In this test a script filled the save in the memory and asked for it: the game's own save screen, in Adventure mode, was not seen |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Four players** | One multitap in port 1, already plugged in: all four controllers reach the game |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc, measured during 30 minutes of battles |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap in the four levels of Crate Crush, a minute each, on the real sound device of a MacBook Pro M1 with the volume at zero, nor in 30 minutes of battles on a Mac mini M4 with a test device in place of the speakers; the level of the menu's music was compared with a second model of the console's sound chip |
@@ -96,7 +99,7 @@
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in 2 to 4 minutes |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; faces, texts and the boxes of the menus keep their shape |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
-| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, saving on the memory card and the other mini-games: **not tested yet** |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, its save screen and the other mini-games: **not tested yet** |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. [ROADMAP.md](ROADMAP.md) lists every check and what comes next. Tell us how far you get:
@@ -146,7 +149,7 @@ brew install cmake ninja python
 3. Click **Generate & rebuild…** and wait: about **2 minutes** on an M4 Mac, **4 minutes** on an M1. The folder grows to about 0.7 GB.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
-"**SBI File: Missing**" in that window, and a message "**Missing SBI**" when the game starts, mean that only Crate Crush runs: see the top of
+"**SBI File: Missing**" in that window, and a message "**Missing SBI**" when the game starts, mean that a part of the game does not run: see the top of
 this page. Click OK and play.
 
 To reach it: choose your language with **Cross** (`X` on the keyboard), then **Battle Mode**, the number of players, the characters, and
@@ -205,7 +208,8 @@ The two full-screen pictures of the start stay in 4:3, with a black band at each
 With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, and each of the four levels for a minute on a MacBook Pro M1, without a gap in the sound. The game takes at most
 about 860 MB of memory with HD textures and 350 MB without, in the menus and the four levels of Crate Crush; playing the four levels a second time took no more.
 
-Both were looked at in the menus and in the four levels of Crate Crush. The other mini-games were not seen with them.
+Both were looked at in the menus and in all levels of Crate Crush, Crash Dash and Medieval Mayhem. In 16:9 the scenery of some levels ends before the edge of the
+picture: black or pale corners in three levels of Crash Dash and Medieval Mayhem, black sides in a fourth. The mini-games that need the `.sbi` were not seen.
 
 ## Troubleshooting
 
@@ -213,7 +217,7 @@ Both were looked at in the menus and in the four levels of Crate Crush. The othe
 <summary><b>"The .sbi file is missing", and the game closes</b></summary>
 
 Your disc image has no `.sbi` file, and you chose a part of the game that the copy protection scrambles: Adventure mode, Polar Push, Pogo
-Pandemonium or Ballistix. Start the game again and choose Crate Crush. With an `.sbi` made from your own disc beside the `.cue`, tell us
+Pandemonium, Ballistix or Tank Wars. Start the game again and choose Crate Crush. With an `.sbi` made from your own disc beside the `.cue`, tell us
 [how far you get](https://github.com/BenGlut/CrashBashRecomp/issues).
 </details>
 
@@ -234,7 +238,8 @@ Python is too old: it must be 3.11 or newer, and the one that comes with macOS i
 <details>
 <summary><b>Can I save?</b></summary>
 
-Only Adventure mode is known to save, so not without the `.sbi`, and saving is not tested yet. The memory cards are files in the folder you
+The save screen is in Adventure mode, which needs the `.sbi`: it was not seen yet. The game does write to the memory card and read it back. Without the `.sbi`, a card that
+holds a saved game of the European version is still of use: in Battle mode, on a locked level, press **Circle** and the levels won in that game open. The memory cards are files in the folder you
 unzipped: in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 </details>
 
