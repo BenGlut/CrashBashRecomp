@@ -35,6 +35,8 @@
 
 **Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇪🇸 Spanish · 🇮🇹 Italian
 
+**The disc you need:** `Crash Bash (Europe) (En,Fr,De,Es,It)`, reference SCES-02834. The reference is printed on the disc and on its box.
+
 </div>
 
 <p align="center">
