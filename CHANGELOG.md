@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - not released
+
+- A new version unzipped over an older folder is noticed: the program says which version the folder holds and asks for **Generate & rebuild**. Before, it started the old game
+  without a word. Saves, settings, mods and the HD pack stay. (The check was written for Crash Bandicoot 3 and is the same in every game.)
+
 ## 0.3.0 - 2026-12-27
 
 - The words of the pause are back: its menu, rules, options and questions, the menu at the end of a match, and the title of the rules before each match.
