@@ -2,6 +2,16 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - not released
+
+- HD textures: the two full-screen pictures of the start (Sony, Universal) are in HD too. The game sends them straight to the screen, which the framework did not look at. The
+  three other pictures named in 0.2.0 are on the disc, but the European game never shows them.
+- Widescreen 16:9: the frames and portraits of the menus keep their shape. They were a third wider.
+- PLAY works at once after the HD pack is made. In 0.2.0 and 0.2.1 the launcher could refuse ("Mod catalog or saved selections changed after loading") until it was opened again: the pack is about
+  7,900 files, and the framework stopped at 4,096.
+- Playable Replays, which recorded games in `replays`, in the folder of the memory cards, without being asked, is off until it is turned on in MODS. Files already there may be deleted.
+- Newest shared framework (`kit-common` 42f840c9) and HD tool: an HD pack that was stopped keeps what the AI has finished.
+
 ## 0.2.1 - 2026-12-26
 
 Nothing new to play: the game code is the same, the framework under it is newer (`kit-common` 4136b79e, seven corrections made for the other games).

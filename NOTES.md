@@ -112,8 +112,15 @@ at both sides without a hole, in the menus and in Crate Crush. The game played t
 
 What is drawn flat would be a third wider. `auto_ui_squash` with `auto_ui_anchor = "in_place"` gives texts, timer and fruits their shape back, each where it is (`edges`
 moves the texts of the menus). Faces and health bars lie deeper in the picture's list, where the framework does not look: the mod walks the list just before the game shows it
-(0x80027060), finds each face (64 x 32, at line 13) with the bar right behind it, and narrows both around the middle of the fruit. The menus' frames, portraits and small pictures
-stay a third wider. The mod counts its calls (`mod_counters` of the debug server; `tour.py` prints them): 2,986 pictures and 3,292 faces from the language list to a battle in 16:9.
+(0x80027060), finds each face (64 x 32, at line 13) with the bar right behind it, and narrows both around the middle of the fruit. The mod counts its calls (`mod_counters` of the debug server; `tour.py` prints them): 2,986 pictures and 3,292 faces from the language list to a battle in 16:9.
+
+The frames and portraits of the menus lie deeper too (0.3.0). A frame is five rectangles made one after the other: the inside, then left, right, top and bottom. The mod
+narrows it by a quarter around its own middle; frames that touch (the characters, the column of levels) are narrowed as one, with the portraits and the J1 to J4 tags made just
+before them, and with the window in which the 3D of a frame is drawn. A band that runs off the picture keeps its length, and still ends at the frame it touches. Letters,
+buttons and faces that lie in a box one can see through (found by their size, the same as their texture's) are narrowed with it: left to the framework, each word keeps its
+own middle and leaves the box, as in the options of the sound and the scores of the pause. What is done here is marked for the framework
+(`psx_mod_anchor_hud_primitive_projected`): without the mark it narrows again a dark inside less than half as wide as the picture, seen in the options and the main menu.
+
 With the mod off it is never called, and the nine pictures of the same tour in 4:3 are those of the 0.1.0 kit, dot for dot (`tools/run/same_pictures.py`).
 The timer's colon blinks: it is missing in half of the pictures, in 4:3 too.
 

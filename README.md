@@ -94,7 +94,7 @@
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap and nothing lost in 30 minutes of battles on a real sound device, with the volume at zero; the level of the menu's music was compared with a second model of the console's sound chip |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | All five, from the menus to a battle |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in 2 to 4 minutes |
-| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; the frames and portraits of the menus are a third wider |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; faces, texts and the boxes of the menus keep their shape |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, saving on the memory card and the other mini-games: **not tested yet** |
 
@@ -192,17 +192,17 @@ Two options of the launcher, under **MODS**. Both are off until you turn them on
 <p align="center"><sub>The same moment of a battle at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
 
 **HD Textures (from your disc)** draws the textures of the menus, characters and arenas 4 times larger. They are made on your computer, from your own disc: none is in the kit.
-The five full-screen pictures of the start (Sony, Universal, Eurocom, the legal notice and the big Crash Bash logo) stay as on the disc.
+The two full-screen pictures of the start (Sony, Universal) are made too.
 
 1. Turn the switch on and wait for the progress bar: about **2 minutes** on an M4 Mac, **4 minutes** on an M1, once. It needs about 210 MB of disk.
-2. Click **▶ PLAY**. If the launcher answers "Mod catalog or saved selections changed after loading", close it and open it again: the pack is ready.
+2. Click **▶ PLAY**.
 
 Two passes make them. The first rounds the outlines. The second is an AI, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the launcher downloads it once
 from its own page (about 50 MB) and runs it on your computer. It needs a graphics card with Vulkan or Metal; without one, the first pass is used alone. You can also
 untick **Pass 2** before you turn the switch on. HD textures need OpenGL and an internal resolution of 4x or more, which are the kit's own settings.
 
-**Widescreen 16:9** shows more of the arena at both sides. Faces, health bars, timer and texts keep their shape; the frames, portraits and small pictures of the menus
-are a third wider.
+**Widescreen 16:9** shows more of the arena at both sides. Faces, health bars, timer, texts, and the frames and portraits of the menus keep their shape.
+The two full-screen pictures of the start stay in 4:3, with a black band at each side.
 
 With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, without a gap in the sound. The game takes at most
 about 840 MB of memory with HD textures and 380 MB without, in the menus and the four levels of Crate Crush; playing the four levels a second time took no more.
