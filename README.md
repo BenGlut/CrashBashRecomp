@@ -193,7 +193,7 @@ Two options of the launcher, under **MODS**. Both are off until you turn them on
 The five full-screen pictures of the start (Sony, Universal, Eurocom, the legal notice and the big Crash Bash logo) stay as on the disc.
 
 1. Turn the switch on and wait for the progress bar: about **2 minutes** on an M4 Mac, **4 minutes** on an M1, once. It needs about 210 MB of disk.
-2. Click **▶ PLAY**.
+2. Click **▶ PLAY**. If the launcher answers "Mod catalog or saved selections changed after loading", close it and open it again: the pack is ready.
 
 Two passes make them. The first rounds the outlines. The second is an AI, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the launcher downloads it once
 from its own page (about 50 MB) and runs it on your computer. It needs a graphics card with Vulkan or Metal; without one, the first pass is used alone. You can also
