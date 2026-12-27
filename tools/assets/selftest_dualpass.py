@@ -70,6 +70,9 @@ def test_follow(tmp):
     big = d.dyed(rows.rows(), pal); near = [bytes(min(v + 5, 255) if k % 4 < 3 else v for k, v in enumerate(r)) for r in big]; assert d.back(a, near) == rows.rows(), 'a small change of colour keeps the entry'
     data = bytes((px[i] & 15) | (px[i + 1] & 15) << 4 for i in range(0, 256, 2)); f = os.path.join(tmp, 'car.png'); assert d.write_sheet((f, 4, 16, data, 0, None, [((0, 0, 16, 16), rows)], None)) == 1
     w, h, c, p = d.read_png(f); assert (w, h) == (64, 64) and p[::4] == b''.join(bytes(v & 15 for v in r) for r in rows.rows())
+    over = d.plain(d.Art(4, 4, (3,) * 16, pal, follow=16)); index = 0, {(0, 0, 16, 16): 0}, {(8, 4, 4, 4): 1}
+    for i, want in (index[:2], 0), (index, 3): d.write_sheet(d.sheet_job(tmp, 2, dict(w=4, h=16, data=data), 0, None, d.laid(i, [rows, over]))); assert d.read_png(os.path.join(tmp, '00000002-index.png'))[3][(18 * 64 + 34) * 4] == (want or p[(18 * 64 + 34) * 4]), 'a drawing laid over the large one shows'
+    d.write_sheet(d.sheet_job(tmp, 2, dict(w=4, h=16, data=data), 0, None, d.laid((0, {**index[1], **index[2]}), [rows, over]))); assert d.read_png(os.path.join(tmp, '00000002-index.png'))[3] == p, 'without it the large one covers'
     one = d.Art(8, 8, ball(8, 3, 1), (0, 0x1F, 0x1F), follow=1); assert {v for r in d.plain(one).rows() for v in r} == {0, 1}, 'an entry that the drawing does not use is not taken'
     # the whole second half, with a stand-in for the AI: the index picture is written again from its picture
     keep = d.cards, d.try_card, d.ask_ai; new = os.path.join(tmp, 'new'); work = os.path.join(tmp, 'work'); os.makedirs(new); os.makedirs(work)
@@ -94,8 +97,31 @@ def test_direct(tmp):
     assert all(len(a.pal) <= 256 for a in arts) and len(arts) > 4 and sum(k[2] * k[3] for k in put) == w * h
     assert all(arts[n].pal[arts[n].px[r * k[2] + q]] == many[(k[1] + r) * w + k[0] + q] for k, n in put.items() for r in range(k[3]) for q in range(k[2]))
 
+def test_resume(tmp):
+    """a run that is stopped during the AI: the next one asks only for the pages that are missing, and gives the same pictures"""
+    import copy
+    pal = (0, 0x1F, 0x3E0, 0x7FFF); arts = [d.Art(256, 256, bytes((x // (5 + k) + y // 7) % 4 for y in range(256) for x in range(256)), pal) for k in range(3)]; asked = []; got = []
+    def ai(exe, card, src, dst, say, state):
+        names = sorted(os.listdir(src)); asked.append(len(names))
+        for i, n in enumerate(names):
+            w, h, c, b = d.read_png(os.path.join(src, n)); f = os.path.join(dst, n)
+            d.png(f, w * 2, h * 2, b''.join(q * 2 for q in (b''.join(b[j:j + 4] * 2 for j in range(y * w * 4, (y + 1) * w * 4, 4)) for y in range(h))))
+            if cut and i == 1: os.truncate(f, os.path.getsize(f) // 2); raise KeyboardInterrupt      # one page finished, one half written
+        return 0, ''
+    tool = copy.copy(TOOL); tool.blend = lambda arts, hd, *_: got.append(hd); keep = d.cards, d.try_card, d.ask_ai; d.cards, d.try_card, d.ask_ai = lambda *_: [(0, 'none')], lambda *_: None, ai; say = d.Report(False)
+    try:
+        with multiprocessing.Pool(3) as pool:
+            for turn, cut in enumerate((True, False, False)):
+                new, work = (os.path.join(tmp, '%s-%d' % (s, turn)) for s in ('new', 'work')); os.makedirs(new); os.makedirs(work)
+                try: d.pack_2(tool, None, arts, {}, [None] * 3, new, say, work, pool, .1, .2, .3)
+                except KeyboardInterrupt: assert cut
+                assert os.path.isdir(os.path.join(tmp, 'tools', 'unfinished')) == cut, 'the pages stay only while the pack is unfinished'
+    finally: d.cards, d.try_card, d.ask_ai = keep
+    assert asked == [3, 2, 3] and len(got) == 2 and got[0] == got[1] and all(got[0].values()), asked
+
 if __name__ == '__main__':
     if len(sys.argv) > 1: d.run(TOOL)
     else:
         with tempfile.TemporaryDirectory() as t: test(t); test_textures(t); test_follow(t); test_direct(t)
+        with tempfile.TemporaryDirectory() as t: test_resume(t)
         print('dualpass.py: OK')
