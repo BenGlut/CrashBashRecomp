@@ -98,6 +98,8 @@
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **With an `.sbi`** | Adventure mode, saving on the memory card and the other mini-games: **not tested yet** |
 
+**Known fault:** the pause menu shows its box, the faces and the scores, but not its words. The repair is being looked for.
+
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. [ROADMAP.md](ROADMAP.md) lists every check and what comes next. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/CrashBashRecomp/issues) with your system and the place in the game.
