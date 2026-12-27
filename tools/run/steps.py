@@ -84,7 +84,7 @@ def reach(name, there, keys='START CROSS', limit=150, port=1, every=40, patience
 def report():
     """The three figures every route ends with. Fails on code that nobody translated."""
     m = call('dispatch_stats'); print('unknown dispatches:', m); print('interpreter:', call('dirty_ram_stats').get('insns_run'), 'instructions')
-    a = call('audio_stats'); o = a.get('out', {}); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', o.get('underruns'))
+    a = call('audio_stats'); o = a.get('out', {}); h = a['taps'][2]; print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', o.get('underruns'), f"read by the device: {h['frames']} frames at {h['rate']}, {h['frames'] / h['rate']:.0f} s")
     if m.get('miss_total') != 0: fail('code was called that nobody translated')
 
 for _ in range(120):

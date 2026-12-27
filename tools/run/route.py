@@ -59,7 +59,7 @@ if GOAL in ('battle', 'soak', 'sound'):                                    # few
     shot('cups-to-win')
 reach('crate-crush', lambda: overlay() == 'bash', 'CROSS', port=one, patience=200)       # arena, kind of battle, number of cups
 if GOAL == 'walk': dump('match-0')
-NEED = 2 if GOAL in ('battle', 'soak', 'sound') else 3; rng = random.Random(1); t0 = last = time.time(); f0 = f1 = frame(); p1 = u32(FLIPS); n = 0; bad = []; won = [0] * 4; battles = 0; gaps = lambda: call('audio_stats')['out'].get('underruns'); drops = lambda: call('audio_stats')['out']['overflow_drops']; g0, d0 = gaps(), drops()
+NEED = 2 if GOAL in ('battle', 'soak', 'sound') else 3; rng = random.Random(1); t0 = last = time.time(); f0 = f1 = frame(); p1 = u32(FLIPS); n = 0; bad = []; won = [0] * 4; battles = 0; gaps = lambda: call('audio_stats')['out'].get('underruns'); drops = lambda: call('audio_stats')['out']['overflow_drops']; g0, d0 = gaps(), drops(); h = call('audio_stats')['taps'][2]; h0 = h['frames'] / h['rate']
 while time.time() - t0 < LONG and overlay() == 'bash':
     for p in range(4): put(found[p], rng.choice(['UP', 'DOWN', 'LEFT', 'RIGHT', 'UP+LEFT', 'DOWN+RIGHT', 'UP+RIGHT', 'DOWN+LEFT', 'CROSS', 'SQUARE', 'CIRCLE', 'UP+CROSS']))
     loud(); frames(rng.randint(6, 24)); cups = list(ram(CUPS, 4))
@@ -87,7 +87,8 @@ while time.time() - t0 < LONG and overlay() == 'bash':
 for p in range(1, 5): put(p)
 shot('end'); say(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, battles won: {battles}, overlay {overlay()}'); report()
 if GOAL == 'sound':
-    g, d = gaps() - g0, drops() - d0; print(f'sound device: {g} gaps, {d} samples dropped')
+    g, d = gaps() - g0, drops() - d0; h = call('audio_stats')['taps'][2]; s = h['frames'] / h['rate'] - h0; print(f'sound device: {g} gaps, {d} samples dropped, {s:.0f} s of sound read in {time.time() - t0:.0f} s')
+    if s < 0.97 * (time.time() - t0): fail('the device did not read the sound: its gaps say nothing')
     if g or d: fail('the sound device does not keep up')
 if GOAL in ('soak', 'sound') and overlay() != 'bash': fail('the game left the battle')
 if GOAL == 'soak' and bad: fail('; '.join(bad[:8]))

@@ -91,11 +91,14 @@ The names are those of crash_bash_decomp. `titles` and `hub` were recognised by 
 - Counted with both passes in the four levels of Crate Crush, French: every draw replaced in the first three; in the fourth 0.1 to 0.6 % stay, all of one
   picture of 64 x 16 without a visible dot.
 - The pack takes 9 s for pass 1 and 1 min 48 for both on a Mac mini M4; 20 s and 3 min 38 on a MacBook with an M1.
-- 30 minutes of battles with both passes at 4x and 16:9 on a real sound device, volume zero (0.2.1 kit, Mac mini M4): 49.59 pictures a second or more in 172 readings,
-  25 new ones, 0 sound gaps, 0 lost samples, 0 unknown code.
-- Memory, `tools/run/levels.py`, 0.2.1, Mac mini M4. macOS's `footprint` (what the Activity Monitor shows): with HD and 16:9 in the kit, the four levels twice in 19 minutes,
-  766 to 821 MB, peak 837; the second round is not above the first. Without HD, built from source, the four levels once: 313 to 344 MB, peak 379. `ps` says 653 and 218 MB at
-  most, against 1183 and 773 for 0.2.0, but it leaves out what macOS compresses: in the 30 minutes it fell from 653 to 195 MB while the game played on. Use `footprint`.
+- Speed and sound, macOS kit of 0.3.0, both passes at 4x and 16:9. MacBook Pro M1, real sound device, volume zero, 60 s in each of the four levels: 49.74, 49.77, 49.74 and
+  49.73 pictures a second, 0 gaps, the device read 411 s of sound in the run. Mac mini M4, 30 minutes of battles on the test device: 49.71
+  or more in 59 readings, 0 gaps, 3 battles won, 0 unknown code; it read 1,799 s of audible sound in a run of 1,898 s, its usual 95 %.
+- A count of 0 gaps means something only if the device read the sound: `route.py sound` and `levels.py` compare the frames read with the time that passed. That was
+  not looked at for "30 minutes, 0 gaps" of 0.2.1. The real device of the Mac mini does read when `sound_job.sh` starts it (`GAME_AUDIO=coreaudio`): 40 s of sound in 40 s, 0 gaps.
+- Memory, `tools/run/levels.py`, macOS kit of 0.3.0, Mac mini M4. macOS's `footprint` (what the Activity Monitor shows): with HD and 16:9, the four levels twice in 20 minutes,
+  691 to 813 MB, peak 860; the second round is below the first. Without HD, the four levels once: 275 to 299 MB, peak 349. 0.2.1 had peaks of 837 and 379. `ps` says less, because it
+  leaves out what macOS compresses: it fell from 674 to 336 MB while the game played on. Use `footprint`.
   0.2.0 grew because of the engine's histories for developers, 664 MB of tables written little by little.
 - `tools/run/tour.py` counts what the engine replaces, from the language list to a battle of four players. `count=` writes them for `docs/hd-coverage.json`.
 - Every part of `CRASHBSH.DAT` and the program were looked at. Outside the 408 sets, only parts 138 to 142 hold pictures: TGA, 512 x 256 or 512 x 240, 16 bit without a palette. They are
@@ -121,7 +124,7 @@ buttons and faces that lie in a box one can see through (found by their size, th
 own middle and leaves the box, as in the options of the sound and the scores of the pause. What is done here is marked for the framework
 (`psx_mod_anchor_hud_primitive_projected`): without the mark it narrows again a dark inside less than half as wide as the picture, seen in the options and the main menu.
 
-The texts of the pause (0.3.0, `mods/plugins/crashbash_pause_text.c`, always on). The game writes them while it works out the next picture, before the drawing pass chooses that
+The texts of the pause (0.3.0, `mods/plugins/crashbash_pause_text.c`, on by default). The game writes them while it works out the next picture, before the drawing pass chooses that
 picture's list, through a pointer (0x80057FA8) that still names the list it has just sent. The console was still drawing that list, so they were seen. The framework holds the game
 until a list is drawn (`hold_cpu_for_gpu_linked_list`), so they came too late and no picture of 50 in a row had them, at 4:3 and 16:9, 1x and 4x, 0.2.1 too. The mod moves the
 pointer to the next list when one is sent; the text comes one picture later than on the console.

@@ -2,16 +2,19 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.3.0 - not released
+## 0.3.0 - 2026-12-27
 
 - The words of the pause are back: its menu, rules, options and questions, the menu at the end of a match, and the title of the rules before each match.
-  They were missing in every version up to 0.2.1.
+  They were missing in 0.2.1 (0.1.0 and 0.2.0 were not looked at). They come one picture later than the game writes them. Not seen yet: the message for a pad pulled out and the
+  label of the demo, which use the same repair.
 - HD textures: the two full-screen pictures of the start (Sony, Universal) are in HD too. The game sends them straight to the screen, which the framework did not look at. The
   three other pictures named in 0.2.0 are on the disc, but the European game never shows them.
 - Widescreen 16:9: the frames and portraits of the menus keep their shape. They were a third wider.
 - PLAY works at once after the HD pack is made. In 0.2.0 and 0.2.1 the launcher could refuse ("Mod catalog or saved selections changed after loading") until it was opened again: the pack is about
   7,900 files, and the framework stopped at 4,096.
 - Playable Replays, which recorded games in `replays`, in the folder of the memory cards, without being asked, is off until it is turned on in MODS. Files already there may be deleted.
+- Correction: "30 minutes, no gap in the sound", said of 0.2.1, proved nothing. The test did not check that the sound device took any sound. It does now, and the measure was
+  made again for this version.
 - Newest shared framework (`kit-common` 42f840c9) and HD tool: an HD pack that was stopped keeps what the AI has finished.
 
 ## 0.2.1 - 2026-12-26

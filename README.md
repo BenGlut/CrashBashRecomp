@@ -80,9 +80,9 @@
 | | | |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/title.jpg" alt="The title of the game with its stars"> | <img src="docs/screenshots/menu.jpg" alt="The main menu, with Crash on his stand"> | <img src="docs/screenshots/characters.jpg" alt="The choice of the eight characters"> |
-| <img src="docs/screenshots/battle1.jpg" alt="Four characters fight with crates in the jungle"> | <img src="docs/screenshots/battle2.jpg" alt="Another moment of the same battle"> | <img src="docs/screenshots/cup.jpg" alt="The golden cup of the winner"> |
+| <img src="docs/screenshots/battle1.jpg" alt="Four characters fight with crates in the jungle"> | <img src="docs/screenshots/pause.jpg" alt="The pause menu over the battle"> | <img src="docs/screenshots/cup.jpg" alt="The golden cup of the winner and the menu after the match"> |
 
-<p align="center"><sub>Pictures from this port at 4x, the kit's own setting: four times the resolution of the console, in 4:3.</sub></p>
+<p align="center"><sub>Pictures from this port at 4x, the kit's own setting: four times the resolution of the console, in 4:3. The last two have the HD textures on.</sub></p>
 
 ## What works
 
@@ -91,7 +91,7 @@
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Crate Crush** | Battles of four players won to the golden cup in its first level, Jungle Bash. The three other levels open; they were not played |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Four players** | One multitap in port 1, already plugged in: all four controllers reach the game |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc, measured during 30 minutes of battles |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap and nothing lost in 30 minutes of battles on a real sound device, with the volume at zero; the level of the menu's music was compared with a second model of the console's sound chip |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | No gap in the four levels of Crate Crush, a minute each, on the real sound device of a MacBook Pro M1 with the volume at zero, nor in 30 minutes of battles on a Mac mini M4 with a test device in place of the speakers; the level of the menu's music was compared with a second model of the console's sound chip |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | All five, from the menus to a battle |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Off by default. One switch in the launcher makes them on your computer from your own disc, in 2 to 4 minutes |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **16:9** | Off by default. More of the arena at both sides; faces, texts and the boxes of the menus keep their shape |
@@ -113,7 +113,7 @@ tested. [ROADMAP.md](ROADMAP.md) lists every check and what comes next. Tell us 
 | **Played by a script** | Built and checked automatically, not yet played | Built automatically, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/CrashBashRecomp/releases/latest)**. Unzip yours into a folder of
-its own, for example `Documents/CrashBash`.
+its own, for example `Documents/CrashBash`. **For a new version, take a new folder:** unzipped over the old one, the old game would still start.
 
 ### 2. Have your disc image ready
 
@@ -202,8 +202,8 @@ untick **Pass 2** before you turn the switch on. HD textures need OpenGL and an 
 **Widescreen 16:9** shows more of the arena at both sides. Faces, health bars, timer, texts, and the frames and portraits of the menus keep their shape.
 The two full-screen pictures of the start stay in 4:3, with a black band at each side.
 
-With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, without a gap in the sound. The game takes at most
-about 840 MB of memory with HD textures and 380 MB without, in the menus and the four levels of Crate Crush; playing the four levels a second time took no more.
+With both on, 30 minutes of battles ran at the original speed on a Mac mini M4, and each of the four levels for a minute on a MacBook Pro M1, without a gap in the sound. The game takes at most
+about 860 MB of memory with HD textures and 350 MB without, in the menus and the four levels of Crate Crush; playing the four levels a second time took no more.
 
 Both were looked at in the menus and in the four levels of Crate Crush. The other mini-games were not seen with them.
 
