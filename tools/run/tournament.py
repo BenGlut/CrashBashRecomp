@@ -30,4 +30,4 @@ while time.time() < end:                                          # the cups go 
 else: fail(f'the tournament did not end: {wins}')
 for i in range(6): frames(200); shot(f'after-{i}')
 if won < 4: fail(f'only {won} levels won')
- print('cups at the end of each level:', wins); report(); print('TOURNAMENT OK')
+print('cups at the end of each level:', wins); report(); print('TOURNAMENT OK')
