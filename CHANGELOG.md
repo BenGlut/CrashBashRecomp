@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.5.0 - 2026-12-28
+
+- Newest shared framework (`kit-common-next` 042dc5e4): the setup also accepts another pressing of the European disc when its game program is the same (not tried: we have one
+  pressing), and the HD textures, the generated program and the screens that the console draws interlaced are handled by newer code.
+- HD textures: the pack now holds all five full-screen pictures of the start. The European game shows two of them (Sony, Universal), so nothing changes on screen, and a pack
+  made before stays good.
+
 ## 0.4.0 - 2026-12-28
 
 - A new version unzipped over an older folder is noticed: the program says which version the folder holds and asks for **Generate & rebuild**. Before, it started the old game
