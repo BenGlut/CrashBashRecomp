@@ -64,7 +64,7 @@ def bars():                                       # green pixels of the four hea
             best[p] = max(best[p], n / (w * .1))
     return best
 def panel():                                      # a page of explanations lies over the arena: its yellow frame, pale over the snow
-    w, h, r = look(0.8); return max(sum(r[y][3 * x] > 130 and r[y][3 * x + 1] > 130 and r[y][3 * x + 2] < min(r[y][3 * x:3 * x + 2]) - 25 for y in range(int(h * .3), int(h * .78))) for x in range(int(w * .08), int(w * .14))) > h * .15
+    w, h, r = look(0.8); return max(sum(r[y][3 * x] > 130 and r[y][3 * x + 1] > 130 and r[y][3 * x + 2] < min(r[y][3 * x:3 * x + 2]) - 25 for y in range(int(h * .3), int(h * .78))) for x in range(int(w * .08), int(w * .14))) > h * (.35 if LEVEL else .15)          # a level's wall can be as yellow as the frame, on 4 lines in 10
 def step(n, keys=''):
     b = NONE
     for k in filter(None, keys.split('+')): b &= ~(1 << BIT[k])
@@ -120,21 +120,21 @@ if OF: best = [(int(l.split()[0]), l.split()[1].replace('-', '')) for l in open(
 open(f'{D}/inputs.txt', 'w').write(''.join(f"{m} {d or '-'}\n" for m, d in best))
 memory = lambda: hashlib.sha256(ram(0x80050000, 0x1000) + ram(0x80052000, 0x1000) + ram(0x8005C000, 0x1000)).hexdigest()[:16]        # pads, cups and what is around them
 def place(): return hashlib.sha256(ram(CUPS, 4) + ram(0x800527F0, 0x2C0) + open(f'{D}/look.png', 'rb').read()).hexdigest()[:16], bars()
-tap = lambda: call('audio_wav', path=f'{D}/one.wav', tap=0, start=0, count=1)['tap_total']
+tap = lambda: call('audio_wav', path=f'{D}/one.wav', tap=0, start=0, count=1).get('tap_total')      # None: a player's build records no sound
 slot('load'); f0 = frame(); i = 0
 for m, d in best:
     for _ in range(m): step(1, d); shoot(f'{D}/f{i:04d}.png'); i += 1
 [j.result() for j in JOBS]; print('memory at the end', memory()); f1 = frame(); b1 = bars(); end = place(); print(i, 'pictures, guest frames', f0 + 1, 'to', f1, end)
 if f1 - f0 != i: sys.exit('FAILED: pictures and guest frames differ')
 slot('load'); a = tap(); [step(m, d) for m, d in best]; z = tap(); bars(); again = place(); print('played again', again, 'the same' if again == end else 'NOT THE SAME')
-r = ok(call('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(a), count=str(z - a)), 'sound'); still('end'); sound = r['frames'] / 44100; print(f'sound {sound:.2f} s for {i / 49.75:.2f} s of pictures')
-for x in ('one.wav', 'look.png'): os.remove(f'{D}/{x}')
+sound = None if a is None else ok(call('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(a), count=str(z - a)), 'sound')['frames'] / 44100; still('end'); print(f'sound {sound} s for {i / 49.75:.2f} s of pictures')
+for x in ('one.wav', 'look.png'): os.path.exists(f'{D}/{x}') and os.remove(f'{D}/{x}')
 open(f'{D}/take.txt', 'w').write(f"""what: {"" if LEVEL else "Crate Crush, "}{f'arena {LEVEL[0]}, level {LEVEL[1] + 1}' if LEVEL else 'Jungle Bash' if not ARENA else f'level {ARENA + 1}'}: one player and three of the game's own characters, 4:3, internal resolution {IR}, {'HD textures, both passes' if os.environ.get('GAME_HD') else 'original textures'}, English{', the buttons of ' + os.path.basename(OF.rstrip('/')) if OF else ''}
 first guest frame: {f0 + 1}
 pictures: {i}, one per guest frame, f0000.png to f{i - 1:04d}.png, 49.75 a second
-sound: sound.wav, 44100 Hz, {sound:.2f} s, {'the same buttons played again at a stretch from the same save state' if again == end else 'NOT the same play as the pictures'}
+sound: {'none, this build records no sound' if sound is None else f'sound.wav, 44100 Hz, {sound:.2f} s'}; the same buttons played again at a stretch from the same save state: {'the same play' if again == end else 'NOT the same play as the pictures'}
 health bars at the end (player, then the others): {[round(x, 2) for x in b1]}
 """)
 report()
-if again != end or abs(sound - i / 49.75) > .05: sys.exit('FAILED: sound and pictures are not the same moment')
+if again != end or sound is not None and abs(sound - i / 49.75) > .05: sys.exit('FAILED: sound and pictures are not the same moment')
 print('FILM OK')
