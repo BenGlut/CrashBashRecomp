@@ -1,92 +1,315 @@
 {
- "version": "0.4.0",
- "where": "macOS, OpenGL 4x, both passes; a script played. Scenes of 0.4.0: the kit of commit 17cb610 on a Mac mini M6, with the pack made by the 0.3.0 kit. Scenes of 0.3.0, not counted again (the pack tool, the HD mod and the engine's runtime sources are the same): the macOS kit of commit a51c179, its pack made with the switch of the launcher. Scenes of 0.2.x: program built from source, commit c7af17a, counted for the five languages; not counted again",
+ "version": "0.5.0",
+ "where": "macOS, OpenGL 4x, both passes; a script played. Scenes of 0.5.0: the macOS kit of commit fac0b00, updated over 0.4.0, on a Mac mini M6, with the pack made by its own tool. Scenes of 0.3.0 (4:3, Crash Dash and Medieval Mayhem) and of 0.2.x (five languages) were counted with older engines and are not counted again",
  "counter": "matched_draws",
  "compared": {
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
-  "0.4.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
-  "0.4.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
-  "0.3.0, menus before the four levels, 16:9 fr": [470908, 470908],
-  "0.3.0, level 1, two visits, 16:9 fr": [6374455, 6374455],
-  "0.3.0, level 2, two visits, 16:9 fr": [6494199, 6494199],
-  "0.3.0, level 3, two visits, 16:9 fr": [5540602, 5540602],
-  "0.3.0, level 4, two visits, 16:9 fr": [5984639, 5984639],
-  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 16:9 fr": [5528573, 5528573],
-  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 16:9 fr": [5024471, 5024471],
-  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 16:9 fr": [4815719, 4815719],
-  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 16:9 fr": [4991867, 4991867],
-  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 16:9 fr": [7199528, 7199528],
-  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 16:9 fr": [5676815, 5676815],
-  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 16:9 fr": [5260161, 5260161],
-  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 16:9 fr": [6830691, 6830691],
-  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 4:3 fr": [5429873, 5429873],
-  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 4:3 fr": [4962684, 4962684],
-  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 4:3 fr": [4731366, 4731366],
-  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 4:3 fr": [4921730, 4921730],
-  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 4:3 fr": [6927522, 6927522],
-  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 4:3 fr": [5328308, 5328308],
-  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 4:3 fr": [5097924, 5097924],
-  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 4:3 fr": [6543505, 6543505]
+  "0.5.0, start screens and start of the title, 4:3": [
+   44086,
+   44086
+  ],
+  "0.5.0, start screens and start of the title, 16:9": [
+   45687,
+   45687
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [
+   2861996,
+   2861996
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [
+   3034683,
+   3034683
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [
+   2919161,
+   2919161
+  ],
+  "0.5.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [
+   4646014,
+   4646014
+  ],
+  "0.5.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [
+   4005856,
+   4005856
+  ],
+  "0.5.0, menus before the four levels, 16:9 fr": [
+   474530,
+   474530
+  ],
+  "0.5.0, Crate Crush level 1, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9935010,
+   9935010
+  ],
+  "0.5.0, Crate Crush level 2, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9192342,
+   9192342
+  ],
+  "0.5.0, Crate Crush level 3, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   8503252,
+   8503252
+  ],
+  "0.5.0, Crate Crush level 4, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9924326,
+   9924326
+  ],
+  "0.5.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 16:9 fr": [
+   5528573,
+   5528573
+  ],
+  "0.5.0, menus and Crash Dash, level 2, two minutes of random buttons, 16:9 fr": [
+   5024471,
+   5024471
+  ],
+  "0.5.0, menus and Crash Dash, level 3, two minutes of random buttons, 16:9 fr": [
+   4815719,
+   4815719
+  ],
+  "0.5.0, menus and Crash Dash, level 4, two minutes of random buttons, 16:9 fr": [
+   4991867,
+   4991867
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 16:9 fr": [
+   7199528,
+   7199528
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 16:9 fr": [
+   5676815,
+   5676815
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 16:9 fr": [
+   5260161,
+   5260161
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 16:9 fr": [
+   6830691,
+   6830691
+  ],
+  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 4:3 fr": [
+   5429873,
+   5429873
+  ],
+  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 4:3 fr": [
+   4962684,
+   4962684
+  ],
+  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 4:3 fr": [
+   4731366,
+   4731366
+  ],
+  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 4:3 fr": [
+   4921730,
+   4921730
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 4:3 fr": [
+   6927522,
+   6927522
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 4:3 fr": [
+   5328308,
+   5328308
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 4:3 fr": [
+   5097924,
+   5097924
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 4:3 fr": [
+   6543505,
+   6543505
+  ]
  },
  "scenes": {
-  "0.4.0, start screens and start of the title, 4:3": [44012, 44012],
-  "0.4.0, start screens and start of the title, 16:9": [45761, 45761],
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
-  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
-  "0.4.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
-  "0.4.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
-  "0.3.0, menus before the four levels, 16:9 fr": [470908, 470908],
-  "0.3.0, level 1, two visits, 16:9 fr": [6374455, 6374465],
-  "0.3.0, level 2, two visits, 16:9 fr": [6494199, 6494199],
-  "0.3.0, level 3, two visits, 16:9 fr": [5540602, 5540602],
-  "0.3.0, level 4, two visits, 16:9 fr": [5984639, 5998612],
-  "0.2.x, start and language list": [47860, 47860],
-  "0.2.x, menus, options and characters en": [688121, 688121],
-  "0.2.x, menus, options and characters fr": [708249, 708249],
-  "0.2.x, menus, options and characters de": [691147, 691147],
-  "0.2.x, menus, options and characters it": [710202, 710202],
-  "0.2.x, menus, options and characters es": [691955, 691955],
-  "0.2.x, explanations and level 1 en": [1121358, 1121358],
-  "0.2.x, explanations and level 1 fr": [1116090, 1116090],
-  "0.2.x, explanations and level 1 de": [1133472, 1133472],
-  "0.2.x, explanations and level 1 it": [1101233, 1101233],
-  "0.2.x, explanations and level 1 es": [1064883, 1064883],
-  "0.2.x, explanations and level 2 en": [1089456, 1089456],
-  "0.2.x, explanations and level 3 en": [1008429, 1008429],
-  "0.2.x, explanations and level 4 en": [1142053, 1147071],
-  "0.2.x, level 1, rounds to their end, results and a cup won": [5402365, 5402365],
-  "0.2.x, level 1, golden cup (two cups each written into the memory first)": [381844, 381844],
-  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 16:9 fr": [5528573, 5528573],
-  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 16:9 fr": [5024471, 5024471],
-  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 16:9 fr": [4815719, 4815719],
-  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 16:9 fr": [4991867, 4991867],
-  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 16:9 fr": [7199528, 7199528],
-  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 16:9 fr": [5676815, 5676815],
-  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 16:9 fr": [5260161, 5260161],
-  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 16:9 fr": [6830691, 6830691],
-  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 4:3 fr": [5429873, 5429873],
-  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 4:3 fr": [4962684, 4962684],
-  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 4:3 fr": [4731366, 4731366],
-  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 4:3 fr": [4921730, 4921730],
-  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 4:3 fr": [6927522, 6927522],
-  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 4:3 fr": [5328308, 5328308],
-  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 4:3 fr": [5097924, 5097924],
-  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 4:3 fr": [6543505, 6543505]
+  "0.5.0, start screens and start of the title, 4:3": [
+   44086,
+   44086
+  ],
+  "0.5.0, start screens and start of the title, 16:9": [
+   45687,
+   45687
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [
+   2861996,
+   2861996
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [
+   3034683,
+   3034683
+  ],
+  "0.5.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [
+   2919161,
+   2919161
+  ],
+  "0.5.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [
+   4646014,
+   4646014
+  ],
+  "0.5.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [
+   4005856,
+   4005856
+  ],
+  "0.5.0, menus before the four levels, 16:9 fr": [
+   474530,
+   474530
+  ],
+  "0.5.0, Crate Crush level 1, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9935010,
+   9935106
+  ],
+  "0.5.0, Crate Crush level 2, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9192342,
+   9192342
+  ],
+  "0.5.0, Crate Crush level 3, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   8503252,
+   8503252
+  ],
+  "0.5.0, Crate Crush level 4, two visits of 2.5 minutes, random buttons, 16:9 fr": [
+   9924326,
+   9946151
+  ],
+  "0.5.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 16:9 fr": [
+   5528573,
+   5528573
+  ],
+  "0.5.0, menus and Crash Dash, level 2, two minutes of random buttons, 16:9 fr": [
+   5024471,
+   5024471
+  ],
+  "0.5.0, menus and Crash Dash, level 3, two minutes of random buttons, 16:9 fr": [
+   4815719,
+   4815719
+  ],
+  "0.5.0, menus and Crash Dash, level 4, two minutes of random buttons, 16:9 fr": [
+   4991867,
+   4991867
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 16:9 fr": [
+   7199528,
+   7199528
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 16:9 fr": [
+   5676815,
+   5676815
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 16:9 fr": [
+   5260161,
+   5260161
+  ],
+  "0.5.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 16:9 fr": [
+   6830691,
+   6830691
+  ],
+  "0.2.x, start and language list": [
+   47860,
+   47860
+  ],
+  "0.2.x, menus, options and characters en": [
+   688121,
+   688121
+  ],
+  "0.2.x, menus, options and characters fr": [
+   708249,
+   708249
+  ],
+  "0.2.x, menus, options and characters de": [
+   691147,
+   691147
+  ],
+  "0.2.x, menus, options and characters it": [
+   710202,
+   710202
+  ],
+  "0.2.x, menus, options and characters es": [
+   691955,
+   691955
+  ],
+  "0.2.x, explanations and level 1 en": [
+   1121358,
+   1121358
+  ],
+  "0.2.x, explanations and level 1 fr": [
+   1116090,
+   1116090
+  ],
+  "0.2.x, explanations and level 1 de": [
+   1133472,
+   1133472
+  ],
+  "0.2.x, explanations and level 1 it": [
+   1101233,
+   1101233
+  ],
+  "0.2.x, explanations and level 1 es": [
+   1064883,
+   1064883
+  ],
+  "0.2.x, explanations and level 2 en": [
+   1089456,
+   1089456
+  ],
+  "0.2.x, explanations and level 3 en": [
+   1008429,
+   1008429
+  ],
+  "0.2.x, explanations and level 4 en": [
+   1142053,
+   1147071
+  ],
+  "0.2.x, level 1, rounds to their end, results and a cup won": [
+   5402365,
+   5402365
+  ],
+  "0.2.x, level 1, golden cup (two cups each written into the memory first)": [
+   381844,
+   381844
+  ],
+  "0.3.0, load screen, menus and Crash Dash, level 1, two minutes of random buttons, 4:3 fr": [
+   5429873,
+   5429873
+  ],
+  "0.3.0, menus and Crash Dash, level 2, two minutes of random buttons, 4:3 fr": [
+   4962684,
+   4962684
+  ],
+  "0.3.0, menus and Crash Dash, level 3, two minutes of random buttons, 4:3 fr": [
+   4731366,
+   4731366
+  ],
+  "0.3.0, menus and Crash Dash, level 4, two minutes of random buttons, 4:3 fr": [
+   4921730,
+   4921730
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 1, two minutes of random buttons, 4:3 fr": [
+   6927522,
+   6927522
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 2, two minutes of random buttons, 4:3 fr": [
+   5328308,
+   5328308
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 3, two minutes of random buttons, 4:3 fr": [
+   5097924,
+   5097924
+  ],
+  "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 4:3 fr": [
+   6543505,
+   6543505
+  ]
  },
  "files": {
   "looked_at": 1352,
   "with_pictures": 388,
-  "read_by_the_tool": 385
+  "read_by_the_tool": 388
  },
  "left_out": [
   "How the files were counted: the game is one archive, CRASHBSH.DAT, of 1349 parts; with them the program SCES_028.34, SYSTEM.CNF and BASHY (zero bytes only). SPYRO3/ is a demo of another game: not translated, not looked at.",
-  "Parts 138 to 142 are five full-screen pictures of the start, sent straight to the screen. The Sony and Universal pictures are in HD since 0.3.0 and were seen so in the game; the counter above counts textures, not them. The other three (legal notice, big Crash Bash logo, Eurocom) are on the disc, but the European game never shows them.",
+  "Parts 138 to 142 are five full-screen pictures of the start, sent straight to the screen. All five are in the pack since 0.5.0; the counter above counts textures, not them. The European game shows two (Sony, Universal), seen in HD in the game since 0.3.0. The other three (legal notice, big Crash Bash logo, Eurocom) are on the disc and never shown: their HD files were looked at beside the pictures of the disc, not in the game.",
   "Of the 16,362 pictures in the texture sets the tool leaves 98: 72 are copies of one test pattern of 16 x 16 without a colour table, 26 have no visible dot. 25 more sets hold only that test pattern and are not counted as files with pictures.",
-  "Level 4: the draws without an HD picture (0.2 % in 0.3.0) are of one picture of 64 x 16 without a visible dot, looked up in the scene-by-scene run of 0.2.x. Level 1: 10 draws of 6.4 million had none in the second visit, right after level 4; which picture was not looked up.",
+  "Level 4: 21825 of 9946151 draws had no HD picture (0.2 %, the share of 0.3.0). In the scene-by-scene run of 0.2.x they were of one picture of 64 x 16 without a visible dot; not looked up again. Level 1: 96 of 9935106 draws had none, in the second visit, right after level 4; which picture was not looked up.",
   "Not counted in the running game: the Tournament's own screens, the results of Crash Dash and Medieval Mayhem, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars). Their textures are read from the disc and are in the pack."
  ],
- "passes": {"both": 4142, "first_only": 3775, "original": 101, "why": "first_only: the index picture of each sheet, used only for a palette the disc does not name (fades, lights); it holds palette entries, and the pack tool of this version does not draw the AI picture back to them (dualpass.py can, follow=1: not tried for this game). Not looked at on a sheet. original: 98 drawings the tool leaves (test pattern, no visible dot) and 3 start pictures the European game never shows."}
+ "passes": {
+  "both": 4145,
+  "first_only": 3775,
+  "original": 98,
+  "why": "first_only: the index picture of each sheet, used only for a palette the disc does not name (fades, lights); it holds palette entries, and the pack tool of this version does not draw the AI picture back to them (dualpass.py can, follow=1: not tried for this game). Not looked at on a sheet. original: 98 drawings the tool leaves (test pattern, no visible dot)."
+ }
 }

@@ -1,11 +1,10 @@
-Crash Bash Recompiled 0.4.0 (European disc, SCES-02834): updating now works, and the memory card was tried. Scripts played it, no person has yet.
+Crash Bash Recompiled 0.5.0 (European disc, SCES-02834): newest framework, and the HD pack is complete for the start pictures. Scripts played it, no person has yet.
 
-**New in 0.4.0**
-- **Updating works.** Unzip over the old folder, open **Crash_Bash**, click **Generate & rebuild**. Saves, settings, mods and HD textures stay, in a folder you moved too.
-- **Memory card:** the game writes a saved game and reads it back. A script filled it: the save screen, in Adventure mode, was not seen.
-- **Crash Dash and Medieval Mayhem:** their eight levels open once a saved game has won them.
-- **Tournament:** all four levels of Crate Crush. Its ending needs the `.sbi` file: a message now says so.
-- On a Mac, a short sound gap at the first play of a part is repaired (measured in another game).
+**New in 0.5.0**
+- **Newest shared framework.** The setup also accepts another pressing of the European disc when its game program is the same (not tried: we have one pressing).
+- **HD textures:** the pack now holds all five full-screen pictures of the start. The European game shows two of them (Sony, Universal), so nothing changes on screen. A pack made before stays good.
+
+**Updating:** unzip over the old folder, open **Crash_Bash**, click **Generate & rebuild**. Saves, settings, mods and HD textures stay.
 
 **Copy protection:** without the disc's `.sbi` file, only Crate Crush, Crash Dash and Medieval Mayhem run (the last two once a saved game has won them). The rest needs that file beside the `.cue`. We do not provide it.
 
@@ -17,8 +16,7 @@ Unzip your system's kit, install the build tools listed in `README.md` (Windows:
 |---|---|---|---|
 | Kit opens | yes | without a disc | – |
 | Set up from a disc, a battle won | yes | – | – |
-| Update over 0.3.0 | yes | – | – |
-| 30 minutes of Crate Crush, HD and 16:9: full speed, no sound gap | yes | – | – |
+| Update over 0.4.0, saves and a saved state kept | yes | – | – |
 
 **Not tested:** what needs the `.sbi`, a real controller, the speed of Crash Dash and Medieval Mayhem. Please open an issue.
 
