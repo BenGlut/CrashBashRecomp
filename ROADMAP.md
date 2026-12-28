@@ -1,10 +1,10 @@
 # Roadmap
 
-State on 2026-12-27: version 0.3.0. Scripts played it; no person has yet.
+State on 2026-12-28: version 0.4.0. Scripts played it; no person has yet.
 
 ## Proven, with where and how
 
-"Kit" is a macOS kit from commit 45ab50d, bc342ac, d4bd12b (0.2.0), 53a8fee (0.2.1), made by GitHub, or a51c179 (0.3.0), made on the Mac mini, set up from the disc through its own window. Mac mini M4 and MacBook Pro M1, macOS.
+"Kit" is a macOS kit from commit 45ab50d, bc342ac, d4bd12b (0.2.0), 53a8fee (0.2.1), made by GitHub, a51c179 (0.3.0), made on the Mac mini, or 17cb610 (0.4.0), made by GitHub, set up from the disc through its own window. Mac mini M4 and MacBook Pro M1, macOS.
 
 | What | Where |
 |---|---|
@@ -23,6 +23,12 @@ State on 2026-12-27: version 0.3.0. Scripts played it; no person has yet.
 | PLAY at once after the HD pack is made, twice; every texture replaced at nine stops, the two pictures of the start too | kit a51c179, Mac mini (Real-ESRGAN was copied there, its download was not tried again) |
 | HD textures and 16:9, 60 s in each of the four levels: 49.73 pictures a second or more, 0 sound gaps, the device read all the sound | kit a51c179, MacBook Pro M1, real sound device at volume zero |
 | 30 minutes of battles with HD textures at 4x and 16:9: 49.71 pictures a second or more, 0 sound gaps, 3 battles won, 0 unknown code | kit a51c179, Mac mini, test sound device |
+| The 0.4.0 kit over a 0.3.0 installed after the kit was made, and over a 0.3.0 in a moved folder: everything compiled again (the same code size and names as a fresh setup); saves, settings, mods and HD pack kept; a battle won afterwards | kit 17cb610, Mac mini M6 |
+| A saved state made by 0.3.0 loads in 0.4.0: the same picture, the battle goes on at 49.75 pictures a second, 0 unknown code | kit 17cb610, Mac mini M6 |
+| A new player's setup: built and opened by itself in 101 s | kit 17cb610, Mac mini M4 |
+| 30 minutes of battles, a first play, HD 4x and 16:9: [FIGURE soak] | kit 17cb610, Mac mini M4, test sound device |
+| The twelve levels that run without an `.sbi`, HD 4x and 16:9: [FIGURE levels] | kit 17cb610, MacBook Pro M1, real sound device at volume zero |
+| HD textures counted again: [FIGURE hd] | kit 17cb610, Mac mini M6 |
 | Memory card: the game writes a saved game (`BESCES-02834`) and, after a new start of the program, reads the same bytes back; its load screen shows it and loads it. The script filled the first place of the save in the memory (every locked level of Battle mode won) and asked for the save, because the save screen is in Adventure mode; finding the card, the file, the sum, writing and reading are the game's | kit f166376 (0.3.0), Mac mini |
 | Without an `.sbi`, with that card: Circle on a locked level unlocks, and the four levels of Crash Dash and the four of Medieval Mayhem open and run with four players, 0 unknown code. Tank Wars asks for the `.sbi`: message, and the game closes. Tournament, Crate Crush, with random buttons: the four levels won one after the other, 0 unknown code (the script wrote two cups for each player in every level; on 2026-12-27 two levels were won without that). Then the game loads the protected hub for the ending: message, and the game closes | trial kit 7347054, Mac mini M6 |
 | HD textures in those eight levels, the load screen too, two minutes each with random buttons, 4:3 and 16:9: every texture replaced (16 runs) | kit f166376, Mac mini |

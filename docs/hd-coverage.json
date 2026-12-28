@@ -87,5 +87,6 @@
   "Of the 16,362 pictures in the texture sets the tool leaves 98: 72 are copies of one test pattern of 16 x 16 without a colour table, 26 have no visible dot. 25 more sets hold only that test pattern and are not counted as files with pictures.",
   "Level 4: the draws without an HD picture (0.2 % in 0.3.0) are of one picture of 64 x 16 without a visible dot, looked up in the scene-by-scene run of 0.2.x. Level 1: 10 draws of 6.4 million had none in the second visit, right after level 4; which picture was not looked up.",
   "Not counted in the running game: Tournament, the results of Crash Dash and Medieval Mayhem, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars). Their textures are read from the disc and are in the pack."
- ]
+ ],
+ "passes": {"both": 4142, "first_only": 3775, "original": 101, "why": "first_only: the index picture of each sheet, used only for a palette the disc does not name (fades, lights); it holds palette entries, and the pack tool of this version does not draw the AI picture back to them (dualpass.py can, follow=1: not tried for this game). Not looked at on a sheet. original: 98 drawings the tool leaves (test pattern, no visible dot) and 3 start pictures the European game never shows."}
 }
