@@ -1,13 +1,13 @@
 {
- "version": "0.3.0",
- "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. Scenes of 0.3.0: the macOS kit of commit a51c179, its pack made with the switch of the launcher. Scenes of 0.2.x: program built from source, commit c7af17a, counted for the five languages; not counted again",
+ "version": "0.4.0",
+ "where": "macOS, OpenGL 4x, both passes; a script played. Scenes of 0.4.0: the kit of commit 17cb610 on a Mac mini M6, with the pack made by the 0.3.0 kit. Scenes of 0.3.0, not counted again (the pack tool, the HD mod and the engine's runtime sources are the same): the macOS kit of commit a51c179, its pack made with the switch of the launcher. Scenes of 0.2.x: program built from source, commit c7af17a, counted for the five languages; not counted again",
  "counter": "matched_draws",
  "compared": {
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
-  "0.3.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
-  "0.3.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
+  "0.4.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
+  "0.4.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
   "0.3.0, menus before the four levels, 16:9 fr": [470908, 470908],
   "0.3.0, level 1, two visits, 16:9 fr": [6374455, 6374455],
   "0.3.0, level 2, two visits, 16:9 fr": [6494199, 6494199],
@@ -31,13 +31,13 @@
   "0.3.0, menus and Medieval Mayhem, level 4, two minutes of random buttons, 4:3 fr": [6543505, 6543505]
  },
  "scenes": {
-  "0.3.0, start screens and start of the title, 4:3": [44086, 44086],
-  "0.3.0, start screens and start of the title, 16:9": [45687, 45687],
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
-  "0.3.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
-  "0.3.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
-  "0.3.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
+  "0.4.0, start screens and start of the title, 4:3": [44012, 44012],
+  "0.4.0, start screens and start of the title, 16:9": [45761, 45761],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 fr": [2861996, 2861996],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 16:9 fr": [3034683, 3034683],
+  "0.4.0, menus, a battle in level 1 and every screen of its pause, 4:3 en": [2919161, 2919161],
+  "0.4.0, level 1 to the golden cup and the menu after the match, 16:9 fr (two cups each written into the memory first)": [4646014, 4646014],
+  "0.4.0, level 1 to the golden cup and the menu after the match, 4:3 en (two cups each written into the memory first)": [4005856, 4005856],
   "0.3.0, menus before the four levels, 16:9 fr": [470908, 470908],
   "0.3.0, level 1, two visits, 16:9 fr": [6374455, 6374465],
   "0.3.0, level 2, two visits, 16:9 fr": [6494199, 6494199],
@@ -86,7 +86,7 @@
   "Parts 138 to 142 are five full-screen pictures of the start, sent straight to the screen. The Sony and Universal pictures are in HD since 0.3.0 and were seen so in the game; the counter above counts textures, not them. The other three (legal notice, big Crash Bash logo, Eurocom) are on the disc, but the European game never shows them.",
   "Of the 16,362 pictures in the texture sets the tool leaves 98: 72 are copies of one test pattern of 16 x 16 without a colour table, 26 have no visible dot. 25 more sets hold only that test pattern and are not counted as files with pictures.",
   "Level 4: the draws without an HD picture (0.2 % in 0.3.0) are of one picture of 64 x 16 without a visible dot, looked up in the scene-by-scene run of 0.2.x. Level 1: 10 draws of 6.4 million had none in the second visit, right after level 4; which picture was not looked up.",
-  "Not counted in the running game: Tournament, the results of Crash Dash and Medieval Mayhem, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars). Their textures are read from the disc and are in the pack."
+  "Not counted in the running game: the Tournament's own screens, the results of Crash Dash and Medieval Mayhem, and what needs the .sbi file (Adventure mode, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars). Their textures are read from the disc and are in the pack."
  ],
  "passes": {"both": 4142, "first_only": 3775, "original": 101, "why": "first_only: the index picture of each sheet, used only for a palette the disc does not name (fades, lights); it holds palette entries, and the pack tool of this version does not draw the AI picture back to them (dualpass.py can, follow=1: not tried for this game). Not looked at on a sheet. original: 98 drawings the tool leaves (test pattern, no visible dot) and 3 start pictures the European game never shows."}
 }

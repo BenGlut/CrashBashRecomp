@@ -26,9 +26,9 @@ State on 2026-12-28: version 0.4.0. Scripts played it; no person has yet.
 | The 0.4.0 kit over a 0.3.0 installed after the kit was made, and over a 0.3.0 in a moved folder: everything compiled again (the same code size and names as a fresh setup); saves, settings, mods and HD pack kept; a battle won afterwards | kit 17cb610, Mac mini M6 |
 | A saved state made by 0.3.0 loads in 0.4.0: the same picture, the battle goes on at 49.75 pictures a second, 0 unknown code | kit 17cb610, Mac mini M6 |
 | A new player's setup: built and opened by itself in 101 s | kit 17cb610, Mac mini M4 |
-| 30 minutes of battles, a first play, HD 4x and 16:9: [FIGURE soak] | kit 17cb610, Mac mini M4, test sound device |
-| The twelve levels that run without an `.sbi`, HD 4x and 16:9: [FIGURE levels] | kit 17cb610, MacBook Pro M1, real sound device at volume zero |
-| HD textures counted again: [FIGURE hd] | kit 17cb610, Mac mini M6 |
+| 30 minutes of battles as a first play (nothing compiled by an earlier game), HD 4x and 16:9: 49.75 pictures a second on average, no half minute below 49.71, 0 sound gaps with the device reading all the sound, 4 battles won, 0 unknown code | kit 17cb610, Mac mini M4, test sound device |
+| HD textures counted again: every texture replaced on the start screens, in the menus, a battle and the pause of level 1 and up to the golden cup, 4:3 and 16:9 (the other levels were not counted again: the engine's runtime sources, the HD mod and the pack tool are those of 0.3.0) | kit 17cb610, Mac mini M6 |
+| On the 0.3.0 game updated to 0.4.0: the memory card is written and read back, the first level of Crash Dash and the third of Medieval Mayhem open with it, and a state saved by 0.3.0 loads; 0 unknown code | kit 17cb610, Mac mini M6 |
 | Memory card: the game writes a saved game (`BESCES-02834`) and, after a new start of the program, reads the same bytes back; its load screen shows it and loads it. The script filled the first place of the save in the memory (every locked level of Battle mode won) and asked for the save, because the save screen is in Adventure mode; finding the card, the file, the sum, writing and reading are the game's | kit f166376 (0.3.0), Mac mini |
 | Without an `.sbi`, with that card: Circle on a locked level unlocks, and the four levels of Crash Dash and the four of Medieval Mayhem open and run with four players, 0 unknown code. Tank Wars asks for the `.sbi`: message, and the game closes. Tournament, Crate Crush, with random buttons: the four levels won one after the other, 0 unknown code (the script wrote two cups for each player in every level; on 2026-12-27 two levels were won without that). Then the game loads the protected hub for the ending: message, and the game closes | trial kit 7347054, Mac mini M6 |
 | HD textures in those eight levels, the load screen too, two minutes each with random buttons, 4:3 and 16:9: every texture replaced (16 runs) | kit f166376, Mac mini |
@@ -45,7 +45,7 @@ first pass there from a made-up texture; the second pass could not run, for want
 ## Not tested
 
 - Everything that needs the `.sbi` file of the disc: Adventure mode and its save screen, Polar Push, Pogo Pandemonium, Ballistix, Tank Wars and the last arenas.
-- The eight levels of Crash Dash and Medieval Mayhem: a round won, the results, the speed and the sound on a real device. With an `.sbi`: the ending of a Tournament.
+- The eight levels of Crash Dash and Medieval Mayhem: a round won, the results, the speed and the sound on a real device; on 0.4.0 only the first level of Crash Dash and the third of Medieval Mayhem were opened. With an `.sbi`: the ending of a Tournament.
 - The three other levels of Crate Crush were opened with four players, not played. Battles with two or three players.
 - German, Italian and Spanish after the first battle. A real controller. The game on Windows and on Linux.
 - HD textures and 16:9 in the mini-games that need the `.sbi`.

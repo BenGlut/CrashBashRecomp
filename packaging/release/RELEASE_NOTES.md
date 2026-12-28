@@ -18,9 +18,8 @@ Unzip your system's kit, install the build tools listed in `README.md` (Windows:
 | Kit opens | yes | without a disc | – |
 | Set up from a disc, a battle won | yes | – | – |
 | Update over 0.3.0 | yes | – | – |
-| 30 minutes, HD and 16:9: full speed, no sound gap | [FIGURE soak] | – | – |
-| Every level without `.sbi`: full speed | [FIGURE levels] | – | – |
+| 30 minutes of Crate Crush, HD and 16:9: full speed, no sound gap | yes | – | – |
 
-**Not tested:** what needs the `.sbi`, a real controller. Please open an issue.
+**Not tested:** what needs the `.sbi`, a real controller, the speed of Crash Dash and Medieval Mayhem. Please open an issue.
 
 Unofficial fan project, not connected to the owners of Crash Bash. Keep the built game to yourself.
