@@ -40,7 +40,7 @@ def collect(disc, parts=None):
     for a in arts: surround(a, arts)
     for i in g.SCREENS:
         px = (parts is None or i in parts) and g.screen(disc.part(i))
-        if px: data = struct.pack('<%dH' % len(px), *px); sheets[zlib.crc32(data)] = dict(w=g.SCREEN[0], h=g.SCREEN[1], data=data, put={(2, None): d.direct(*g.SCREEN, [v or 0x8000 for v in px], arts)})
+        if px: data = struct.pack('<%dH' % len(px), *px); w = g.SCREEN[0]; h = len(px) // w; sheets[zlib.crc32(data)] = dict(w=w, h=h, data=data, put={(2, None): d.direct(w, h, [v or 0x8000 for v in px], arts)})
     return arts, sheets
 
 def border(a, side, depth=0):

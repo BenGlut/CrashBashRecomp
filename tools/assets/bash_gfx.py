@@ -13,7 +13,7 @@ The part after a texture set is the model that wears it. Its faces say which bor
           this palette"""
 import collections, os, re, struct, zlib
 PROGRAM, TABLE, PARTS = 'SCES_028.34', 0x8004EA64, 1349
-SCREENS, SCREEN = (140, 141), (512, 256)      # the two full-screen pictures of the start (Universal, Sony) as the game sends them. Nothing in this version of the game names 138, 139 or 142
+SCREENS, SCREEN = (138, 139, 140, 141, 142), (512, 256)   # the five full-screen pictures of the start. This version of the game shows 140 and 141 (Universal, Sony); nothing in it names 138, 139 or 142
 
 class Disc:
     """a raw image (2352 bytes a sector) of one data track"""
@@ -71,7 +71,8 @@ def screen(d):
     w, h = SCREEN
     if len(d) < 18 or d[1:3] != b'\0\2' or d[16] != 16: return None
     have = struct.unpack_from('<2H', d, 12)
-    if have[0] != w or have[1] < h or len(d) < 18 + w * have[1] * 2: return None
+    h = min(h, have[1])                               # 139 is 240 rows high
+    if have[0] != w or len(d) < 18 + w * have[1] * 2: return None
     px = struct.unpack_from('<%dH' % (w * have[1]), d, 18); return [v >> 10 & 31 | v & 0x3E0 | (v & 31) << 10 for y in range(h) for v in px[(have[1] - 1 - y) * w:(have[1] - y) * w]]
 
 def moving(d, pics):
