@@ -10,6 +10,8 @@
 # The lock is a symbolic link whose text is "pid|start time|tag": creating it is atomic and fails if it
 # exists, and the owner is known from the first instant. The lock of a dead owner is removed by one
 # waiter at a time (the .steal link). Exit codes: the job's own, 9 = still busy, 2 = usage, 124 = stopped at the time limit.
+# the whole file is read before it starts: a change made during a job cannot break that job (2026-12-27)
+{
 LOCK="${HEAVY_LOCK:-$HOME/.cache/psx-heavy.lock}"; STEAL="$LOCK.steal"
 WAIT_S="${HEAVY_WAIT_S:-28800}"; POLL_S="${HEAVY_POLL_S:-4}"; MAXP="${HEAVY_MAX_PRESSURE:-1}"
 LOG="${HEAVY_LOG:-${LOCK%.lock}.log}"; NOTE="$LOCK.note"; MAX_S="${HEAVY_MAX_S:-2700}"; PRIO="${HEAVY_PRIO:-5}"; T0=$(date +%s)
@@ -97,3 +99,5 @@ trap 'stop TERM 143' TERM; trap 'stop INT 130' INT
 wait "$CHILD"; RC=$?
 case "$(cat "$NOTE" 2>/dev/null)" in late*) wait "$WATCH" 2>/dev/null ;; *) kill "$WATCH" 2>/dev/null ;; esac   # late: let it finish off what is left
 leftovers; note "$RC"; exit $?
+exit
+}
