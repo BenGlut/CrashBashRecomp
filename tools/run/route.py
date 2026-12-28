@@ -81,7 +81,7 @@ while time.time() - t0 < LONG and overlay() == 'bash':
     if time.time() - last > (30 if GOAL == 'soak' else 10):
         v = (frame() - f1) / (time.time() - last); new = (u32(FLIPS) - p1) / (time.time() - last); last, f1, p1 = time.time(), frame(), u32(FLIPS); n += 1; g = gaps(); say(f'match {v:.2f} VBlanks a second, {new:.1f} new pictures, {memory()} MB, sound gaps {g}, unknown code {call("dispatch_stats")["miss_total"]}')
         if v < 49: bad.append(f'{v:.1f} VBlanks a second at {last - t0:.0f} s')
-        if g: bad.append(f'{g} sound gaps at {last - t0:.0f} s')
+        if g: bad.append(f'{g} sound gaps at {last - t0:.0f} s, {time.strftime("%Y-%m-%d %H:%M:%S")}')
         if GOAL != 'soak' or n % 4 == 0: shot(f'match-{n}')
         if GOAL == 'walk': dump(f'match-{n}')
 for p in range(1, 5): put(p)
