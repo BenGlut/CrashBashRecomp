@@ -18,6 +18,8 @@ out_dir = "disc"
 bin_name = "Crash Bash (Europe) (En,Fr,De,Es,It).bin"
 cue_name = "Crash Bash (Europe) (En,Fr,De,Es,It).cue"
 boot_exe = "SCES_028.34"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["a77e833a47208103955b5c0198214c3ebc9e737c53b0393eebc9ffe711af4f5a"]
 known_sizes = [221868864]
 known_md5 = [
   "ef75663472df99309eba029d0172610a",
