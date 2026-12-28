@@ -17,6 +17,7 @@ Unzip your system's kit, install the build tools listed in `README.md` (Windows:
 | Kit opens | yes | without a disc | – |
 | Set up from a disc, a battle won | yes | – | – |
 | Update over 0.4.0, saves and a saved state kept | yes | – | – |
+| 30 minutes of Crate Crush, HD and 16:9: full speed, no sound gap | yes | – | – |
 
 **Not tested:** what needs the `.sbi`, a real controller, the speed of Crash Dash and Medieval Mayhem. Please open an issue.
 
